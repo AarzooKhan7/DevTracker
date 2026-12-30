@@ -208,7 +208,7 @@ export function DsaLoggerModal({
             </button>
             <button
               type="submit"
-              className="rounded-md bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200"
+              className="rounded-md bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
             >
               Save Problem
             </button>

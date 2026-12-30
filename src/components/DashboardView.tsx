@@ -18,48 +18,37 @@ import {
   Upload,
 } from 'lucide-react'
 import type { DayProgress, DsaProblemLog, TrackerState } from '#/types/tracker'
-import {
-  MONTH_1_DAYS,
-  SYLLABUS_DOMAINS,
-  WEEK_METADATA,
-} from '#/data/roadmapData'
+import type { SyllabusProgressMap } from '#/hooks/useSyllabusStore'
+import { MONTH_1_DAYS, WEEK_METADATA } from '#/data/roadmapData'
+import { STACK_SYLLABI } from '#/data/syllabusData'
+import { getDayCompletionStats } from '#/utils/dayProgressHelpers'
 
 interface DashboardViewProps {
   state: TrackerState
   getDayProgress: (dayNumber: number) => DayProgress
+  syllabusProgress: SyllabusProgressMap
   onUpdateDsaProblem: (id: string, patch: Partial<DsaProblemLog>) => void
   onToggleProject1: () => void
   onToggleProject2: () => void
   onExportJson: () => void
   onImportJson: (raw: string) => { ok: boolean; error?: string }
   onResetProgress: () => void
-}
-
-function getDayStats(dayNumber: number, progress: DayProgress) {
-  const dayMeta = MONTH_1_DAYS.find((d) => d.dayNumber === dayNumber)
-  const totalTasks =
-    (dayMeta?.tasks.length ?? 0) + progress.customTasks.length
-  const completedTasks = [
-    ...(dayMeta?.tasks.map((t) => t.id) ?? []),
-    ...progress.customTasks.map((t) => t.id),
-  ].filter((id) => progress.completedTaskIds.includes(id)).length
-
-  const pct = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0
-  const isComplete = totalTasks > 0 && completedTasks === totalTasks
-  const isActive = completedTasks > 0 || progress.hoursLogged > 0
-
-  return { totalTasks, completedTasks, pct, isComplete, isActive }
+  strictSequentialMode: boolean
+  onToggleStrictSequentialMode: () => void
 }
 
 export function DashboardView({
   state,
   getDayProgress,
+  syllabusProgress,
   onUpdateDsaProblem,
   onToggleProject1,
   onToggleProject2,
   onExportJson,
   onImportJson,
   onResetProgress,
+  strictSequentialMode,
+  onToggleStrictSequentialMode,
 }: DashboardViewProps) {
   const [reportWeek, setReportWeek] = useState<number>(1)
   const [copiedMarkdown, setCopiedMarkdown] = useState(false)
@@ -68,7 +57,13 @@ export function DashboardView({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const activeDomains = useMemo(
-    () => SYLLABUS_DOMAINS.filter((d) => !d.locked),
+    () => [
+      STACK_SYLLABI.javascript,
+      STACK_SYLLABI.java,
+      STACK_SYLLABI.dsa,
+      STACK_SYLLABI.git,
+      STACK_SYLLABI['core-cs'],
+    ],
     [],
   )
 
@@ -83,10 +78,10 @@ export function DashboardView({
     const activeFlags: boolean[] = []
     for (const day of MONTH_1_DAYS) {
       const prog = getDayProgress(day.dayNumber)
-      const stats = getDayStats(day.dayNumber, prog)
+      const stats = getDayCompletionStats(day, prog, syllabusProgress)
       totalHours += prog.hoursLogged
-      totalTasks += stats.totalTasks
-      completedTasks += stats.completedTasks
+      totalTasks += stats.total
+      completedTasks += stats.completed
       if (stats.isActive) activeDaysCount += 1
       activeFlags.push(stats.isActive)
     }
@@ -131,9 +126,15 @@ export function DashboardView({
       dsaRevisionCount,
       projectsLive,
     }
-  }, [getDayProgress, state.dsaLog, state.project1Live, state.project2Live])
+  }, [
+    getDayProgress,
+    syllabusProgress,
+    state.dsaLog,
+    state.project1Live,
+    state.project2Live,
+  ])
 
-  // 2. Weekly Hours Data
+  // 2. Weekly Hours Data (3h/day × non-buffer study days)
   const weeklyHoursData = useMemo(() => {
     return WEEK_METADATA.map((week) => {
       const days = MONTH_1_DAYS.filter((d) => d.weekNumber === week.weekNumber)
@@ -141,7 +142,8 @@ export function DashboardView({
         (sum, d) => sum + getDayProgress(d.dayNumber).hoursLogged,
         0,
       )
-      const target = 28
+      const studyDaysCount = days.filter((d) => !d.isBufferDay).length
+      const target = Math.max(3, studyDaysCount * 3)
       const pct = Math.min(100, Math.round((hours / target) * 100))
       return {
         weekNumber: week.weekNumber,
@@ -175,10 +177,10 @@ export function DashboardView({
 
     for (const day of weekDays) {
       const prog = getDayProgress(day.dayNumber)
-      const stats = getDayStats(day.dayNumber, prog)
+      const stats = getDayCompletionStats(day, prog, syllabusProgress)
       hours += prog.hoursLogged
-      tasksTotal += stats.totalTasks
-      tasksDone += stats.completedTasks
+      tasksTotal += stats.total
+      tasksDone += stats.completed
       if (stats.isComplete) daysDone += 1
       if (prog.noAiVerified) noAiCount += 1
       if (prog.commWalkthroughDone) commCount += 1
@@ -206,10 +208,13 @@ export function DashboardView({
     const tasksPct =
       tasksTotal > 0 ? Math.round((tasksDone / tasksTotal) * 100) : 0
     const noAiPct = Math.round((noAiCount / weekDays.length) * 100)
+    const studyDaysCount = weekDays.filter((d) => !d.isBufferDay).length
+    const targetHours = Math.max(3, studyDaysCount * 3)
 
     return {
       weekMeta,
       hours,
+      targetHours,
       tasksTotal,
       tasksDone,
       tasksPct,
@@ -224,7 +229,7 @@ export function DashboardView({
       commits,
       notes,
     }
-  }, [reportWeek, getDayProgress, state.dsaLog])
+  }, [reportWeek, getDayProgress, syllabusProgress, state.dsaLog])
 
   const buildMarkdownReport = () => {
     const r = weeklyReport
@@ -253,7 +258,7 @@ export function DashboardView({
       `Goal: ${r.weekMeta.goal}`,
       '',
       `## Summary Metrics`,
-      `- **Hours Logged:** ${r.hours}h / 28h target`,
+      `- **Hours Logged:** ${r.hours}h / ${r.targetHours}h target`,
       `- **Days Completed:** ${r.daysDone} / ${r.totalDays}`,
       `- **Tasks Completed:** ${r.tasksDone} / ${r.tasksTotal} (${r.tasksPct}%)`,
       `- **20-Min No-AI Compliance:** ${r.noAiCount} / ${r.totalDays} days (${r.noAiPct}%)`,
@@ -315,7 +320,7 @@ export function DashboardView({
           </h1>
         </div>
         <span className="rounded-md border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
-          Month 1 Target: 112h (4h/day × 28 days)
+          Jan 2027 Target: 78h (3h/day × 26 study days + 5 Sundays)
         </span>
       </div>
 
@@ -344,7 +349,7 @@ export function DashboardView({
           <p className="mt-2 text-2xl font-semibold text-slate-900 dark:text-slate-100">
             {kpis.totalHours}h{' '}
             <span className="text-sm font-normal text-slate-500 dark:text-slate-400">
-              / 112h
+              / 78h
             </span>
           </p>
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
@@ -426,7 +431,7 @@ export function DashboardView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                28-Day Consistency Heatmap
+                Jan 2027 Consistency Heatmap
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Hover any cell to inspect completion & hours
@@ -447,7 +452,7 @@ export function DashboardView({
               </span>
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-xs bg-emerald-600 dark:bg-emerald-400" />
-                100% + 4h
+                100% + 3h
               </span>
             </div>
           </div>
@@ -465,12 +470,16 @@ export function DashboardView({
                   <div className="grid flex-1 grid-cols-7 gap-1.5">
                     {days.map((day) => {
                       const prog = getDayProgress(day.dayNumber)
-                      const stats = getDayStats(day.dayNumber, prog)
-                      const hit4h = prog.hoursLogged >= 4
+                      const stats = getDayCompletionStats(
+                        day,
+                        prog,
+                        syllabusProgress,
+                      )
+                      const hit3h = prog.hoursLogged >= 3
 
                       let cellClass =
                         'bg-slate-100 text-slate-500 ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:ring-slate-700'
-                      if (stats.isComplete && hit4h) {
+                      if (stats.isComplete && hit3h) {
                         cellClass =
                           'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
                       } else if (stats.isComplete) {
@@ -481,7 +490,7 @@ export function DashboardView({
                           'bg-slate-300 text-slate-900 dark:bg-slate-600 dark:text-slate-100'
                       }
 
-                      const tooltip = `Day ${day.dayNumber}: ${stats.completedTasks}/${stats.totalTasks} tasks (${stats.pct}%) · ${prog.hoursLogged}h logged · No-AI: ${prog.noAiVerified ? 'Yes' : 'No'}`
+                      const tooltip = `${day.dateLabel}: ${stats.completed}/${stats.total} topics (${stats.pct}%) · ${prog.hoursLogged}h logged · No-AI: ${prog.noAiVerified ? 'Yes' : 'No'}`
 
                       return (
                         <div
@@ -505,16 +514,16 @@ export function DashboardView({
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                Weekly Hours vs 28h Target
+                Weekly Hours vs Target
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                4 hours/day × 7 days = 28h weekly target
+                3 hours/day (Mon–Sat) + Sunday Buffer
               </p>
             </div>
             <BarChart3 className="h-4 w-4 text-slate-400" />
           </div>
 
-          <div className="mt-6 grid grid-cols-4 items-end gap-4 pt-2">
+          <div className="mt-6 grid grid-cols-5 items-end gap-3 pt-2">
             {weeklyHoursData.map((w) => {
               const barHeight = Math.max(6, w.pct)
               const hitTarget = w.hours >= w.target
@@ -526,7 +535,7 @@ export function DashboardView({
                   <span className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                     {w.hours}h
                   </span>
-                  <div className="relative flex h-36 w-full max-w-14 items-end overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950">
+                  <div className="relative flex h-36 w-full max-w-12 items-end overflow-hidden rounded-md border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950">
                     <div
                       className={`w-full rounded-sm transition-all duration-300 ${
                         hitTarget
@@ -538,10 +547,10 @@ export function DashboardView({
                   </div>
                   <div className="text-center">
                     <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
-                      Week {w.weekNumber}
+                      W{w.weekNumber}
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      {w.pct}% of 28h
+                      {w.pct}% of {w.target}h
                     </p>
                   </div>
                 </div>
@@ -556,7 +565,7 @@ export function DashboardView({
         {/* Domain Mastery Progress Bars */}
         <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Domain Mastery (8 Active Syllabus Domains)
+            Domain Mastery (Active Month-1 Tracks)
           </h2>
           <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
             Synced with your checked topics in Syllabus & 6-Month Map
@@ -564,9 +573,8 @@ export function DashboardView({
 
           <div className="mt-4 space-y-3">
             {activeDomains.map((domain) => {
-              const done = domain.topics.filter((t) =>
-                state.completedSyllabusTopicIds.includes(t.id),
-              ).length
+              const doneSet = new Set(syllabusProgress[domain.id] ?? [])
+              const done = domain.topics.filter((t) => doneSet.has(t.id)).length
               const total = domain.topics.length
               const pct = total > 0 ? Math.round((done / total) * 100) : 0
 
@@ -574,7 +582,7 @@ export function DashboardView({
                 <div key={domain.id}>
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-800 dark:text-slate-200">
-                      {domain.title}
+                      {domain.name}
                     </span>
                     <span className="text-slate-500 dark:text-slate-400">
                       {done}/{total} ({pct}%)
@@ -582,7 +590,7 @@ export function DashboardView({
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-slate-900 transition-all duration-300 dark:bg-slate-100"
+                      className="h-full rounded-full bg-indigo-600 transition-all duration-500 ease-out dark:bg-indigo-400"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -666,7 +674,7 @@ export function DashboardView({
 
           <div className="flex flex-wrap items-center gap-2 print:hidden">
             <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-slate-950">
-              {[1, 2, 3, 4].map((wk) => (
+              {[1, 2, 3, 4, 5].map((wk) => (
                 <button
                   key={wk}
                   type="button"
@@ -712,10 +720,10 @@ export function DashboardView({
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-md border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
             <p className="text-[11px] font-medium text-slate-500 uppercase dark:text-slate-400">
-              Hours vs 28h Target
+              Hours vs {weeklyReport.targetHours}h Target
             </p>
             <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
-              {weeklyReport.hours}h / 28h
+              {weeklyReport.hours}h / {weeklyReport.targetHours}h
             </p>
           </div>
           <div className="rounded-md border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
@@ -838,6 +846,20 @@ export function DashboardView({
                 {backupMessage}
               </span>
             )}
+            <button
+              type="button"
+              onClick={onToggleStrictSequentialMode}
+              aria-pressed={strictSequentialMode}
+              className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                strictSequentialMode
+                  ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+              }`}
+            >
+              <span>
+                Strict Sequential Mode: {strictSequentialMode ? 'ON' : 'OFF'}
+              </span>
+            </button>
             <button
               type="button"
               onClick={onExportJson}

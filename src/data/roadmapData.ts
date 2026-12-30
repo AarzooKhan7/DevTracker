@@ -5,7 +5,10 @@ import type {
   DayRoadmapItem,
   MacroMonth,
   PlaybookSection,
+  PracticeTask,
   SyllabusDomain,
+  SyllabusRefStackId,
+  SyllabusTaskRef,
   WeekMeta,
 } from '#/types/tracker'
 
@@ -14,7 +17,7 @@ export const DOCUMENT_HEADER = {
   subtitle:
     'Full-Stack Internship (₹20–25k/mo) → Full-Time Engineering (₹7–8+ LPA) → MNC/GCC Scale Blueprint',
   ownerLine:
-    'Owner: Arzoo Khan | Execution Start: Month 1 (Daily 4-Hour Commitment) | Single Source of Truth for Vercel Learning Tracker App',
+    'Owner: Arzoo Khan | Execution Start: January 2027 (Daily 3-Hour Commitment, Mon–Sat + Sunday Buffer) | Single Source of Truth',
   section1Intro:
     'This document consolidates the complete career strategy, hiring rules, full-stack technical syllabus, and Month-1 day-by-day execution plan synthesized across all strategy and resume planning documents. Research is officially closed—from Day 1 onward, every hour goes into building verifiable engineering proof.',
 }
@@ -70,639 +73,66 @@ export const LOCKED_POSITIONING_SECTION: PlaybookSection = {
   ],
 }
 
-export const PLAYBOOK_SECTIONS: PlaybookSection[] = [
-  {
-    id: 'cto-bar',
-    code: '2.1',
-    title: 'What Startup CTOs Actually Test (₹20–25k/mo Bar)',
-    bullets: [
-      {
-        label: 'End-to-End Ownership Without Hand-Holding',
-        text: 'Take a rough feature idea, design relational tables, build validated Node/Express APIs, wire React/TypeScript UI with proper loading/error states, and deploy live independently within a 24–72 hour take-home window.',
-      },
-      {
-        label: 'Real SQL & Database Thinking',
-        text: 'Design clean normalized relational schemas with foreign keys and write raw JOINs, GROUP BY, subqueries, and indexes instead of blindly guessing with an ORM.',
-      },
-      {
-        label: 'Calm Debugging & Code Hygiene',
-        text: 'Diagnose 500 server errors or broken React state by reading network tabs, stack traces, server logs, and unfamiliar multi-file codebases out loud without pasting the whole repo into AI.',
-      },
-      {
-        label: 'Practical Logic + Applied AI',
-        text: 'Clean Easy–Medium DSA (arrays, strings, hash maps, two pointers, sliding window, basic trees) plus real LLM API integration (streaming, structured JSON, error handling, token-cost awareness).',
-      },
-    ],
-  },
-  {
-    id: 'golden-resume',
-    code: '2.2',
-    title: 'The Golden Resume Rule & Anti-Fluff Discipline',
-    bullets: [
-      {
-        text: 'Every keyword on a submitted resume is permission for a 15-minute deep grill. Never stuff 30+ buzzwords onto a college intern PDF—keep live PDFs to 12–16 high-signal, proven tools backed directly inside Experience and Project bullets.',
-      },
-      {
-        text: 'Maintain 1 Master Skills Doc, export targeted 1-page PDFs matched to real JDs (standard single-column layout, quantified impact metrics).',
-      },
-      {
-        text: 'Only add a skill to your live resume AFTER shipping working code with it. If an interviewer asks about scale (e.g., Kafka/Queues), drop it in conversation ("At this scale I used Postgres/Redis; at higher volume I\'d decouple with BullMQ or Kafka") rather than bluffing on paper.',
-      },
-    ],
-  },
-  {
-    id: 'ai-dependence',
-    code: '2.3',
-    title: 'The "AI Dependence" Trap & Mandatory No-AI Rules',
-    bullets: [
-      {
-        text: 'Many startups allow AI during take-home assignments, then immediately run a live screen-share code review ("Why did you structure this route this way? Add a search filter or fix this bug live"). Freezing on AI-written code means instant rejection.',
-      },
-      {
-        label: 'DSA 20-Minute No-AI Struggle Rule',
-        text: 'Attempt every DSA problem cold for at least 20 minutes before checking hints; code the solution yourself without copy-pasting. Target solving unseen Medium problems in 25–30 minutes.',
-      },
-      {
-        label: 'Responsible AI-Assisted Dev',
-        text: 'When using Claude Code, Cursor, or GitHub Copilot in projects, break tasks into small verifiable steps, inspect every line, catch edge-case bugs, and verify with tests before committing.',
-      },
-    ],
-  },
-  {
-    id: 'github-standards',
-    code: '2.4',
-    title: 'GitHub, Live-Deployment & Project Ownership Standards',
-    bullets: [
-      {
-        label: 'Zero Tutorial Clones',
-        text: 'Never list generic Netflix/Spotify/to-do clones. Projects must prove real engineering guarantees (RBAC isolation, race-condition locks, idempotency, latency measurements, or real bug fixes).',
-      },
-      {
-        label: '30-Second Recruiter Check',
-        text: 'Every deployed URL must stay live and fast; every repo needs clean incremental commit history (never 2 giant AI dumps) and a clear README with problem statement, architecture diagram, tech-stack trade-offs ("Why PostgreSQL over MongoDB?"), local setup, and known limitations.',
-      },
-      {
-        label: 'Ownership Defense',
-        text: 'For both projects and your live internship, be ready to walk through exact PRs you owned, what broke in production, how you isolated the bug, and what trade-offs you made.',
-      },
-    ],
-  },
-  {
-    id: 'spoken-comm',
-    code: '2.5',
-    title: 'Spoken Communication & "Think Out Loud" Habit',
-    bullets: [
-      {
-        text: 'Solving DSA silently fails live rounds. Practice 10 minutes daily explaining your code, API design, or DSA dry-run out loud in clear English (constraints → brute force → optimal → Big-O).',
-      },
-      {
-        text: 'Always prepare a crisp 60–90 second Loom video walkthrough for assignments and cold founder pitches. For mass-recruiter automated voice tests (Cognizant/Versant B1), always use a wired headset in a silent room.',
-      },
-    ],
-  },
-  {
-    id: 'outreach-portals',
-    code: '2.6',
-    title: 'Distribution, Outreach & Off-Campus Windows (Zero Waiting)',
-    bullets: [
-      {
-        label: 'Startup Channels',
-        text: 'Apply within the first 2–6 hours on Wellfound, LinkedIn recent hiring posts, and YC Work at a Startup (bypass 500+ Easy Apply queues). Pair applications with short direct DMs/cold emails to founders and engineering leads containing 2 live URLs + a 60-second demo clip, followed by a polite 4–5 day follow-up.',
-      },
-      {
-        label: 'Service-Based Official Portals (Set up early, zero third-party fees)',
-        text: 'Register and keep profiles verified across official channels:',
-        subBullets: [
-          'a. TCS NextStep (IT category — must click "Apply For Drive")',
-          'b. Superset (Capgemini Exceller, Cognizant GenC Next, Wipro)',
-          'c. Infosys Careers / Naukri + T&P registration for HackWithInfy (historically Feb registration for pre-final year)',
-          'd. Accenture (one active application rule) & Deloitte USI (6-month cooldown)',
-          'e. HCLTech AMP',
-        ],
-      },
-      {
-        label: 'Key Competitive Hiring Windows to Watch',
-        text: 'Infosys HackWithInfy (early Feb 2027), Flipkart GRiD (June 2027), 7th-Sem Campus Season (July–Aug 2027), TCS Free All-India NQT (Feb–Mar 2028).',
-      },
-    ],
-  },
-  {
-    id: 'red-flags',
-    code: '2.7',
-    title: 'Early-Career Startup Red Flags to Avoid',
-    bullets: [
-      {
-        label: 'No-Mentor Trap',
-        text: 'Avoid being the sole developer with zero senior code reviews.',
-      },
-      {
-        label: 'Agency Trap',
-        text: 'Prefer real product companies over cheap outsourcing shops.',
-      },
-      {
-        label: 'Prep Starvation Trap',
-        text: 'Never stop DSA/System Design once hired.',
-      },
-      {
-        label: 'Title Inflation Trap & Early Job-Hopping',
-        text: 'Focus on real technical depth; aim for 1.5–2.5+ years in full-time roles.',
-      },
-    ],
-  },
-]
-
-export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
-  {
-    id: 'domain-1-js-ts',
-    number: 1,
-    title: '1. JavaScript (ES6+) & TypeScript',
-    category: 'JS/TS',
-    referenceSource: 'W3Schools.com/js & /typescript',
-    targetPhaseAndDepth:
-      'Month 1 (W3Schools.com/js & /typescript — Deep Core, Zero AI Crutches)',
-    rawDescription:
-      'W3Schools JS Objects & Functions (Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps, Scope, Hoisting, Strict Mode, this, Arrow Functions, Parameters, Invocation, call/apply/bind, Closures, Classes/Inheritance/Static), JS Async & Web APIs (Callbacks, Asynchronous, Promises, Async/Await, Modules, JSON, Web Fetch API, try/catch). W3Schools TypeScript (Intro, Get Started tsconfig.json, Simple Types, Special Types any/unknown/never, Arrays, Tuples, Object Types, Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes, Basic Generics, Utility Types Partial/Required/Record/Omit/Pick/Exclude/ReturnType, keyof, Null & Undefined, Definitely Typed).',
-    topics: [
-      {
-        id: 'js-objects',
-        label:
-          'W3Schools JS Objects: Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps',
-      },
-      {
-        id: 'js-scope-this',
-        label: 'W3Schools JS Scope, Hoisting, Strict Mode & this',
-      },
-      {
-        id: 'js-functions-closures',
-        label:
-          'W3Schools JS Functions: Arrow Functions, Parameters, Invocation, call/apply/bind, Closures',
-      },
-      {
-        id: 'js-classes',
-        label: 'W3Schools JS Classes: Intro, Inheritance & Static',
-      },
-      {
-        id: 'js-async-promises',
-        label:
-          'W3Schools JS Async: Callbacks, Asynchronous, Promises, Async/Await',
-      },
-      {
-        id: 'js-modules-fetch',
-        label: 'W3Schools JS Modules, JSON, Web Fetch API & try/catch',
-      },
-      {
-        id: 'ts-basics',
-        label:
-          'W3Schools TS Part 1: Intro, tsconfig.json, Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
-      },
-      {
-        id: 'ts-types-classes',
-        label:
-          'W3Schools TS Part 2: Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
-      },
-      {
-        id: 'ts-generics-utility',
-        label:
-          'W3Schools TS Part 3: Basic Generics, Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
-      },
-    ],
-  },
-  {
-    id: 'domain-2-frontend',
-    number: 2,
-    title: '2. Frontend (React & Next.js)',
-    category: 'Frontend',
-    referenceSource: 'W3Schools.com/react + Official Docs',
-    targetPhaseAndDepth:
-      'Month 1–2 (W3Schools.com/react + Next.js/Tailwind/Shadcn/RHF+Zod/TanStack/Zustand Official Docs)',
-    rawDescription:
-      'W3Schools React (Intro, Get Started Vite + TS, ES6, Render HTML, JSX, Components, Props, Events, Conditionals, Lists/Keys, Forms, CSS Styling, React Router, Memo, Hooks: useState, useEffect + AbortController, useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks). Official Docs: Tailwind CSS, Shadcn UI / Radix, Zod + React Hook Form, Next.js App Router (nextjs.org/learn Ch 1–5, 7–9, 12: File-based Routing, nested layout.tsx, Route Groups, Dynamic Routes [id], Server vs Client Components, Streaming loading.tsx, error.tsx, not-found.tsx, Metadata, Route Handlers, middleware.ts), TanStack Query (useQuery, useMutation, invalidation, optimistic updates), Zustand.',
-    topics: [
-      {
-        id: 'fe-react-part1',
-        label:
-          'W3Schools React Part 1: Intro, Vite+TS, ES6, Render HTML, JSX, Components, Props',
-      },
-      {
-        id: 'fe-react-part2',
-        label:
-          'W3Schools React Part 2: Events, Conditionals, Lists (Keys), Forms, CSS Styling',
-      },
-      {
-        id: 'fe-react-hooks1',
-        label:
-          'W3Schools React Part 3 (Hooks 1): Router, Memo, useState, useEffect (cleanup & AbortController)',
-      },
-      {
-        id: 'fe-react-hooks2',
-        label:
-          'W3Schools React Part 4 (Hooks 2): useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks',
-      },
-      {
-        id: 'fe-tailwind-shadcn',
-        label:
-          'Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints) + Shadcn UI / Radix primitives',
-      },
-      {
-        id: 'fe-zod-rhf',
-        label:
-          'Official Docs: Zod Schema Validation + React Hook Form (useForm, zodResolver)',
-      },
-      {
-        id: 'fe-next-routing',
-        label:
-          'Next.js App Router (nextjs.org/learn Ch 1–5): Routing, layout.tsx, Route Groups, [id], Link & useRouter',
-      },
-      {
-        id: 'fe-next-rsc-streaming',
-        label:
-          'Next.js App Router (Ch 7–9, 12): Server vs Client Components, Streaming loading.tsx, error.tsx, Metadata',
-      },
-      {
-        id: 'fe-next-api-middleware',
-        label:
-          'Next.js APIs & Middleware: Route Handlers (route.ts), middleware.ts & NEXT_PUBLIC_ vs server-only',
-      },
-      {
-        id: 'fe-tanstack-query',
-        label:
-          'TanStack Query: QueryClientProvider, useQuery, useMutation, invalidateQueries & optimistic rollback',
-      },
-      {
-        id: 'fe-zustand',
-        label:
-          'Zustand: Typed stores, selectors, Client UI vs Server State & persist middleware',
-      },
-    ],
-  },
-  {
-    id: 'domain-3-backend',
-    number: 3,
-    title: '3. Backend, APIs & Auth',
-    category: 'Backend',
-    referenceSource: 'W3Schools.com/nodejs + Express Official Docs',
-    targetPhaseAndDepth:
-      'Month 1–2 (W3Schools.com/nodejs + Express Docs + Auth) → Month 3–4 (WebSockets, SSE, Webhooks, Payments)',
-    rawDescription:
-      'W3Schools Node.js (Intro, Get Started, Modules, HTTP Module, File System fs, URL Module, NPM, Events EventEmitter). Express.js Official Docs: Express + TS (tsx), layered folder structure (routes → controllers → services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware, pg Pool integration. Month 2–4: Password hashing (bcrypt/argon2), JWT access + refresh token rotation, HttpOnly cookies, OAuth 2.0 (Google login), RBAC, WebSockets (Socket.io / ws), Server-Sent Events (SSE), Webhooks (signature verification & idempotency), Razorpay payment flow.',
-    topics: [
-      {
-        id: 'be-node-w3s',
-        label:
-          'W3Schools Node.js: Intro, Get Started, Modules, HTTP, File System (fs), URL, NPM, Events (EventEmitter)',
-      },
-      {
-        id: 'be-express-ts',
-        label:
-          'Express.js + TS (Official Docs): tsx, layered routes → controllers → services, CORS, Helmet',
-      },
-      {
-        id: 'be-express-errors-zod',
-        label:
-          'Express Middleware: Centralized errorHandler, AppError & Zod validation middleware',
-      },
-      {
-        id: 'be-express-pg',
-        label:
-          'Express + PostgreSQL: pg Pool parameterized queries, CRUD, filtering & pagination',
-      },
-      {
-        id: 'be-hashing-jwt',
-        label:
-          'Auth (Month 2): bcrypt/argon2, JWT access + refresh token rotation & HttpOnly cookies',
-      },
-      {
-        id: 'be-oauth-rbac',
-        label: 'Auth (Month 2): OAuth 2.0 (Google login) & Role-Based Access Control (RBAC)',
-      },
-      {
-        id: 'be-realtime-ws-sse',
-        label: 'Real-Time (Month 3–4): WebSockets (Socket.io / ws) & Server-Sent Events (SSE)',
-      },
-      {
-        id: 'be-webhooks-razorpay',
-        label:
-          'Integrations (Month 3–4): Webhooks (signature verification & idempotency) & Razorpay payment flow',
-      },
-    ],
-  },
-  {
-    id: 'domain-4-databases',
-    number: 4,
-    title: '4. Databases & Caching',
-    category: 'Database',
-    referenceSource: 'W3Schools.com/postgresql + Prisma/Redis Docs',
-    targetPhaseAndDepth:
-      'Month 1 (W3Schools.com/postgresql) → Month 2 (Prisma) → Month 3 (Redis + Advanced SQL)',
-    rawDescription:
-      'W3Schools PostgreSQL Part 1 (Intro, Install, Get Started, CREATE TABLE, INSERT INTO, SELECT, ALTER TABLE, UPDATE, DELETE, DROP TABLE), Part 2 (Operators, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS Aliases), Part 3 (INNER/LEFT/RIGHT/FULL/CROSS JOIN, UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE) + B-Tree Indexes & EXPLAIN ANALYZE. Month 2–3: Prisma ORM (schema modeling, relations, $transaction, preventing N+1), Redis (Cache-Aside, TTL expiry, session/token storage, distributed locks NX/EX, sliding-window rate limiting).',
-    topics: [
-      {
-        id: 'db-pg-part1',
-        label:
-          'W3Schools PostgreSQL Part 1: Intro, Install, CREATE TABLE, INSERT INTO, SELECT, ALTER, UPDATE, DELETE, DROP',
-      },
-      {
-        id: 'db-pg-part2',
-        label:
-          'W3Schools PostgreSQL Part 2: Operators, DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS',
-      },
-      {
-        id: 'db-pg-part3',
-        label:
-          'W3Schools PostgreSQL Part 3: INNER/LEFT/RIGHT/FULL/CROSS JOIN, UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE',
-      },
-      {
-        id: 'db-indexing-explain',
-        label: 'PostgreSQL Indexes & Performance: B-Tree Indexes & EXPLAIN ANALYZE',
-      },
-      {
-        id: 'db-prisma',
-        label: 'Prisma ORM (Month 2): Schema modeling, relations, $transaction & preventing N+1',
-      },
-      {
-        id: 'db-redis-cache',
-        label: 'Redis (Month 3): Cache-Aside pattern, TTL expiry & session/token storage',
-      },
-      {
-        id: 'db-redis-locks-ratelimit',
-        label: 'Redis (Month 3): Distributed locks (NX/EX) & sliding-window rate limiting',
-      },
-    ],
-  },
-  {
-    id: 'domain-5-cloud-devops',
-    number: 5,
-    title: '5. Cloud, DevOps & Testing',
-    category: 'Cloud/DevOps',
-    referenceSource: 'W3Schools.com/git + AWS/Docker Docs',
-    targetPhaseAndDepth:
-      'Month 1–2 (W3Schools.com/git, Vercel, Postman) → Month 3–4 (Docker, CI/CD, AWS, Vitest, Playwright)',
-    rawDescription:
-      'W3Schools Git & GitHub (Git Intro, Get Started, New Files, Staging, Commit, Branch, Branch Merge, Pull, Push, Pull Request, Fork, Clone, .gitignore, SSH, Undo: Revert/Reset/Amend). Month 2–4: Linux CLI & Networking (SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx reverse proxy), Containers (Dockerfile multi-stage builds, Docker Compose App + Postgres + Redis), CI/CD (GitHub Actions lint/test/build/deploy), Cloud (Vercel frontend, AWS EC2, RDS, S3 presigned URLs, IAM least-privilege, Security Groups), Testing (Postman collections, Vitest + Supertest, Playwright E2E).',
-    topics: [
-      {
-        id: 'ops-git-basics',
-        label:
-          'W3Schools Git Basics: Intro, Get Started, New Files, Staging, Commit, Branch, Branch Merge',
-      },
-      {
-        id: 'ops-github-undo',
-        label:
-          'W3Schools GitHub & Undo: Pull, Push, Pull Request, Fork, Clone, .gitignore, SSH, Revert/Reset/Amend',
-      },
-      {
-        id: 'ops-linux-nginx',
-        label:
-          'Linux CLI & Networking (Month 3): SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx',
-      },
-      {
-        id: 'ops-docker',
-        label:
-          'Containers (Month 3): Dockerfile (multi-stage builds) & Docker Compose (App + Postgres + Redis)',
-      },
-      {
-        id: 'ops-cicd',
-        label: 'CI/CD (Month 3): GitHub Actions (automated lint, test, build, deploy)',
-      },
-      {
-        id: 'ops-vercel-aws',
-        label:
-          'Cloud: Vercel & AWS Core (EC2, RDS, S3 presigned URLs, IAM least-privilege, Security Groups)',
-      },
-      {
-        id: 'ops-testing',
-        label: 'Testing: Postman collections, Vitest (+ Supertest) & Playwright E2E',
-      },
-    ],
-  },
-  {
-    id: 'domain-6-genai',
-    number: 6,
-    title: '6. Applied GenAI & Modern Tooling',
-    category: 'AI',
-    referenceSource: 'Official Docs (Gemini/OpenAI/Claude, Vercel AI SDK, pgvector, MCP)',
-    targetPhaseAndDepth: 'Month 4 (Integrated inside Project 2 Flagship)',
-    rawDescription:
-      'Tier 1: Gemini/OpenAI/Claude APIs, Vercel AI SDK, system prompts, Zod structured JSON outputs, tool/function calling. Tier 2: SSE streaming UI, timeouts, retries, rate limiting, token/cost logging, prompt-injection guardrails. Tier 3: RAG pipeline (document parsing, chunking strategy, embeddings, PostgreSQL pgvector similarity search, grounded citations). Bonus Differentiator: Building 1 lightweight MCP (Model Context Protocol) server exposing app tools. AI-Assisted Dev: Verified workflows with Claude Code / Cursor / GitHub Copilot.',
-    topics: [
-      {
-        id: 'ai-tier1',
-        label:
-          'Tier 1: Gemini/OpenAI/Claude APIs, Vercel AI SDK, system prompts, Zod JSON, tool calling',
-      },
-      {
-        id: 'ai-tier2',
-        label:
-          'Tier 2: SSE streaming UI, timeouts, retries, rate limiting, token/cost logging, prompt-injection guardrails',
-      },
-      {
-        id: 'ai-tier3',
-        label:
-          'Tier 3: RAG pipeline (parsing, chunking, embeddings, pgvector search, grounded citations)',
-      },
-      {
-        id: 'ai-mcp',
-        label: 'Bonus Differentiator: 1 lightweight MCP (Model Context Protocol) server',
-      },
-      {
-        id: 'ai-assisted-dev',
-        label: 'AI-Assisted Dev: Verified workflows with Claude Code / Cursor / GitHub Copilot',
-      },
-    ],
-  },
-  {
-    id: 'domain-7-dsa',
-    number: 7,
-    title: '7. Java + DSA (Constant Daily Core)',
-    category: 'DSA',
-    referenceSource: 'W3Schools.com/java & /dsa',
-    targetPhaseAndDepth:
-      'Daily from Week 1 → Graduation (W3Schools.com/java & /dsa order + NeetCode/LeetCode)',
-    rawDescription:
-      'W3Schools Java (Basics 1 & 2, Methods & Recursion, OOP 1 & 2, Data Structures: ArrayList, LinkedList, List Sorting/Comparable/Comparator, HashMap, HashSet, Iterator, Wrapper Classes, Exceptions, Lambda). W3Schools DSA (Month 1: Intro, Simple Algorithm, Arrays, Bubble/Selection/Insertion/Quick/Merge/Counting/Radix Sort, Linear/Binary Search, Time Complexity, Linked Lists, Stacks, Queues, Hash Tables/Sets/Maps, Trees, Binary Trees, Binary Search Trees, AVL Trees; Month 2+: Graphs, Shortest Path, Minimum Spanning Tree, Dynamic Programming). Weekly LeetCode contests (target public rating 1600+).',
-    topics: [
-      {
-        id: 'dsa-java-basics',
-        label:
-          'W3Schools Java Basics 1 & 2: Intro, Syntax, Variables, Casting, Operators, Strings, Math, Control Flow, Arrays',
-      },
-      {
-        id: 'dsa-java-methods-oop',
-        label:
-          'W3Schools Java Methods & OOP: Overloading, Scope, Recursion, Classes, Encapsulation, Inheritance, Polymorphism, Abstraction, Interfaces, Enums',
-      },
-      {
-        id: 'dsa-java-collections',
-        label:
-          'W3Schools Java Data Structures: ArrayList, LinkedList, Sorting (Comparable/Comparator), HashMap, HashSet, Iterator, Wrapper, Lambda',
-      },
-      {
-        id: 'dsa-w3s-intro-arrays',
-        label:
-          'W3Schools DSA Intro & Arrays: DSA HOME, Simple Algorithm, Arrays & Time Complexity',
-      },
-      {
-        id: 'dsa-w3s-sorting-search',
-        label:
-          'W3Schools DSA Sorting & Searching: Bubble, Selection, Insertion, Quick, Merge, Counting, Radix, Linear & Binary Search',
-      },
-      {
-        id: 'dsa-w3s-linear',
-        label:
-          'W3Schools DSA Linear Structures: Linked Lists (Singly/Doubly/Circular), Stacks & Queues (ArrayDeque)',
-      },
-      {
-        id: 'dsa-w3s-hashing',
-        label:
-          'W3Schools DSA Hash Tables: Hash Functions, Collisions, Hash Sets & Hash Maps',
-      },
-      {
-        id: 'dsa-w3s-trees',
-        label:
-          'W3Schools DSA Trees (Week 4): Binary Trees, Pre/In/Post-order Traversals, Binary Search Trees & AVL Trees',
-      },
-      {
-        id: 'dsa-w3s-graphs-dp',
-        label:
-          'W3Schools DSA Month 2+: Graphs, Shortest Path, Minimum Spanning Tree & Dynamic Programming',
-      },
-      {
-        id: 'dsa-contests',
-        label: 'Weekly LeetCode Contests (target public rating 1600+)',
-      },
-    ],
-  },
-  {
-    id: 'domain-8-core-cs',
-    number: 8,
-    title: '8. Core CS & LLD (Constant Core)',
-    category: 'Core CS',
-    referenceSource: 'Core CS Fundamentals & LLD',
-    targetPhaseAndDepth:
-      'Wave 1 (Months 1–3: SQL/HTTP/OOP) → Wave 2 (Months 4–6: OS/CN/DBMS/LLD)',
-    rawDescription:
-      'DBMS: ACID, normalization (1NF–BCNF), indexing, transactions, locks. Computer Networks: URL lifecycle, DNS, TCP 3-way handshake, TCP vs UDP, HTTP/HTTPS/TLS, REST vs WebSockets vs SSE, CORS, Cookies/Sessions. Operating Systems: processes vs threads, concurrency/mutex/semaphores, deadlocks, scheduling, stack vs heap, virtual memory/paging. OOP & LLD: SOLID principles, design patterns (Strategy, Factory, Observer, Singleton), clean schema/API design, machine coding basics.',
-    topics: [
-      {
-        id: 'cs-dbms',
-        label: 'DBMS: ACID, normalization (1NF–BCNF), indexing, transactions & locks',
-      },
-      {
-        id: 'cs-cn-basics',
-        label: 'Computer Networks: URL lifecycle, DNS, TCP 3-way handshake & TCP vs UDP',
-      },
-      {
-        id: 'cs-cn-web',
-        label:
-          'Computer Networks: HTTP/HTTPS/TLS, REST vs WebSockets vs SSE, CORS, Cookies/Sessions',
-      },
-      {
-        id: 'cs-os-concurrency',
-        label: 'Operating Systems: processes vs threads, mutex/semaphores & deadlocks',
-      },
-      {
-        id: 'cs-os-memory',
-        label: 'Operating Systems: scheduling, stack vs heap & virtual memory/paging',
-      },
-      {
-        id: 'cs-lld',
-        label:
-          'OOP & LLD: SOLID, patterns (Strategy, Factory, Observer, Singleton), clean schema/API & machine coding',
-      },
-    ],
-  },
-  {
-    id: 'domain-9-locked',
-    number: 9,
-    title: '9. LOCKED PHASE 2 MODULES (DO NOT START UNTIL MONTH 7)',
-    category: 'LOCKED',
-    referenceSource: 'Parked Until Month 7 (Post-Internship Prep)',
-    targetPhaseAndDepth: 'Strictly Parked Until Month 7 (Post-Internship Prep)',
-    rawDescription:
-      'Core Java Internals (HashMap internals, Streams/Lambdas, JVM memory, basic multithreading), Spring Boot 3+ (IoC/DI, Spring MVC, Spring Data JPA/Hibernate, Spring Security JWT, JUnit 5, Mockito, Swagger, 1 deployed Java project), Redux Toolkit basics, Entry Cloud Cert (AZ-900 / AWS CP). Pre-Drive 4–6 Week Sprint: Quantitative Aptitude, Logical/Game Reasoning, Pseudocode/Automata Fix, Automated Spoken English (Versant/Cognizant).',
-    topics: [
-      {
-        id: 'p2-java-internals',
-        label:
-          'Core Java Internals (HashMap internals, Streams/Lambdas, JVM memory, basic multithreading)',
-      },
-      {
-        id: 'p2-spring-boot',
-        label:
-          'Spring Boot 3+ (IoC/DI, Spring MVC, Spring Data JPA/Hibernate, Spring Security JWT, JUnit 5, Mockito, Swagger, 1 deployed Java project)',
-      },
-      {
-        id: 'p2-redux-cert',
-        label: 'Redux Toolkit basics & Entry Cloud Cert (AZ-900 / AWS CP)',
-      },
-      {
-        id: 'p2-aptitude-sprint',
-        label:
-          'Pre-Drive 4–6 Week Sprint: Quantitative Aptitude, Logical/Game Reasoning, Pseudocode/Automata Fix, Automated Spoken English (Versant/Cognizant)',
-      },
-    ],
-    locked: true,
-  },
-]
+export const PLAYBOOK_SECTIONS: PlaybookSection[] = []
+export const SYLLABUS_DOMAINS: SyllabusDomain[] = []
 
 export const MACRO_EXECUTION_MAP: MacroMonth[] = [
   {
-    month: 'Month 1 (Weeks 1–4)',
+    month: 'Month 1 (Jan 2027)',
     primaryLearningAndBuildFocus:
-      'W3Schools JS (Objects/Functions/Classes/Async/Fetch) & TypeScript, W3Schools React + Tailwind/Shadcn/Zod/RHF, Next.js App Router + TanStack Query + Zustand, W3Schools Node.js + Express.js + W3Schools PostgreSQL',
+      'JavaScript (Basics → Objects/Closures → Async/Promises → DOM/Fetch/Debugging)',
     javaDsaMilestone:
-      'W3Schools Java Basics/OOP/Collections + W3Schools DSA (Intro, Sorting, Searching, Linked Lists, Stacks, Queues, Hash Tables, Trees, BST, AVL) + ~25–30 LeetCode problems',
+      'Java (Basics → OOP → Collections → Lambdas/File Handling) + DSA (Sorting, Searching, Linked Lists, Stacks, Queues, Hash Tables, Trees, BST, AVL)',
     coreCsAndCommFocus:
-      'W3Schools Git & GitHub, HTTP/REST, CORS, ACID/Normalization, daily 10-min English code walkthrough',
+      'Git & GitHub + Core CS (DBMS, OS, CN, OOP) + daily 10-min English walkthrough',
     concreteDeliverable:
-      'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete; Project 1 ER diagram & API spec ready',
+      'Month-1 JS DOM/Fetch capstone + Java DSA implementations + ~20–25 cold LeetCode problems',
   },
   {
-    month: 'Month 2 (Weeks 5–8)',
+    month: 'Month 2 (Feb 2027)',
     primaryLearningAndBuildFocus:
-      'Prisma ORM, JWT + Refresh Tokens, OAuth 2.0, RBAC, Postman testing, live deployment → BUILD & SHIP PROJECT 1 (3–4 Weeks Hard Cap)',
+      'TypeScript, React, Tailwind/Shadcn, Next.js App Router, Node/Express, PostgreSQL, Prisma ORM, JWT + RBAC → BUILD & SHIP PROJECT 1',
     javaDsaMilestone:
-      'W3Schools DSA Graphs → Shortest Path → Minimum Spanning Tree + ~30–35 LeetCode problems (Binary Search, Linked Lists, Stacks & Queues); total ~60 solved',
+      '30–35 problems (Binary Search, Linked Lists, Stacks & Queues); total ~55–60 solved',
     coreCsAndCommFocus:
       'DBMS ACID, normalization, auth/cookies vs JWT, debugging logs without AI',
     concreteDeliverable:
-      'Project 1 live URL + architectural README; export 1-Page V1 Resume; optimize LinkedIn; start light market tests',
+      'Project 1 live URL + architectural README; export 1-Page V1 Resume; optimize LinkedIn',
   },
   {
-    month: 'Month 3 (Weeks 9–12)',
+    month: 'Month 3 (Mar 2027)',
     primaryLearningAndBuildFocus:
-      'Vitest API/unit tests, Docker + Docker Compose, GitHub Actions CI/CD, Linux CLI & Nginx, AWS (EC2/RDS/S3/IAM), Redis (caching + rate limits + locks) → PROJECT 2 CORE & INFRA',
+      'Vitest API/unit tests, Docker + Docker Compose, GitHub Actions CI/CD, Linux CLI & Nginx, AWS (EC2/RDS/S3/IAM), Redis → PROJECT 2 CORE & INFRA',
     javaDsaMilestone:
-      '30 problems (Trees, BST, Recursion, Backtracking); start weekly LeetCode contests; total ~90 solved',
+      '30 problems (Trees, BST, Recursion, Backtracking); weekly LeetCode contests; total ~90 solved',
     coreCsAndCommFocus:
-      'Operating Systems (processes, threads, deadlocks, memory) + Advanced SQL (CTEs, Window Functions, EXPLAIN ANALYZE)',
+      'Operating Systems + Advanced SQL (CTEs, Window Functions, EXPLAIN ANALYZE)',
     concreteDeliverable:
       'Project 2 containerized & deployed live on AWS with CI/CD pipeline + Redis caching/rate limiting verified',
   },
   {
-    month: 'Month 4 (Weeks 13–16)',
+    month: 'Month 4 (Apr 2027)',
     primaryLearningAndBuildFocus:
-      'WebSockets / SSE, Webhooks & Razorpay payments, Applied GenAI (Vercel AI SDK, Zod structured JSON, pgvector RAG, token tracking, optional MCP server), Playwright E2E → FINISH PROJECT 2',
-    javaDsaMilestone: '30 problems (Heaps, Greedy, intro Graphs); total ~120 solved',
+      'WebSockets / SSE, Webhooks & Razorpay, Applied GenAI (Vercel AI SDK, Zod structured JSON, pgvector RAG, optional MCP server), Playwright E2E → FINISH PROJECT 2',
+    javaDsaMilestone: '30 problems (Heaps, Greedy, Graphs); total ~120 solved',
     coreCsAndCommFocus:
-      'Computer Networks (TCP/TLS/DNS deep dive) + OOP/SOLID & LLD basics + protect semester exams',
+      'Computer Networks (TCP/TLS/DNS) + OOP/SOLID & LLD basics + semester exam protection',
     concreteDeliverable:
-      'Project 2 (Flagship) 100% live + load/edge-case tested + 60-sec Loom demo + updated 1-Page V2 Resume',
+      'Project 2 (Flagship) 100% live + 60-sec Loom demo + updated 1-Page V2 Resume',
   },
   {
-    month: 'Month 5 (Weeks 17–20)',
+    month: 'Month 5 (May 2027)',
     primaryLearningAndBuildFocus:
       'Codebase polish, live debugging drills without AI, 24–72h mock take-home sprints, high-volume internship outreach',
     javaDsaMilestone:
-      'W3Schools DSA Dynamic Programming + 25–30 problems (Graphs + 1D DP basics + revision of missed Mediums); total ~145–150 solved',
+      '25–30 problems (Graphs + 1D DP basics + revision of missed Mediums); total ~145–150 solved',
     coreCsAndCommFocus:
       'Full mock technical interviews (project trade-off defense + live SQL + Core CS Q&A)',
     concreteDeliverable:
-      '15–20 targeted applications/week (Wellfound, LinkedIn 2–6h posts) + 10–15 personalized founder/eng cold DMs & emails/week',
+      '15–20 targeted applications/week + 10–15 personalized founder/eng cold DMs & emails/week',
   },
   {
-    month: 'Month 6 (Weeks 21–24)',
+    month: 'Month 6 (Jun 2027)',
     primaryLearningAndBuildFocus:
       'Active startup interview loops, take-home assignments, live code-review rounds, offer evaluation & negotiation',
     javaDsaMilestone:
@@ -717,1452 +147,1779 @@ export const MACRO_EXECUTION_MAP: MacroMonth[] = [
 export const DAILY_OPERATING_RHYTHM: DailyRhythmBlock[] = [
   {
     block: 'A',
-    title: 'Block A — Java + DSA',
-    duration: '1 hr 15 min',
+    title: 'Section 1 — JavaScript',
+    duration: '1 hr 00 min',
     description:
-      'Non-negotiable first block or fixed daily slot. Follow W3Schools Java & W3Schools DSA chapter order cleanly while applying the 20-minute no-AI struggle rule on LeetCode drills.',
+      'Synced directly to JavaScript topics: basics, objects, arrays, closures, async/Promises, DOM & Fetch.',
   },
   {
     block: 'B',
-    title: 'Block B — Main Full-Stack Track',
-    duration: '2 hrs 15 min',
+    title: 'Section 2 & 3 — Java (45m) + DSA (45m)',
+    duration: '1 hr 30 min',
     description:
-      'Hands-on coding following W3Schools JS/TS/React/Node/PostgreSQL order + official docs for Next.js, Tailwind/Shadcn, RHF/Zod, TanStack Query, Zustand & Express.',
+      'Core Java & Collections (45m) + DSA algorithms & LeetCode practice using the 20-min No-AI rule (45m).',
   },
   {
     block: 'C',
-    title: 'Block C — Core CS + Communication + Git',
+    title: 'Section 4 — Core CS, Git & Comm',
     duration: '30 min',
     description:
-      "20 mins targeted Core CS + W3Schools Git/GitHub concept + 10 mins explaining today's code or logic out loud in English + pushing clean atomic commits to GitHub.",
+      'Git/GitHub + Core CS fundamentals + 10-min spoken English walkthrough. Sundays are Catch-Up/Review Buffer Days.',
   },
 ]
 
 export const WEEK_METADATA: WeekMeta[] = [
   {
     weekNumber: 1,
-    title:
-      'WEEK 1: W3Schools Java Basics & OOP | W3Schools JavaScript (Advanced/Async) & TypeScript | W3Schools Git',
-    goal: 'Master Java basics & OOP, JS Functions/Classes/Async, full TypeScript, and Git strictly following W3Schools chapter order.',
+    title: 'WEEK 1 (Jan 1 – Jan 3, 2027): Launch & First Buffer',
+    goal: 'Set up JDK, Git & JS environment, learn core syntax/variables/arrays, and use Sunday Jan 3 as your first review buffer.',
     dayStart: 1,
-    dayEnd: 7,
+    dayEnd: 3,
   },
   {
     weekNumber: 2,
-    title:
-      'WEEK 2: W3Schools Java Collections & DSA Start | W3Schools React (Exact Order) + Tailwind/Shadcn/Zod',
-    goal: 'Finish W3Schools Java Data Structures, begin W3Schools DSA, and complete the entire W3Schools React tutorial + modern form/UI tooling.',
-    dayStart: 8,
-    dayEnd: 14,
+    title: 'WEEK 2 (Jan 4 – Jan 10, 2027): Control Flow, Arrays & Basic Sorting',
+    goal: 'Master JS strings/arrays/loops/maps, Java methods & recursion, Bubble/Selection/Insertion/Quick Sort, and Git branching.',
+    dayStart: 4,
+    dayEnd: 10,
   },
   {
     weekNumber: 3,
-    title:
-      'WEEK 3: W3Schools DSA (Linked Lists, Stacks, Queues & Hash Tables) | Next.js App Router, TanStack Query & Zustand',
-    goal: 'Master W3Schools DSA linear structures & hash tables in Java while learning Next.js App Router (nextjs.org/learn order), TanStack Query, and Zustand.',
-    dayStart: 15,
-    dayEnd: 21,
+    title: 'WEEK 3 (Jan 11 – Jan 17, 2027): Scope, Closures, Java OOP & Searching',
+    goal: 'Master JS scope/prototypes/closures/classes, Java OOP (Encapsulation, Inheritance, Interfaces), Merge/Binary Search & Linked Lists.',
+    dayStart: 11,
+    dayEnd: 17,
   },
   {
     weekNumber: 4,
-    title:
-      'WEEK 4: W3Schools DSA (Trees Start) | W3Schools Node.js -> Express.js -> W3Schools PostgreSQL (Exact Order)',
-    goal: 'Begin W3Schools DSA Trees in Java while completing W3Schools Node.js, Express.js basics, and the full W3Schools PostgreSQL tutorial—ready to start Project 1 in Week 5.',
-    dayStart: 22,
-    dayEnd: 28,
+    title: 'WEEK 4 (Jan 18 – Jan 24, 2027): Async JS, Java Collections & Linear DSA',
+    goal: 'Master JS Event Loop/Promises/Async-Await, Java ArrayList/HashMap/HashSet, and Stacks, Queues & Hash Tables.',
+    dayStart: 18,
+    dayEnd: 24,
+  },
+  {
+    weekNumber: 5,
+    title: 'WEEK 5 (Jan 25 – Jan 31, 2027): DOM, Fetch API, Java Wrap-Up & Trees/BST',
+    goal: 'Finish JavaScript (DOM, Web Storage, Fetch, Debugging), Java (Exceptions, Threads, Lambdas, File Handling), and DSA Trees/BST/AVL.',
+    dayStart: 25,
+    dayEnd: 31,
   },
 ]
 
-export const MONTH_1_DAYS: DayRoadmapItem[] = [
-  // WEEK 1
+export interface MonthMeta {
+  monthNumber: number
+  shortLabel: string
+  title: string
+  subtitle: string
+  dayStart: number
+  dayEnd: number
+}
+
+const WEEKDAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+const MONTH_SHORT_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+]
+
+function formatCalendarDate(year: number, monthIndex0: number, day: number) {
+  const dt = new Date(Date.UTC(year, monthIndex0, day))
+  const wd = WEEKDAY_NAMES[dt.getUTCDay()]
+  const mn = MONTH_SHORT_NAMES[monthIndex0]
+  const iso = `${year}-${String(monthIndex0 + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+  return {
+    dateIso: iso,
+    dateLabel: `${wd}, ${mn} ${day}`,
+    isSunday: dt.getUTCDay() === 0,
+  }
+}
+
+function makeRangeRefs(
+  stackId: SyllabusRefStackId,
+  startIdx: number,
+  endIdx: number,
+): SyllabusTaskRef[] {
+  const refs: SyllabusTaskRef[] = []
+  for (let i = startIdx; i <= endIdx; i++) {
+    refs.push({ stackId, topicIndex: i })
+  }
+  return refs
+}
+
+function distributeRefs(
+  refs: SyllabusTaskRef[],
+  studyDayCount: number,
+): SyllabusTaskRef[][] {
+  const buckets: SyllabusTaskRef[][] = Array.from(
+    { length: studyDayCount },
+    () => [],
+  )
+  if (studyDayCount === 0 || refs.length === 0) return buckets
+  refs.forEach((ref, idx) => {
+    const bucketIdx = Math.min(
+      studyDayCount - 1,
+      Math.floor((idx * studyDayCount) / refs.length),
+    )
+    buckets[bucketIdx].push(ref)
+  })
+  return buckets
+}
+
+interface MonthGeneratorConfig {
+  monthNumber: number
+  year: number
+  monthIndex0: number
+  daysInMonth: number
+  startDayNumber: number
+  weekGoal: string
+  jsTsRefs: SyllabusTaskRef[]
+  javaRefs: SyllabusTaskRef[]
+  dsaRefs: SyllabusTaskRef[]
+  coreCsRefs: SyllabusTaskRef[]
+  fallbackPractice: {
+    jsTs: string
+    java: string
+    dsa: string
+    coreCs: string
+    proof: string
+  }
+}
+
+function generateMonthSchedule(cfg: MonthGeneratorConfig): {
+  days: DayRoadmapItem[]
+  weeks: WeekMeta[]
+} {
+  const calendarDays = Array.from({ length: cfg.daysInMonth }, (_, i) => {
+    const info = formatCalendarDate(cfg.year, cfg.monthIndex0, i + 1)
+    return {
+      dayOfMonth: i + 1,
+      dayNumber: cfg.startDayNumber + i,
+      ...info,
+    }
+  })
+
+  const studyIndices = calendarDays
+    .map((d, idx) => (!d.isSunday ? idx : -1))
+    .filter((idx) => idx !== -1)
+
+  const jsBuckets = distributeRefs(cfg.jsTsRefs, studyIndices.length)
+  const javaBuckets = distributeRefs(cfg.javaRefs, studyIndices.length)
+  const dsaBuckets = distributeRefs(cfg.dsaRefs, studyIndices.length)
+  const csBuckets = distributeRefs(cfg.coreCsRefs, studyIndices.length)
+
+  // Group calendar days into Monday-Sunday (or partial first) weeks
+  const weeks: WeekMeta[] = []
+  let currentWeekNum = 1
+  let weekStartDayNum = calendarDays[0].dayNumber
+
+  const dayToWeekNum = new Map<number, number>()
+  calendarDays.forEach((d, idx) => {
+    dayToWeekNum.set(d.dayNumber, currentWeekNum)
+    if (d.isSunday || idx === calendarDays.length - 1) {
+      const startDate = calendarDays.find(
+        (c) => c.dayNumber === weekStartDayNum,
+      )!
+      weeks.push({
+        weekNumber: currentWeekNum,
+        title: `WEEK ${currentWeekNum} (${startDate.dateLabel} – ${d.dateLabel}, ${cfg.year})`,
+        goal: cfg.weekGoal,
+        dayStart: weekStartDayNum,
+        dayEnd: d.dayNumber,
+      })
+      if (idx < calendarDays.length - 1) {
+        currentWeekNum += 1
+        weekStartDayNum = calendarDays[idx + 1].dayNumber
+      }
+    }
+  })
+
+  let studyCursor = 0
+  const days: DayRoadmapItem[] = calendarDays.map((cal) => {
+    const wkNum = dayToWeekNum.get(cal.dayNumber) ?? 1
+    const wkMeta = weeks.find((w) => w.weekNumber === wkNum) ?? weeks[0]
+
+    if (cal.isSunday) {
+      return {
+        dayNumber: cal.dayNumber,
+        monthNumber: cfg.monthNumber,
+        dateIso: cal.dateIso,
+        dateLabel: cal.dateLabel,
+        isBufferDay: true,
+        weekNumber: wkNum,
+        weekTitle: wkMeta.title,
+        weekGoal: wkMeta.goal,
+        syllabusRefs: { JS_TS: [], JAVA: [], DSA: [], CORE_CS: [] },
+        practiceTasks: {
+          JS_TS: [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-buf-js`,
+              label: `Buffer: Review & catch up on this week's ${cfg.fallbackPractice.jsTs}`,
+            },
+          ],
+          JAVA: [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-buf-java`,
+              label: `Buffer: Consolidate ${cfg.fallbackPractice.java}`,
+            },
+          ],
+          DSA: [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-buf-dsa`,
+              label: `Buffer: Timed 40-min cold re-solve of missed ${cfg.fallbackPractice.dsa}`,
+            },
+          ],
+          CORE_CS: [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-buf-cs`,
+              label: `Buffer: 2-min English walkthrough & weekly GitHub checkpoint`,
+            },
+          ],
+          PROOF: [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-buf-p`,
+              label: `Sunday Buffer Complete — Week ${wkNum} clean & verified`,
+            },
+          ],
+        },
+        dailyProof: `Sunday Buffer Complete — Week ${wkNum} clean & verified`,
+      }
+    }
+
+    const sIdx = studyCursor++
+    const jsForDay = jsBuckets[sIdx] ?? []
+    const javaForDay = javaBuckets[sIdx] ?? []
+    const dsaForDay = dsaBuckets[sIdx] ?? []
+    const csForDay = csBuckets[sIdx] ?? []
+
+    const jsPractice: PracticeTask[] =
+      jsForDay.length === 0
+        ? [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-js`,
+              label: cfg.fallbackPractice.jsTs,
+            },
+          ]
+        : []
+    const javaPractice: PracticeTask[] =
+      javaForDay.length === 0
+        ? [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-java`,
+              label: cfg.fallbackPractice.java,
+            },
+          ]
+        : []
+    const dsaPractice: PracticeTask[] =
+      dsaForDay.length === 0
+        ? [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-dsa`,
+              label: cfg.fallbackPractice.dsa,
+            },
+          ]
+        : []
+    const csPractice: PracticeTask[] =
+      csForDay.length === 0
+        ? [
+            {
+              id: `m${cfg.monthNumber}-d${cal.dayNumber}-cs`,
+              label: cfg.fallbackPractice.coreCs,
+            },
+          ]
+        : []
+
+    return {
+      dayNumber: cal.dayNumber,
+      monthNumber: cfg.monthNumber,
+      dateIso: cal.dateIso,
+      dateLabel: cal.dateLabel,
+      weekNumber: wkNum,
+      weekTitle: wkMeta.title,
+      weekGoal: wkMeta.goal,
+      syllabusRefs: {
+        JS_TS: jsForDay,
+        JAVA: javaForDay,
+        DSA: dsaForDay,
+        CORE_CS: csForDay,
+      },
+      practiceTasks: {
+        JS_TS: jsPractice,
+        JAVA: javaPractice,
+        DSA: dsaPractice,
+        CORE_CS: csPractice,
+        PROOF: [
+          {
+            id: `m${cfg.monthNumber}-d${cal.dayNumber}-proof`,
+            label: `${cfg.fallbackPractice.proof} (${cal.dateLabel})`,
+          },
+        ],
+      },
+      dailyProof: `${cfg.fallbackPractice.proof} (${cal.dateLabel})`,
+    }
+  })
+
+  return { days, weeks }
+}
+
+const MONTH_2 = generateMonthSchedule({
+  monthNumber: 2,
+  year: 2027,
+  monthIndex0: 1,
+  daysInMonth: 28,
+  startDayNumber: 32,
+  weekGoal:
+    'Complete TypeScript, wrap up Core Java, master Hash Tables & Trees/BST/AVL, and complete React.js.',
+  jsTsRefs: [
+    ...makeRangeRefs('typescript', 1, 19),
+    ...makeRangeRefs('react', 1, 22),
+  ],
+  javaRefs: makeRangeRefs('java', 29, 34),
+  dsaRefs: makeRangeRefs('dsa', 17, 26),
+  coreCsRefs: [],
+  fallbackPractice: {
+    jsTs: 'TypeScript + React hands-on component practice',
+    java: 'Project 1 UI & TypeScript component drills',
+    dsa: 'Solve 1–2 LeetCode Hashing/Tree problems (20-min No-AI)',
+    coreCs: '10-min English code walkthrough + clean Git commit',
+    proof: 'Push Month 2 daily TS/React & DSA commit',
+  },
+})
+
+const MONTH_3 = generateMonthSchedule({
+  monthNumber: 3,
+  year: 2027,
+  monthIndex0: 2,
+  daysInMonth: 31,
+  startDayNumber: 60,
+  weekGoal:
+    'Master Tailwind, Shadcn, Zod, RHF, TanStack Query, Zustand, Next.js App Router, and DSA Graphs & DP.',
+  jsTsRefs: [
+    ...makeRangeRefs('frontend-startup-ui', 1, 8),
+    ...makeRangeRefs('nextjs', 1, 12),
+  ],
+  javaRefs: [],
+  dsaRefs: makeRangeRefs('dsa', 27, 34),
+  coreCsRefs: [],
+  fallbackPractice: {
+    jsTs: 'Next.js App Router + TanStack Query UI build drill',
+    java: 'Project 1 (Simple Core Build) frontend & validation wiring',
+    dsa: 'Solve 1–2 Graph / DP LeetCode Mediums cold',
+    coreCs: '10-min English SSR/CSR & architecture walkthrough',
+    proof: 'Push Month 3 Next.js & DSA progress commit',
+  },
+})
+
+const MONTH_4 = generateMonthSchedule({
+  monthNumber: 4,
+  year: 2027,
+  monthIndex0: 3,
+  daysInMonth: 30,
+  startDayNumber: 91,
+  weekGoal:
+    'Master Node.js, Express APIs, Auth/RBAC/WebSockets/Razorpay, PostgreSQL, and Prisma/Drizzle.',
+  jsTsRefs: [
+    ...makeRangeRefs('nodejs', 1, 9),
+    ...makeRangeRefs('express-apis', 1, 15),
+  ],
+  javaRefs: [
+    ...makeRangeRefs('postgresql', 1, 14),
+    ...makeRangeRefs('prisma-drizzle', 1, 6),
+  ],
+  dsaRefs: [],
+  coreCsRefs: [],
+  fallbackPractice: {
+    jsTs: 'Node/Express REST API & middleware build',
+    java: 'PostgreSQL raw SQL + Prisma schema & query drill',
+    dsa: 'Timed 45-min NeetCode 150 Medium drill (20-min No-AI)',
+    coreCs: '10-min English API/SQL trade-off walkthrough',
+    proof: 'Push Month 4 Backend & PostgreSQL commit',
+  },
+})
+
+const MONTH_5 = generateMonthSchedule({
+  monthNumber: 5,
+  year: 2027,
+  monthIndex0: 4,
+  daysInMonth: 31,
+  startDayNumber: 121,
+  weekGoal:
+    'Master Redis, Linux CLI, Docker, AWS Core, GitHub Actions CI/CD, and Vitest/Playwright testing.',
+  jsTsRefs: [
+    ...makeRangeRefs('redis', 1, 6),
+    ...makeRangeRefs('testing-js', 1, 5),
+  ],
+  javaRefs: [
+    ...makeRangeRefs('bash-linux', 1, 8),
+    ...makeRangeRefs('docker', 1, 6),
+    ...makeRangeRefs('aws-core', 1, 8),
+    ...makeRangeRefs('cicd', 1, 6),
+  ],
+  dsaRefs: [],
+  coreCsRefs: [],
+  fallbackPractice: {
+    jsTs: 'Project 2 Flagship: Redis caching/locks & Vitest/Playwright tests',
+    java: 'Dockerize & deploy Project 2 on AWS with CI/CD',
+    dsa: 'Timed 45-min DSA mixed-pattern Medium drill',
+    coreCs: '10-min English infra & debugging walkthrough',
+    proof: 'Push Month 5 DevOps, Redis & AWS milestone commit',
+  },
+})
+
+const MONTH_6 = generateMonthSchedule({
+  monthNumber: 6,
+  year: 2027,
+  monthIndex0: 5,
+  daysInMonth: 30,
+  startDayNumber: 152,
+  weekGoal:
+    'Integrate Applied GenAI (RAG/pgvector/SSE/MCP), review SQL/MySQL/MongoDB, and run Internship Outreach.',
+  jsTsRefs: makeRangeRefs('applied-ai', 1, 10),
+  javaRefs: [
+    ...makeRangeRefs('sql', 1, 14),
+    ...makeRangeRefs('mysql', 1, 6),
+    ...makeRangeRefs('mongodb', 1, 10),
+  ],
+  dsaRefs: [],
+  coreCsRefs: [],
+  fallbackPractice: {
+    jsTs: 'Project 2 Flagship: Applied AI polish, Loom demo & outreach',
+    java: 'SQL/NoSQL interview query drills & schema review',
+    dsa: '60-min OA mock (2 Mediums cold) + Blind 75 revision',
+    coreCs: 'Mock interview defense + cold founder outreach DMs',
+    proof: 'Ship Flagship update & log daily outreach/mock progress',
+  },
+})
+
+export const MONTH_METADATA: MonthMeta[] = [
+  {
+    monthNumber: 1,
+    shortLabel: 'Jan 2027',
+    title: 'Month 1 — January 2027',
+    subtitle: 'JS, Java Core, DSA Foundations, Git & Core CS',
+    dayStart: 1,
+    dayEnd: 31,
+  },
+  {
+    monthNumber: 2,
+    shortLabel: 'Feb 2027',
+    title: 'Month 2 — February 2027',
+    subtitle: 'TypeScript, React.js, Java Wrap-Up & Hashing/Trees',
+    dayStart: 32,
+    dayEnd: 59,
+  },
+  {
+    monthNumber: 3,
+    shortLabel: 'Mar 2027',
+    title: 'Month 3 — March 2027',
+    subtitle: 'Tailwind/Shadcn/TanStack/Zustand, Next.js & Graphs/DP',
+    dayStart: 60,
+    dayEnd: 90,
+  },
+  {
+    monthNumber: 4,
+    shortLabel: 'Apr 2027',
+    title: 'Month 4 — April 2027',
+    subtitle: 'Node.js, Express APIs/Auth, PostgreSQL & Prisma',
+    dayStart: 91,
+    dayEnd: 120,
+  },
+  {
+    monthNumber: 5,
+    shortLabel: 'May 2027',
+    title: 'Month 5 — May 2027',
+    subtitle: 'Redis, Linux, Docker, AWS, CI/CD & Testing',
+    dayStart: 121,
+    dayEnd: 151,
+  },
+  {
+    monthNumber: 6,
+    shortLabel: 'Jun 2027',
+    title: 'Month 6 — June 2027',
+    subtitle: 'Applied GenAI/RAG/MCP, SQL/DB Review & Outreach',
+    dayStart: 152,
+    dayEnd: 181,
+  },
+]
+
+export const WEEK_METADATA_BY_MONTH: Record<number, WeekMeta[]> = {
+  1: WEEK_METADATA,
+  2: MONTH_2.weeks,
+  3: MONTH_3.weeks,
+  4: MONTH_4.weeks,
+  5: MONTH_5.weeks,
+  6: MONTH_6.weeks,
+}
+
+const RAW_MONTH_1_DAYS: Omit<DayRoadmapItem, 'monthNumber'>[] = [
+  // ================= WEEK 1: Jan 1 – Jan 3, 2027 =================
   {
     dayNumber: 1,
+    dateIso: '2027-01-01',
+    dateLabel: 'Fri, Jan 1',
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java Basics 1: Java Intro, Get Started (JDK 17/21 setup), Syntax, Output, Comments, Variables, Data Types, Type Casting, Operators',
-    mainStackTopics:
-      'W3Schools JS Objects & Functions: JS Objects (Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps) + JS Scope, Hoisting, Strict Mode, this',
-    coreCsAndComm:
-      'Core CS: V8 Engine & Call Stack basics | W3Schools Git: Git Intro, Get Started, New Files, Staging, Commit | Comm: 10-min English explanation of JS Objects & Scope',
-    dailyProof: 'Push Day 1 JS Objects + Java basics exercises to GitHub repo',
-    tasks: [
-      {
-        id: 'd1-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java Basics 1: Java Intro, Get Started (JDK 17/21 setup), Syntax, Output, Comments, Variables, Data Types, Type Casting, Operators',
-      },
-      {
-        id: 'd1-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools JS Objects: Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps',
-      },
-      {
-        id: 'd1-b2',
-        block: 'B',
-        category: 'JS/TS',
-        title: 'W3Schools JS Scope, Hoisting, Strict Mode & this',
-      },
-      {
-        id: 'd1-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: V8 Engine & Call Stack basics | W3Schools Git: Git Intro, Get Started, New Files, Staging, Commit',
-      },
-      {
-        id: 'd1-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English explanation of JS Objects & Scope',
-      },
-      {
-        id: 'd1-p1',
-        block: 'PROOF',
-        category: 'Cloud/DevOps',
-        title: 'Push Day 1 JS Objects + Java basics exercises to GitHub repo',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 1 },
+        { stackId: 'javascript', topicIndex: 2 },
+        { stackId: 'javascript', topicIndex: 3 },
+      ],
+      JAVA: [
+        { stackId: 'java', topicIndex: 1 },
+        { stackId: 'java', topicIndex: 2 },
+        { stackId: 'java', topicIndex: 3 },
+      ],
+      DSA: [
+        { stackId: 'dsa', topicIndex: 1 },
+        { stackId: 'dsa', topicIndex: 2, note: 'Paper trace' },
+      ],
+      CORE_CS: [
+        { stackId: 'git', topicIndex: 1 },
+        { stackId: 'git', topicIndex: 2 },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan1-p1',
+          label: 'Initialize month1-foundations repo & push Day 1 JS/Java exercises',
+        },
+      ],
+    },
+    dailyProof: 'Initialize month1-foundations repo & push Day 1 JS/Java exercises',
   },
   {
     dayNumber: 2,
+    dateIso: '2027-01-02',
+    dateLabel: 'Sat, Jan 2',
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java Basics 2: Java Strings, Math, Booleans, If...Else, Switch, While Loop, For Loop, Break/Continue, Arrays',
-    mainStackTopics:
-      'W3Schools JS Functions & Classes: JS Arrow Functions, Function Parameters, Invocation, call(), apply(), bind(), Closures + JS Classes (Intro, Inheritance, Static)',
-    coreCsAndComm:
-      'Core CS: Browser URL Lifecycle (DNS -> TCP -> HTTP) | W3Schools Git: Branch, Branch Merge | Comm: 10-min English walkthrough of Closures & this',
-    dailyProof:
-      'Build 5 closure & class exercises in JS and merge via a Git feature branch',
-    tasks: [
-      {
-        id: 'd2-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java Basics 2: Java Strings, Math, Booleans, If...Else, Switch, While Loop, For Loop, Break/Continue, Arrays',
-      },
-      {
-        id: 'd2-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools JS Functions & Classes: JS Arrow Functions, Function Parameters, Invocation, call(), apply(), bind(), Closures + JS Classes (Intro, Inheritance, Static)',
-      },
-      {
-        id: 'd2-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Browser URL Lifecycle (DNS -> TCP -> HTTP) | W3Schools Git: Branch, Branch Merge',
-      },
-      {
-        id: 'd2-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English walkthrough of Closures & this',
-      },
-      {
-        id: 'd2-p1',
-        block: 'PROOF',
-        category: 'JS/TS',
-        title:
-          'Build 5 closure & class exercises in JS and merge via a Git feature branch',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 4 },
+        { stackId: 'javascript', topicIndex: 5 },
+        { stackId: 'javascript', topicIndex: 6 },
+      ],
+      JAVA: [
+        { stackId: 'java', topicIndex: 4 },
+        { stackId: 'java', topicIndex: 5 },
+      ],
+      DSA: [{ stackId: 'dsa', topicIndex: 3 }],
+      CORE_CS: [
+        { stackId: 'git', topicIndex: 3 },
+        { stackId: 'core-cs', topicIndex: 5, note: 'DNS & URL basics' },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan2-dsa-drill',
+          label: 'Write array min/max & linear scan in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan2-p1',
+          label: 'Push Day 2 JS function drills & Java array scan with clean commit',
+        },
+      ],
+    },
+    dailyProof: 'Push Day 2 JS function drills & Java array scan with clean commit',
   },
   {
     dayNumber: 3,
+    dateIso: '2027-01-03',
+    dateLabel: 'Sun, Jan 3',
+    isBufferDay: true,
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java Methods: Java Methods, Method Parameters, Method Overloading, Java Scope, Java Recursion',
-    mainStackTopics:
-      'W3Schools JS Async, Modules & Web APIs: JS Callbacks, JS Asynchronous, JS Promises, JS Async/Await, JS Modules, JS JSON, JS Web Fetch API & Error Handling (try/catch)',
-    coreCsAndComm:
-      'Core CS: HTTP Methods, Headers & Status Codes | W3Schools GitHub: Pull, Push, Pull Request, Fork, Clone | Comm: 10-min English trace of Event Loop & Promises',
-    dailyProof:
-      'Build an async retryFetch() script with Promise.all & clean error handling',
-    tasks: [
-      {
-        id: 'd3-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java Methods: Java Methods, Method Parameters, Method Overloading, Java Scope, Java Recursion',
-      },
-      {
-        id: 'd3-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools JS Async, Modules & Web APIs: JS Callbacks, JS Asynchronous, JS Promises, JS Async/Await, JS Modules, JS JSON, JS Web Fetch API & Error Handling (try/catch)',
-      },
-      {
-        id: 'd3-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: HTTP Methods, Headers & Status Codes | W3Schools GitHub: Pull, Push, Pull Request, Fork, Clone',
-      },
-      {
-        id: 'd3-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English trace of Event Loop & Promises',
-      },
-      {
-        id: 'd3-p1',
-        block: 'PROOF',
-        category: 'JS/TS',
-        title:
-          'Build an async retryFetch() script with Promise.all & clean error handling',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan3-js-buf',
+          label: 'Buffer: Catch up on any unfinished Jan 1–2 JS syntax or function drills',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan3-java-buf',
+          label: 'Buffer: Verify JDK 17/21 & IDE setup works cleanly without errors',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan3-dsa-buf',
+          label: 'Buffer: Re-trace Fibonacci (loop vs recursion) & array min/max on paper',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan3-cs-buf',
+          label: 'Buffer: Review Git staging/commit flow & log Week 1 notes',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan3-p1',
+          label: 'Sunday Buffer Complete — Week 1 clean & zero backlog',
+        },
+      ],
+    },
+    dailyProof: 'Sunday Buffer Complete — Week 1 clean & zero backlog',
   },
+
+  // ================= WEEK 2: Jan 4 – Jan 10, 2027 =================
   {
     dayNumber: 4,
-    weekNumber: 1,
-    weekTitle: WEEK_METADATA[0].title,
-    weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java OOP 1: Java OOP, Classes/Objects, Class Attributes, Class Methods, Constructors, Modifiers, Encapsulation, Packages/API',
-    mainStackTopics:
-      'W3Schools TypeScript Part 1: TS Intro, Get Started (tsconfig.json), Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
-    coreCsAndComm:
-      'Core CS: Stack vs Heap Memory | W3Schools Git: .gitignore, SSH, Undo (Revert, Reset, Amend) | Comm: 10-min English explanation of unknown vs any',
-    dailyProof:
-      'Convert Day 3 JS fetch script to strict TypeScript with zero any types',
-    tasks: [
-      {
-        id: 'd4-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java OOP 1: Java OOP, Classes/Objects, Class Attributes, Class Methods, Constructors, Modifiers, Encapsulation, Packages/API',
-      },
-      {
-        id: 'd4-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools TypeScript Part 1: TS Intro, Get Started (tsconfig.json), Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
-      },
-      {
-        id: 'd4-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Stack vs Heap Memory | W3Schools Git: .gitignore, SSH, Undo (Revert, Reset, Amend)',
-      },
-      {
-        id: 'd4-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English explanation of unknown vs any',
-      },
-      {
-        id: 'd4-p1',
-        block: 'PROOF',
-        category: 'JS/TS',
-        title:
-          'Convert Day 3 JS fetch script to strict TypeScript with zero any types',
-      },
-    ],
+    dateIso: '2027-01-04',
+    dateLabel: 'Mon, Jan 4',
+    weekNumber: 2,
+    weekTitle: WEEK_METADATA[1].title,
+    weekGoal: WEEK_METADATA[1].goal,
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 7 },
+        { stackId: 'javascript', topicIndex: 8 },
+      ],
+      JAVA: [
+        { stackId: 'java', topicIndex: 6 },
+        { stackId: 'java', topicIndex: 7 },
+      ],
+      DSA: [{ stackId: 'dsa', topicIndex: 4 }],
+      CORE_CS: [{ stackId: 'git', topicIndex: 4 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan4-dsa-drill',
+          label: 'Implement Bubble Sort with early-exit flag in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan4-p1',
+          label: 'Push JS Object exercises + Bubble Sort in Java on a feature branch',
+        },
+      ],
+    },
+    dailyProof: 'Push JS Object exercises + Bubble Sort in Java on a feature branch',
   },
   {
     dayNumber: 5,
-    weekNumber: 1,
-    weekTitle: WEEK_METADATA[0].title,
-    weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java OOP 2: Java Inheritance, Polymorphism, Inner Classes, Abstraction, Interface, Enums, User Input (Scanner), Date',
-    mainStackTopics:
-      'W3Schools TypeScript Part 2: TS Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
-    coreCsAndComm:
-      'Core CS: REST API conventions & Idempotency | Comm: 10-min English walkthrough of Java Interfaces vs Abstract Classes & TS interface vs type',
-    dailyProof:
-      'Model typed User/Order/ApiResponse domain models in TypeScript + Java OOP mini-class',
-    tasks: [
-      {
-        id: 'd5-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java OOP 2: Java Inheritance, Polymorphism, Inner Classes, Abstraction, Interface, Enums, User Input (Scanner), Date',
-      },
-      {
-        id: 'd5-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools TypeScript Part 2: TS Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
-      },
-      {
-        id: 'd5-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: REST API conventions & Idempotency',
-      },
-      {
-        id: 'd5-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English walkthrough of Java Interfaces vs Abstract Classes & TS interface vs type',
-      },
-      {
-        id: 'd5-p1',
-        block: 'PROOF',
-        category: 'JS/TS',
-        title:
-          'Model typed User/Order/ApiResponse domain models in TypeScript + Java OOP mini-class',
-      },
-    ],
+    dateIso: '2027-01-05',
+    dateLabel: 'Tue, Jan 5',
+    weekNumber: 2,
+    weekTitle: WEEK_METADATA[1].title,
+    weekGoal: WEEK_METADATA[1].goal,
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 9 },
+        { stackId: 'javascript', topicIndex: 10 },
+      ],
+      JAVA: [{ stackId: 'java', topicIndex: 8 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 5 }],
+      CORE_CS: [{ stackId: 'git', topicIndex: 5 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan5-dsa-drill',
+          label: 'Implement Selection Sort in Java + trace swaps',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan5-p1',
+          label: 'Push JS string utilities + Selection Sort in Java to GitHub',
+        },
+      ],
+    },
+    dailyProof: 'Push JS string utilities + Selection Sort in Java to GitHub',
   },
   {
     dayNumber: 6,
-    weekNumber: 1,
-    weekTitle: WEEK_METADATA[0].title,
-    weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'W3Schools Java Data Structures 1: Java ArrayList, Java LinkedList, Java List Sorting (Collections.sort, Comparable, Comparator)',
-    mainStackTopics:
-      'W3Schools TypeScript Part 3: TS Basic Generics, TS Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
-    coreCsAndComm:
-      'Core CS: Big-O Time & Space Complexity basics | Comm: 10-min English walkthrough of TypeScript Generics & Utility Types',
-    dailyProof:
-      'Build a generic CacheStore<T> class in TypeScript + clean PR merge',
-    tasks: [
-      {
-        id: 'd6-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java Data Structures 1: Java ArrayList, Java LinkedList, Java List Sorting (Collections.sort, Comparable, Comparator)',
-      },
-      {
-        id: 'd6-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'W3Schools TypeScript Part 3: TS Basic Generics, TS Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
-      },
-      {
-        id: 'd6-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Big-O Time & Space Complexity basics',
-      },
-      {
-        id: 'd6-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English walkthrough of TypeScript Generics & Utility Types',
-      },
-      {
-        id: 'd6-p1',
-        block: 'PROOF',
-        category: 'JS/TS',
-        title:
-          'Build a generic CacheStore<T> class in TypeScript + clean PR merge',
-      },
-    ],
+    dateIso: '2027-01-06',
+    dateLabel: 'Wed, Jan 6',
+    weekNumber: 2,
+    weekTitle: WEEK_METADATA[1].title,
+    weekGoal: WEEK_METADATA[1].goal,
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 11 },
+        { stackId: 'javascript', topicIndex: 12 },
+      ],
+      JAVA: [{ stackId: 'java', topicIndex: 9 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 6 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 4, note: 'Stack vs Heap' }],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan6-js-drill',
+          label: 'Solve 5 map/filter/reduce transformation drills in JS',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan6-p1',
+          label: 'Commit 5 JS array drills + Insertion Sort in Java',
+        },
+      ],
+    },
+    dailyProof: 'Commit 5 JS array drills + Insertion Sort in Java',
   },
   {
     dayNumber: 7,
-    weekNumber: 1,
-    weekTitle: WEEK_METADATA[0].title,
-    weekGoal: WEEK_METADATA[0].goal,
-    javaDsaTopics:
-      'Week 1 Java Check: Complete W3Schools Java Exercises (Basics -> OOP -> Lists) + solve 5 Easy Java array/string warm-ups cold',
-    mainStackTopics:
-      'Week 1 Mini-Build: Build a strict TypeScript CLI Task/Expense processor (async JSON read/filter/aggregate) with zero AI autocomplete',
-    coreCsAndComm:
-      'Record a 2-min English walkthrough of your TS code & JS Async flow; log Week 1 scorecard',
-    dailyProof: 'Clean GitHub repo + Week 1 W3Schools chapters verified',
-    tasks: [
-      {
-        id: 'd7-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'Week 1 Java Check: Complete W3Schools Java Exercises (Basics -> OOP -> Lists) + solve 5 Easy Java array/string warm-ups cold',
-      },
-      {
-        id: 'd7-b1',
-        block: 'B',
-        category: 'JS/TS',
-        title:
-          'Week 1 Mini-Build: Build a strict TypeScript CLI Task/Expense processor (async JSON read/filter/aggregate) with zero AI autocomplete',
-      },
-      {
-        id: 'd7-c1',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Record a 2-min English walkthrough of your TS code & JS Async flow; log Week 1 scorecard',
-      },
-      {
-        id: 'd7-p1',
-        block: 'PROOF',
-        category: 'Cloud/DevOps',
-        title: 'Clean GitHub repo + Week 1 W3Schools chapters verified',
-      },
-    ],
-  },
-
-  // WEEK 2
-  {
-    dayNumber: 8,
+    dateIso: '2027-01-07',
+    dateLabel: 'Thu, Jan 7',
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools Java Data Structures 2: Java HashMap, Java HashSet, Java Iterator, Wrapper Classes, Exceptions, Java Lambda',
-    mainStackTopics:
-      'W3Schools React Part 1: React Intro, Get Started (Vite + TS), React ES6, Render HTML, JSX, Components (Functional), Props',
-    coreCsAndComm:
-      'Core CS: Virtual DOM & Reconciliation | Comm: 10-min English explanation of React Props & HashMap usage',
-    dailyProof:
-      'Scaffold Vite React+TS app; build a typed reusable card/list component',
-    tasks: [
-      {
-        id: 'd8-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools Java Data Structures 2: Java HashMap, Java HashSet, Java Iterator, Wrapper Classes, Exceptions, Java Lambda',
-      },
-      {
-        id: 'd8-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'W3Schools React Part 1: React Intro, Get Started (Vite + TS), React ES6, Render HTML, JSX, Components (Functional), Props',
-      },
-      {
-        id: 'd8-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Virtual DOM & Reconciliation',
-      },
-      {
-        id: 'd8-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English explanation of React Props & HashMap usage',
-      },
-      {
-        id: 'd8-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Scaffold Vite React+TS app; build a typed reusable card/list component',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 13 },
+        { stackId: 'javascript', topicIndex: 14 },
+        { stackId: 'javascript', topicIndex: 15 },
+      ],
+      JAVA: [{ stackId: 'java', topicIndex: 10 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 7 }],
+      CORE_CS: [{ stackId: 'git', topicIndex: 6 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan7-dsa-drill',
+          label: 'Implement Quick Sort partitioning in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan7-p1',
+          label: 'Push Quick Sort in Java + 2D array traversal exercises',
+        },
+      ],
+    },
+    dailyProof: 'Push Quick Sort in Java + 2D array traversal exercises',
+  },
+  {
+    dayNumber: 8,
+    dateIso: '2027-01-08',
+    dateLabel: 'Fri, Jan 8',
+    weekNumber: 2,
+    weekTitle: WEEK_METADATA[1].title,
+    weekGoal: WEEK_METADATA[1].goal,
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 16 },
+        { stackId: 'javascript', topicIndex: 17 },
+      ],
+      JAVA: [{ stackId: 'java', topicIndex: 11 }],
+      DSA: [
+        { stackId: 'dsa', topicIndex: 8 },
+        { stackId: 'dsa', topicIndex: 9 },
+      ],
+      CORE_CS: [{ stackId: 'git', topicIndex: 7 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan8-dsa-drill',
+          label: 'Solve 2 Easy Array problems cold using 20-min No-AI timer',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan8-p1',
+          label: 'Practice JS Map/Set frequency counting + log 2 Easy DSA problems',
+        },
+      ],
+    },
+    dailyProof: 'Practice JS Map/Set frequency counting + log 2 Easy DSA problems',
   },
   {
     dayNumber: 9,
+    dateIso: '2027-01-09',
+    dateLabel: 'Sat, Jan 9',
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools DSA Intro: DSA HOME, DSA Intro, DSA Simple Algorithm (Fibonacci loop vs recursion), DSA Arrays (traversal & finding lowest value) + 2 Easy LeetCode Array Qs',
-    mainStackTopics:
-      'W3Schools React Part 2: React Events, React Conditionals, React Lists (Keys), React Forms, React CSS Styling',
-    coreCsAndComm:
-      'Core CS: CORS & Preflight OPTIONS | Comm: 10-min English explanation of controlled forms & list keys',
-    dailyProof:
-      'Build an interactive filterable list + controlled form in React+TS',
-    tasks: [
-      {
-        id: 'd9-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA Intro: DSA HOME, DSA Intro, DSA Simple Algorithm (Fibonacci loop vs recursion), DSA Arrays (traversal & finding lowest value) + 2 Easy LeetCode Array Qs',
-      },
-      {
-        id: 'd9-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'W3Schools React Part 2: React Events, React Conditionals, React Lists (Keys), React Forms, React CSS Styling',
-      },
-      {
-        id: 'd9-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: CORS & Preflight OPTIONS',
-      },
-      {
-        id: 'd9-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English explanation of controlled forms & list keys',
-      },
-      {
-        id: 'd9-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Build an interactive filterable list + controlled form in React+TS',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 18 },
+        { stackId: 'javascript', topicIndex: 19 },
+        { stackId: 'javascript', topicIndex: 20 },
+      ],
+      JAVA: [{ stackId: 'java', topicIndex: 12 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 10 }],
+      CORE_CS: [{ stackId: 'git', topicIndex: 8 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan9-dsa-drill',
+          label: 'Implement Merge Sort in Java + trace O(n log n) recursion tree',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan9-p1',
+          label: 'Push Merge Sort in Java + .gitignore & SSH setup verified',
+        },
+      ],
+    },
+    dailyProof: 'Push Merge Sort in Java + .gitignore & SSH setup verified',
   },
   {
     dayNumber: 10,
+    dateIso: '2027-01-10',
+    dateLabel: 'Sun, Jan 10',
+    isBufferDay: true,
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Sorting 1: DSA Bubble Sort, DSA Selection Sort, DSA Insertion Sort (implement all 3 in Java + trace time/space) + 1 Easy LeetCode Q',
-    mainStackTopics:
-      'W3Schools React Part 3 — Hooks 1: React Router, React Memo, What is a Hook?, useState, useEffect (dependencies, cleanup, AbortController)',
-    coreCsAndComm:
-      'Core CS: OOP SOLID Principles (SRP & OCP) | Comm: 10-min English comparison of Bubble vs Insertion Sort & useEffect cleanup',
-    dailyProof:
-      'Build multi-view React app with debounced API search & AbortController cleanup',
-    tasks: [
-      {
-        id: 'd10-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Sorting 1: DSA Bubble Sort, DSA Selection Sort, DSA Insertion Sort (implement all 3 in Java + trace time/space) + 1 Easy LeetCode Q',
-      },
-      {
-        id: 'd10-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'W3Schools React Part 3 — Hooks 1: React Router, React Memo, What is a Hook?, useState, useEffect (dependencies, cleanup, AbortController)',
-      },
-      {
-        id: 'd10-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: OOP SOLID Principles (SRP & OCP)',
-      },
-      {
-        id: 'd10-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English comparison of Bubble vs Insertion Sort & useEffect cleanup',
-      },
-      {
-        id: 'd10-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Build multi-view React app with debounced API search & AbortController cleanup',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan10-js-buf',
+          label: 'Buffer: Build a mini JS expense/data processor using map/filter/reduce & Map/Set',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan10-java-buf',
+          label: 'Buffer: Solve 3 basic Java recursion/array warm-ups',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan10-dsa-buf',
+          label: 'Buffer: Timed 40-min cold test — Bubble, Insertion & Merge Sort from scratch',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan10-cs-buf',
+          label: 'Buffer: Record 2-min English walkthrough of Week 2 sorting trade-offs',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan10-p1',
+          label: 'Week 2 Checkpoint Committed & Tagged on GitHub',
+        },
+      ],
+    },
+    dailyProof: 'Week 2 Checkpoint Committed & Tagged on GitHub',
   },
+
+  // ================= WEEK 3: Jan 11 – Jan 17, 2027 =================
   {
     dayNumber: 11,
-    weekNumber: 2,
-    weekTitle: WEEK_METADATA[1].title,
-    weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Sorting 2: DSA Quick Sort, DSA Merge Sort (divide & conquer recursion in Java) + 1 Medium LeetCode Sorting Q (e.g., Sort Colors / Merge Intervals)',
-    mainStackTopics:
-      'W3Schools React Part 4 — Hooks 2: useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks (useDebounce, useLocalStorage)',
-    coreCsAndComm:
-      'Core CS: Semantic HTML & Accessibility (ARIA) | Comm: 10-min English explanation of Merge Sort vs Quick Sort & Custom Hooks',
-    dailyProof: 'Refactor Day 10 app with custom hooks & context theme/state',
-    tasks: [
-      {
-        id: 'd11-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Sorting 2: DSA Quick Sort, DSA Merge Sort (divide & conquer recursion in Java) + 1 Medium LeetCode Sorting Q (e.g., Sort Colors / Merge Intervals)',
-      },
-      {
-        id: 'd11-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'W3Schools React Part 4 — Hooks 2: useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks (useDebounce, useLocalStorage)',
-      },
-      {
-        id: 'd11-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Semantic HTML & Accessibility (ARIA)',
-      },
-      {
-        id: 'd11-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English explanation of Merge Sort vs Quick Sort & Custom Hooks',
-      },
-      {
-        id: 'd11-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title: 'Refactor Day 10 app with custom hooks & context theme/state',
-      },
-    ],
+    dateIso: '2027-01-11',
+    dateLabel: 'Mon, Jan 11',
+    weekNumber: 3,
+    weekTitle: WEEK_METADATA[2].title,
+    weekGoal: WEEK_METADATA[2].goal,
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 21 },
+        { stackId: 'javascript', topicIndex: 22 },
+      ],
+      JAVA: [
+        { stackId: 'java', topicIndex: 13 },
+        { stackId: 'java', topicIndex: 14 },
+      ],
+      DSA: [
+        { stackId: 'dsa', topicIndex: 11 },
+        { stackId: 'dsa', topicIndex: 12 },
+      ],
+      CORE_CS: [{ stackId: 'git', topicIndex: 9 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan11-dsa-drill',
+          label: 'Implement iterative & recursive Binary Search in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan11-p1',
+          label: 'Push 5 scope/hoisting/this cases + Binary Search in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push 5 scope/hoisting/this cases + Binary Search in Java',
   },
   {
     dayNumber: 12,
-    weekNumber: 2,
-    weekTitle: WEEK_METADATA[1].title,
-    weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Sorting 3 & Searching: DSA Counting Sort, DSA Radix Sort, DSA Linear Search, DSA Binary Search + 2 LeetCode Binary Search Qs (Binary Search, Search Insert Position)',
-    mainStackTopics:
-      'Modern UI — Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints, spacing) + Shadcn UI / Radix primitives (Dialog, Table, Dropdown, Toast)',
-    coreCsAndComm:
-      'Core CS: Client vs Server validation | Comm: 10-min English walkthrough of Binary Search invariant',
-    dailyProof:
-      'Build minimalist SaaS dashboard shell using Tailwind + Shadcn UI',
-    tasks: [
-      {
-        id: 'd12-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Sorting 3 & Searching: DSA Counting Sort, DSA Radix Sort, DSA Linear Search, DSA Binary Search + 2 LeetCode Binary Search Qs (Binary Search, Search Insert Position)',
-      },
-      {
-        id: 'd12-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Modern UI — Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints, spacing) + Shadcn UI / Radix primitives (Dialog, Table, Dropdown, Toast)',
-      },
-      {
-        id: 'd12-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Client vs Server validation',
-      },
-      {
-        id: 'd12-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: 10-min English walkthrough of Binary Search invariant',
-      },
-      {
-        id: 'd12-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title: 'Build minimalist SaaS dashboard shell using Tailwind + Shadcn UI',
-      },
-    ],
+    dateIso: '2027-01-12',
+    dateLabel: 'Tue, Jan 12',
+    weekNumber: 3,
+    weekTitle: WEEK_METADATA[2].title,
+    weekGoal: WEEK_METADATA[2].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 23 }],
+      JAVA: [
+        { stackId: 'java', topicIndex: 15 },
+        { stackId: 'java', topicIndex: 16 },
+        { stackId: 'java', topicIndex: 17 },
+      ],
+      DSA: [
+        {
+          stackId: 'dsa',
+          topicIndex: 34,
+          note: '2 Binary Search Qs (20-min No-AI)',
+        },
+      ],
+      CORE_CS: [{ stackId: 'git', topicIndex: 10 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan12-p1',
+          label: 'Log 2 Binary Search LeetCode problems + Java Encapsulation demo',
+        },
+      ],
+    },
+    dailyProof: 'Log 2 Binary Search LeetCode problems + Java Encapsulation demo',
   },
   {
     dayNumber: 13,
-    weekNumber: 2,
-    weekTitle: WEEK_METADATA[1].title,
-    weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Complexity & Binary Search Practice: DSA Time Complexity page + 2 Medium LeetCode Binary Search Qs (Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array) using 20-min No-AI rule',
-    mainStackTopics:
-      'Modern Forms — Official Docs: Zod Schema Validation (z.object, .refine(), z.infer) + React Hook Form (useForm, zodResolver, error/loading states)',
-    coreCsAndComm:
-      'Core CS: Debugging Practice — fix 3 broken React state/form bugs via DevTools without AI | Comm: Explain root causes aloud',
-    dailyProof:
-      'Polished Shadcn + React Hook Form + Zod modal form with strict validation',
-    tasks: [
-      {
-        id: 'd13-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Complexity & Binary Search Practice: DSA Time Complexity page + 2 Medium LeetCode Binary Search Qs (Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array) using 20-min No-AI rule',
-      },
-      {
-        id: 'd13-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Modern Forms — Official Docs: Zod Schema Validation (z.object, .refine(), z.infer) + React Hook Form (useForm, zodResolver, error/loading states)',
-      },
-      {
-        id: 'd13-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Debugging Practice — fix 3 broken React state/form bugs via DevTools without AI',
-      },
-      {
-        id: 'd13-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain root causes aloud',
-      },
-      {
-        id: 'd13-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Polished Shadcn + React Hook Form + Zod modal form with strict validation',
-      },
-    ],
+    dateIso: '2027-01-13',
+    dateLabel: 'Wed, Jan 13',
+    weekNumber: 3,
+    weekTitle: WEEK_METADATA[2].title,
+    weekGoal: WEEK_METADATA[2].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 24 }],
+      JAVA: [
+        { stackId: 'java', topicIndex: 18 },
+        { stackId: 'java', topicIndex: 19 },
+      ],
+      DSA: [{ stackId: 'dsa', topicIndex: 13 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 7, note: 'OOP Pillars & SOLID' }],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan13-js-drill',
+          label: 'Build 4 JS closure & bind() exercises',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan13-p1',
+          label: 'Commit JS closure drills + Java Inheritance/Polymorphism examples',
+        },
+      ],
+    },
+    dailyProof: 'Commit JS closure drills + Java Inheritance/Polymorphism examples',
   },
   {
     dayNumber: 14,
-    weekNumber: 2,
-    weekTitle: WEEK_METADATA[1].title,
-    weekGoal: WEEK_METADATA[1].goal,
-    javaDsaTopics:
-      'Week 2 DSA Audit: Timed 45-min cold Java test: 1 Sorting + 2 Binary Search LeetCode problems (no hints/AI)',
-    mainStackTopics:
-      'Week 2 Mini-Build: Connect Dashboard Shell + Search + Shadcn/Zod Form + Custom Hooks into one clean React+TS app',
-    coreCsAndComm:
-      'Record 2-min English walkthrough of your React UI & Binary Search complexity',
-    dailyProof: 'Push Week 2 checkpoint commit + verify public LeetCode profile',
-    tasks: [
-      {
-        id: 'd14-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'Week 2 DSA Audit: Timed 45-min cold Java test: 1 Sorting + 2 Binary Search LeetCode problems (no hints/AI)',
-      },
-      {
-        id: 'd14-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Week 2 Mini-Build: Connect Dashboard Shell + Search + Shadcn/Zod Form + Custom Hooks into one clean React+TS app',
-      },
-      {
-        id: 'd14-c1',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Record 2-min English walkthrough of your React UI & Binary Search complexity',
-      },
-      {
-        id: 'd14-p1',
-        block: 'PROOF',
-        category: 'Cloud/DevOps',
-        title: 'Push Week 2 checkpoint commit + verify public LeetCode profile',
-      },
-    ],
-  },
-
-  // WEEK 3
-  {
-    dayNumber: 15,
+    dateIso: '2027-01-14',
+    dateLabel: 'Thu, Jan 14',
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Linked Lists 1: DSA Linked Lists, Linked Lists in Memory, Linked List Types (Singly, Doubly, Circular), Linked List Operations in Java + 1 LeetCode Q (Reverse Linked List)',
-    mainStackTopics:
-      'Next.js App Router — nextjs.org/learn Ch 1–5: Project setup, File-based Routing, Nested layout.tsx, Route Groups, Dynamic Routes [id], <Link> & useRouter',
-    coreCsAndComm:
-      'Core CS: SSR vs CSR vs SSG | Comm: 10-min English explanation of Linked List vs Array memory layout',
-    dailyProof:
-      'Initialize Next.js + TS + Tailwind + Shadcn app with route groups & layouts',
-    tasks: [
-      {
-        id: 'd15-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Linked Lists 1: DSA Linked Lists, Linked Lists in Memory, Linked List Types (Singly, Doubly, Circular), Linked List Operations in Java + 1 LeetCode Q (Reverse Linked List)',
-      },
-      {
-        id: 'd15-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Next.js App Router — nextjs.org/learn Ch 1–5: Project setup, File-based Routing, Nested layout.tsx, Route Groups, Dynamic Routes [id], <Link> & useRouter',
-      },
-      {
-        id: 'd15-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: SSR vs CSR vs SSG',
-      },
-      {
-        id: 'd15-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: 10-min English explanation of Linked List vs Array memory layout',
-      },
-      {
-        id: 'd15-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Initialize Next.js + TS + Tailwind + Shadcn app with route groups & layouts',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [
+        { stackId: 'javascript', topicIndex: 25 },
+        { stackId: 'javascript', topicIndex: 26 },
+        { stackId: 'javascript', topicIndex: 27 },
+      ],
+      JAVA: [
+        { stackId: 'java', topicIndex: 20 },
+        { stackId: 'java', topicIndex: 21 },
+      ],
+      DSA: [{ stackId: 'dsa', topicIndex: 14 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 8 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan14-dsa-drill',
+          label: 'Build Singly Linked List (insert, delete, reverse) in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan14-p1',
+          label: 'Push modular JS class utilities + Linked List CRUD in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push modular JS class utilities + Linked List CRUD in Java',
+  },
+  {
+    dayNumber: 15,
+    dateIso: '2027-01-15',
+    dateLabel: 'Fri, Jan 15',
+    weekNumber: 3,
+    weekTitle: WEEK_METADATA[2].title,
+    weekGoal: WEEK_METADATA[2].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 28 }],
+      JAVA: [
+        { stackId: 'java', topicIndex: 22 },
+        { stackId: 'java', topicIndex: 23 },
+      ],
+      DSA: [
+        {
+          stackId: 'dsa',
+          topicIndex: 34,
+          note: '2 Linked List Qs (Reverse, Cycle)',
+        },
+      ],
+      CORE_CS: [
+        {
+          stackId: 'core-cs',
+          topicIndex: 6,
+          note: 'HTTP Methods & Status Codes',
+        },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan15-p1',
+          label: 'Log 2 Linked List LeetCode problems + Java Enum/Scanner demo',
+        },
+      ],
+    },
+    dailyProof: 'Log 2 Linked List LeetCode problems + Java Enum/Scanner demo',
   },
   {
     dayNumber: 16,
+    dateIso: '2027-01-16',
+    dateLabel: 'Sat, Jan 16',
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Linked Lists 2: Practice Linked List patterns in Java (Merge Two Sorted Lists, Linked List Cycle, Remove Nth Node From End) using 20-min No-AI rule',
-    mainStackTopics:
-      'Next.js App Router — nextjs.org/learn Ch 7–9, 12: Server vs Client Components ("use client"), Server data fetching, Static vs Dynamic Rendering, Streaming (loading.tsx), error.tsx, not-found.tsx, Metadata',
-    coreCsAndComm:
-      'Core CS: Computer Networks — TCP 3-Way Handshake & TCP vs UDP | Comm: Explain Server vs Client boundary aloud',
-    dailyProof:
-      'Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx',
-    tasks: [
-      {
-        id: 'd16-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Linked Lists 2: Practice Linked List patterns in Java (Merge Two Sorted Lists, Linked List Cycle, Remove Nth Node From End) using 20-min No-AI rule',
-      },
-      {
-        id: 'd16-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Next.js App Router — nextjs.org/learn Ch 7–9, 12: Server vs Client Components ("use client"), Server data fetching, Static vs Dynamic Rendering, Streaming (loading.tsx), error.tsx, not-found.tsx, Metadata',
-      },
-      {
-        id: 'd16-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Computer Networks — TCP 3-Way Handshake & TCP vs UDP',
-      },
-      {
-        id: 'd16-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain Server vs Client boundary aloud',
-      },
-      {
-        id: 'd16-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 29 }],
+      JAVA: [{ stackId: 'java', topicIndex: 24 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 15 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 2 }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan16-dsa-drill',
+          label: 'Implement Stack in Java + solve Valid Parentheses',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan16-p1',
+          label: 'Push Event Loop trace puzzle + Stack implementation in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push Event Loop trace puzzle + Stack implementation in Java',
   },
   {
     dayNumber: 17,
+    dateIso: '2027-01-17',
+    dateLabel: 'Sun, Jan 17',
+    isBufferDay: true,
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Stacks: DSA Stacks (array & linked-list implementation in Java) + 2 LeetCode Stack Qs (Valid Parentheses, Min Stack)',
-    mainStackTopics:
-      'Next.js APIs & Middleware: Route Handlers (app/api/.../route.ts), reading params/headers/cookies, middleware.ts, env vars (NEXT_PUBLIC_ vs server-only)',
-    coreCsAndComm:
-      'Core CS: HTTPS & TLS Handshake basics | Comm: Explain Stack LIFO applications & env security aloud',
-    dailyProof: 'Create 2 typed Next.js Route Handlers with Zod validation',
-    tasks: [
-      {
-        id: 'd17-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Stacks: DSA Stacks (array & linked-list implementation in Java) + 2 LeetCode Stack Qs (Valid Parentheses, Min Stack)',
-      },
-      {
-        id: 'd17-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Next.js APIs & Middleware: Route Handlers (app/api/.../route.ts), reading params/headers/cookies, middleware.ts, env vars (NEXT_PUBLIC_ vs server-only)',
-      },
-      {
-        id: 'd17-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: HTTPS & TLS Handshake basics',
-      },
-      {
-        id: 'd17-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain Stack LIFO applications & env security aloud',
-      },
-      {
-        id: 'd17-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title: 'Create 2 typed Next.js Route Handlers with Zod validation',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan17-js-buf',
+          label: 'Buffer: Review Closures, Classes, Prototypes & Event Loop',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan17-java-buf',
+          label: 'Buffer: Build a mini OOP console Student/Order manager with ArrayList',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan17-dsa-buf',
+          label: 'Buffer: Timed 40-min cold test — 1 Binary Search + 1 Linked List Q',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan17-cs-buf',
+          label: 'Buffer: Record 2-min English walkthrough of Closures & OOP design',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan17-p1',
+          label: 'Week 3 Checkpoint Committed & Verified',
+        },
+      ],
+    },
+    dailyProof: 'Week 3 Checkpoint Committed & Verified',
   },
+
+  // ================= WEEK 4: Jan 18 – Jan 24, 2027 =================
   {
     dayNumber: 18,
-    weekNumber: 3,
-    weekTitle: WEEK_METADATA[2].title,
-    weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Queues: DSA Queues (array & linked-list implementation, ArrayDeque in Java) + 2 LeetCode Stack/Queue Qs (Implement Queue using Stacks, Daily Temperatures)',
-    mainStackTopics:
-      'TanStack Query — Official Docs: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), caching, background refetching, search/pagination queries',
-    coreCsAndComm:
-      'Core CS: Caching Fundamentals (hit/miss, TTL, invalidation) | Comm: Explain why TanStack Query beats raw useEffect fetching',
-    dailyProof:
-      'Wire Next.js dashboard table to useQuery with search/filter keys & skeleton UI',
-    tasks: [
-      {
-        id: 'd18-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Queues: DSA Queues (array & linked-list implementation, ArrayDeque in Java) + 2 LeetCode Stack/Queue Qs (Implement Queue using Stacks, Daily Temperatures)',
-      },
-      {
-        id: 'd18-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'TanStack Query — Official Docs: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), caching, background refetching, search/pagination queries',
-      },
-      {
-        id: 'd18-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Caching Fundamentals (hit/miss, TTL, invalidation)',
-      },
-      {
-        id: 'd18-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain why TanStack Query beats raw useEffect fetching',
-      },
-      {
-        id: 'd18-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Wire Next.js dashboard table to useQuery with search/filter keys & skeleton UI',
-      },
-    ],
+    dateIso: '2027-01-18',
+    dateLabel: 'Mon, Jan 18',
+    weekNumber: 4,
+    weekTitle: WEEK_METADATA[3].title,
+    weekGoal: WEEK_METADATA[3].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 30 }],
+      JAVA: [{ stackId: 'java', topicIndex: 25 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 16 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 3 }],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan18-js-drill',
+          label: 'Write custom retryFetch() Promise utility with Promise.all',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan18-p1',
+          label: 'Push retryFetch() utility + Queue implementation in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push retryFetch() utility + Queue implementation in Java',
   },
   {
     dayNumber: 19,
-    weekNumber: 3,
-    weekTitle: WEEK_METADATA[2].title,
-    weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Hash Tables 1: DSA Hash Tables, Hash Functions, Collisions, DSA Hash Sets, DSA Hash Maps + 2 LeetCode Hashing Qs (Two Sum, Group Anagrams)',
-    mainStackTopics:
-      'TanStack Mutations: useMutation, queryClient.invalidateQueries, optimistic updates & rollback on error, handling 401/500 states',
-    coreCsAndComm:
-      'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF) | Comm: Explain Hash Table collisions aloud',
-    dailyProof:
-      'Add Create/Update/Delete mutations with instant cache invalidation & error toasts',
-    tasks: [
-      {
-        id: 'd19-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Hash Tables 1: DSA Hash Tables, Hash Functions, Collisions, DSA Hash Sets, DSA Hash Maps + 2 LeetCode Hashing Qs (Two Sum, Group Anagrams)',
-      },
-      {
-        id: 'd19-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'TanStack Mutations: useMutation, queryClient.invalidateQueries, optimistic updates & rollback on error, handling 401/500 states',
-      },
-      {
-        id: 'd19-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF)',
-      },
-      {
-        id: 'd19-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain Hash Table collisions aloud',
-      },
-      {
-        id: 'd19-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Add Create/Update/Delete mutations with instant cache invalidation & error toasts',
-      },
-    ],
+    dateIso: '2027-01-19',
+    dateLabel: 'Tue, Jan 19',
+    weekNumber: 4,
+    weekTitle: WEEK_METADATA[3].title,
+    weekGoal: WEEK_METADATA[3].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 31 }],
+      JAVA: [{ stackId: 'java', topicIndex: 26 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 17 }],
+      CORE_CS: [
+        {
+          stackId: 'core-cs',
+          topicIndex: 6,
+          note: 'REST vs WebSockets vs SSE',
+        },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan19-js-drill',
+          label: 'Build async/await API aggregator with clean try/catch handling',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan19-p1',
+          label: 'Commit async/await aggregator + Java HashMap frequency drills',
+        },
+      ],
+    },
+    dailyProof: 'Commit async/await aggregator + Java HashMap frequency drills',
   },
   {
     dayNumber: 20,
-    weekNumber: 3,
-    weekTitle: WEEK_METADATA[2].title,
-    weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Hash Tables 2: 2 Medium LeetCode Hashing Qs (Top K Frequent Elements, Longest Consecutive Sequence) cold using 20-min No-AI rule',
-    mainStackTopics:
-      'Zustand — Official Docs: Typed Zustand stores, selectors, separating Client UI State (Zustand) from Server State (TanStack Query), persist middleware',
-    coreCsAndComm:
-      'Core CS: Browser DevTools Network Tab (headers, payloads, waterfall) | Comm: Explain Zustand vs TanStack Query split aloud',
-    dailyProof:
-      'Add Zustand store for sidebar/filter/modal state cleanly separated from server state',
-    tasks: [
-      {
-        id: 'd20-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Hash Tables 2: 2 Medium LeetCode Hashing Qs (Top K Frequent Elements, Longest Consecutive Sequence) cold using 20-min No-AI rule',
-      },
-      {
-        id: 'd20-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Zustand — Official Docs: Typed Zustand stores, selectors, separating Client UI State (Zustand) from Server State (TanStack Query), persist middleware',
-      },
-      {
-        id: 'd20-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: Browser DevTools Network Tab (headers, payloads, waterfall)',
-      },
-      {
-        id: 'd20-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain Zustand vs TanStack Query split aloud',
-      },
-      {
-        id: 'd20-p1',
-        block: 'PROOF',
-        category: 'Frontend',
-        title:
-          'Add Zustand store for sidebar/filter/modal state cleanly separated from server state',
-      },
-    ],
+    dateIso: '2027-01-20',
+    dateLabel: 'Wed, Jan 20',
+    weekNumber: 4,
+    weekTitle: WEEK_METADATA[3].title,
+    weekGoal: WEEK_METADATA[3].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 32 }],
+      JAVA: [{ stackId: 'java', topicIndex: 27 }],
+      DSA: [
+        { stackId: 'dsa', topicIndex: 18 },
+        { stackId: 'dsa', topicIndex: 19 },
+      ],
+      CORE_CS: [
+        { stackId: 'core-cs', topicIndex: 5, note: 'TCP 3-Way Handshake' },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan20-dsa-drill',
+          label: 'Solve Two Sum & Group Anagrams in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan20-p1',
+          label: 'Build vanilla JS DOM filter widget + log 2 Hashing problems',
+        },
+      ],
+    },
+    dailyProof: 'Build vanilla JS DOM filter widget + log 2 Hashing problems',
   },
   {
     dayNumber: 21,
-    weekNumber: 3,
-    weekTitle: WEEK_METADATA[2].title,
-    weekGoal: WEEK_METADATA[2].goal,
-    javaDsaTopics:
-      'Week 3 DSA Audit: Timed 45-min cold Java test: 1 Linked List + 1 Stack/Queue + 1 HashMap Medium problem',
-    mainStackTopics:
-      'Week 3 Deploy: Deploy your Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; resolve all TS/ESLint warnings',
-    coreCsAndComm:
-      'Record 2-min English walkthrough of your live Vercel app + narrate 1 HashMap solution out loud',
-    dailyProof:
-      'Live Vercel URL + W3Schools DSA Linear Structures & Hash Tables completed',
-    tasks: [
-      {
-        id: 'd21-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'Week 3 DSA Audit: Timed 45-min cold Java test: 1 Linked List + 1 Stack/Queue + 1 HashMap Medium problem',
-      },
-      {
-        id: 'd21-b1',
-        block: 'B',
-        category: 'Frontend',
-        title:
-          'Week 3 Deploy: Deploy your Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; resolve all TS/ESLint warnings',
-      },
-      {
-        id: 'd21-c1',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Record 2-min English walkthrough of your live Vercel app + narrate 1 HashMap solution out loud',
-      },
-      {
-        id: 'd21-p1',
-        block: 'PROOF',
-        category: 'Cloud/DevOps',
-        title:
-          'Live Vercel URL + W3Schools DSA Linear Structures & Hash Tables completed',
-      },
-    ],
-  },
-
-  // WEEK 4
-  {
-    dayNumber: 22,
+    dateIso: '2027-01-21',
+    dateLabel: 'Thu, Jan 21',
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Trees 1: DSA Trees, DSA Binary Trees (Node structure, types of binary trees), Pre-order, In-order, Post-order Traversal in Java + 1 LeetCode Q (Invert Binary Tree)',
-    mainStackTopics:
-      'W3Schools Node.js — Exact Order: Node.js Intro, Get Started, Modules, HTTP Module, File System (fs), URL Module, NPM, Events (EventEmitter)',
-    coreCsAndComm:
-      'Core CS: Node.js Event Loop & Non-blocking I/O | Comm: Explain Tree traversals (Pre/In/Post) aloud',
-    dailyProof:
-      'Build a pure Node.js HTTP + FS logging utility script and push to GitHub',
-    tasks: [
-      {
-        id: 'd22-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Trees 1: DSA Trees, DSA Binary Trees (Node structure, types of binary trees), Pre-order, In-order, Post-order Traversal in Java + 1 LeetCode Q (Invert Binary Tree)',
-      },
-      {
-        id: 'd22-b1',
-        block: 'B',
-        category: 'Backend',
-        title:
-          'W3Schools Node.js — Exact Order: Node.js Intro, Get Started, Modules, HTTP Module, File System (fs), URL Module, NPM, Events (EventEmitter)',
-      },
-      {
-        id: 'd22-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Node.js Event Loop & Non-blocking I/O',
-      },
-      {
-        id: 'd22-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain Tree traversals (Pre/In/Post) aloud',
-      },
-      {
-        id: 'd22-p1',
-        block: 'PROOF',
-        category: 'Backend',
-        title:
-          'Build a pure Node.js HTTP + FS logging utility script and push to GitHub',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 33 }],
+      JAVA: [{ stackId: 'java', topicIndex: 28 }],
+      DSA: [
+        {
+          stackId: 'dsa',
+          topicIndex: 34,
+          note: '2 Medium Hashing Qs (20-min No-AI)',
+        },
+      ],
+      CORE_CS: [
+        { stackId: 'core-cs', topicIndex: 6, note: 'CORS & Cookies vs Storage' },
+      ],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan21-p1',
+          label: 'Push event-delegated DOM UI + PriorityQueue & ArrayDeque drills',
+        },
+      ],
+    },
+    dailyProof: 'Push event-delegated DOM UI + PriorityQueue & ArrayDeque drills',
+  },
+  {
+    dayNumber: 22,
+    dateIso: '2027-01-22',
+    dateLabel: 'Fri, Jan 22',
+    weekNumber: 4,
+    weekTitle: WEEK_METADATA[3].title,
+    weekGoal: WEEK_METADATA[3].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 34 }],
+      JAVA: [{ stackId: 'java', topicIndex: 29 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 20 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 1, note: 'ACID & Normalization' }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan22-dsa-drill',
+          label: 'Implement Binary Tree Node & Invert Binary Tree in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan22-p1',
+          label: 'Push BOM timer/cookie demo + Binary Tree node class in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push BOM timer/cookie demo + Binary Tree node class in Java',
   },
   {
     dayNumber: 23,
+    dateIso: '2027-01-23',
+    dateLabel: 'Sat, Jan 23',
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Trees 2: DSA Binary Trees Array Implementation + 2 LeetCode Tree Qs (Maximum Depth of Binary Tree, Same Tree / Level-Order BFS)',
-    mainStackTopics:
-      'Express.js + TypeScript — Official Docs: Express setup with TS (tsx), layered structure (routes -> controllers -> services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware',
-    coreCsAndComm:
-      'Core CS: REST vs WebSockets vs SSE | Comm: Explain layered Express architecture & error middleware aloud',
-    dailyProof:
-      'Scaffold clean Express+TS API with Zod validation & global error handler tested in Postman',
-    tasks: [
-      {
-        id: 'd23-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Trees 2: DSA Binary Trees Array Implementation + 2 LeetCode Tree Qs (Maximum Depth of Binary Tree, Same Tree / Level-Order BFS)',
-      },
-      {
-        id: 'd23-b1',
-        block: 'B',
-        category: 'Backend',
-        title:
-          'Express.js + TypeScript — Official Docs: Express setup with TS (tsx), layered structure (routes -> controllers -> services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware',
-      },
-      {
-        id: 'd23-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: REST vs WebSockets vs SSE',
-      },
-      {
-        id: 'd23-c2',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Comm: Explain layered Express architecture & error middleware aloud',
-      },
-      {
-        id: 'd23-p1',
-        block: 'PROOF',
-        category: 'Backend',
-        title:
-          'Scaffold clean Express+TS API with Zod validation & global error handler tested in Postman',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 35 }],
+      JAVA: [{ stackId: 'java', topicIndex: 30 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 21 }],
+      CORE_CS: [{ stackId: 'core-cs', topicIndex: 1, note: 'Indexing & Isolation' }],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan23-dsa-drill',
+          label: 'Implement Pre/In/Post-order traversals + Max Depth in Java',
+        },
+      ],
+      CORE_CS: [],
+      PROOF: [
+        {
+          id: 'jan23-p1',
+          label: 'Persist DOM app state in localStorage + push Tree traversals',
+        },
+      ],
+    },
+    dailyProof: 'Persist DOM app state in localStorage + push Tree traversals',
   },
   {
     dayNumber: 24,
+    dateIso: '2027-01-24',
+    dateLabel: 'Sun, Jan 24',
+    isBufferDay: true,
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Binary Search Trees 1: DSA Binary Search Trees (Search, Insert, Delete, Find Lowest Value in Java) + 1 LeetCode BST Q (Search in a BST / Validate BST)',
-    mainStackTopics:
-      'W3Schools PostgreSQL Part 1 — Setup & Tables: PostgreSQL Intro, Install, Get Started, CREATE TABLE, INSERT INTO, Fetch Data (SELECT), ALTER TABLE, UPDATE, DELETE, DROP TABLE',
-    coreCsAndComm:
-      'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & Primary/Foreign Keys | Comm: Explain BST O(log N) vs O(N) worst case aloud',
-    dailyProof:
-      'Create 3 relational tables (users, projects, tasks) with constraints in PostgreSQL',
-    tasks: [
-      {
-        id: 'd24-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Binary Search Trees 1: DSA Binary Search Trees (Search, Insert, Delete, Find Lowest Value in Java) + 1 LeetCode BST Q (Search in a BST / Validate BST)',
-      },
-      {
-        id: 'd24-b1',
-        block: 'B',
-        category: 'Database',
-        title:
-          'W3Schools PostgreSQL Part 1 — Setup & Tables: PostgreSQL Intro, Install, Get Started, CREATE TABLE, INSERT INTO, Fetch Data (SELECT), ALTER TABLE, UPDATE, DELETE, DROP TABLE',
-      },
-      {
-        id: 'd24-c1',
-        block: 'C',
-        category: 'Core CS',
-        title:
-          'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & Primary/Foreign Keys',
-      },
-      {
-        id: 'd24-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain BST O(log N) vs O(N) worst case aloud',
-      },
-      {
-        id: 'd24-p1',
-        block: 'PROOF',
-        category: 'Database',
-        title:
-          'Create 3 relational tables (users, projects, tasks) with constraints in PostgreSQL',
-      },
-    ],
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan24-js-buf',
+          label: 'Buffer: Review Promises, async/await, DOM & localStorage',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan24-java-buf',
+          label: 'Buffer: Review HashMap, HashSet, PriorityQueue & Exceptions',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan24-dsa-buf',
+          label: 'Buffer: Timed 45-min cold test — 1 Stack/Queue + 1 HashMap Medium',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan24-cs-buf',
+          label: 'Buffer: Record 2-min English walkthrough of HashMap collisions & Tree traversals',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan24-p1',
+          label: 'Week 4 Checkpoint Committed & Verified',
+        },
+      ],
+    },
+    dailyProof: 'Week 4 Checkpoint Committed & Verified',
   },
+
+  // ================= WEEK 5: Jan 25 – Jan 31, 2027 =================
   {
     dayNumber: 25,
-    weekNumber: 4,
-    weekTitle: WEEK_METADATA[3].title,
-    weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Binary Search Trees 2 & AVL Intro: DSA AVL Trees (balance factor, left/right rotations concepts) + 2 LeetCode BST Qs (Lowest Common Ancestor of BST, Kth Smallest Element in BST)',
-    mainStackTopics:
-      'W3Schools PostgreSQL Part 2 — Querying: PostgreSQL Operators, SELECT, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS (Aliases)',
-    coreCsAndComm:
-      'Core CS: ACID Properties (bank transfer example) | Comm: Explain why AVL/self-balancing trees exist',
-    dailyProof:
-      'Write & execute 12 querying/filtering/aggregate SQL scripts on your Postgres tables',
-    tasks: [
-      {
-        id: 'd25-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Binary Search Trees 2 & AVL Intro: DSA AVL Trees (balance factor, left/right rotations concepts) + 2 LeetCode BST Qs (Lowest Common Ancestor of BST, Kth Smallest Element in BST)',
-      },
-      {
-        id: 'd25-b1',
-        block: 'B',
-        category: 'Database',
-        title:
-          'W3Schools PostgreSQL Part 2 — Querying: PostgreSQL Operators, SELECT, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS (Aliases)',
-      },
-      {
-        id: 'd25-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: ACID Properties (bank transfer example)',
-      },
-      {
-        id: 'd25-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain why AVL/self-balancing trees exist',
-      },
-      {
-        id: 'd25-p1',
-        block: 'PROOF',
-        category: 'Database',
-        title:
-          'Write & execute 12 querying/filtering/aggregate SQL scripts on your Postgres tables',
-      },
-    ],
+    dateIso: '2027-01-25',
+    dateLabel: 'Mon, Jan 25',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 36 }],
+      JAVA: [{ stackId: 'java', topicIndex: 31 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 22 }],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan25-js-drill',
+          label: 'Build debounced live search using Fetch API + AbortController',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [
+        {
+          id: 'jan25-cs-comm',
+          label: '10-min English explanation of AbortController & Level-Order BFS',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan25-p1',
+          label: 'Push Fetch API debounced search + Level-Order BFS in Java',
+        },
+      ],
+    },
+    dailyProof: 'Push Fetch API debounced search + Level-Order BFS in Java',
   },
   {
     dayNumber: 26,
-    weekNumber: 4,
-    weekTitle: WEEK_METADATA[3].title,
-    weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'W3Schools DSA — Trees Revision: 2 Medium LeetCode Tree Qs (Binary Tree Level Order Traversal, Diameter of Binary Tree) using 20-min No-AI rule',
-    mainStackTopics:
-      'W3Schools PostgreSQL Part 3 — Joins & Grouping: PostgreSQL JOINS (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, CROSS JOIN), UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE + intro to B-Tree Indexes & EXPLAIN ANALYZE',
-    coreCsAndComm:
-      'Core CS: Database Indexing trade-offs & WHERE vs HAVING | Comm: Explain INNER vs LEFT JOIN aloud',
-    dailyProof:
-      'Solve 6 multi-table JOIN + GROUP BY + HAVING SQL queries in PostgreSQL',
-    tasks: [
-      {
-        id: 'd26-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'W3Schools DSA — Trees Revision: 2 Medium LeetCode Tree Qs (Binary Tree Level Order Traversal, Diameter of Binary Tree) using 20-min No-AI rule',
-      },
-      {
-        id: 'd26-b1',
-        block: 'B',
-        category: 'Database',
-        title:
-          'W3Schools PostgreSQL Part 3 — Joins & Grouping: PostgreSQL JOINS (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, CROSS JOIN), UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE + intro to B-Tree Indexes & EXPLAIN ANALYZE',
-      },
-      {
-        id: 'd26-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: Database Indexing trade-offs & WHERE vs HAVING',
-      },
-      {
-        id: 'd26-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Explain INNER vs LEFT JOIN aloud',
-      },
-      {
-        id: 'd26-p1',
-        block: 'PROOF',
-        category: 'Database',
-        title:
-          'Solve 6 multi-table JOIN + GROUP BY + HAVING SQL queries in PostgreSQL',
-      },
-    ],
+    dateIso: '2027-01-26',
+    dateLabel: 'Tue, Jan 26',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [{ stackId: 'javascript', topicIndex: 37 }],
+      JAVA: [{ stackId: 'java', topicIndex: 32 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 23 }],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan26-dsa-drill',
+          label: 'Implement BST Search, Insert, Delete & Validate BST in Java',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan26-cs-comm',
+          label: '10-min English explanation of DevTools Network Tab & BST O(log N)',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan26-p1',
+          label: 'Push BST CRUD in Java + complete JS DevTools debugging notes',
+        },
+      ],
+    },
+    dailyProof: 'Push BST CRUD in Java + complete JS DevTools debugging notes',
   },
   {
     dayNumber: 27,
-    weekNumber: 4,
-    weekTitle: WEEK_METADATA[3].title,
-    weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'Timed DSA Checkpoint: 45-min cold Java test — 1 Hash Table/Linked List + 1 Binary Tree/BST Medium (zero hints/AI)',
-    mainStackTopics:
-      'Express + PostgreSQL Integration: Connect Express API to PostgreSQL using pg Pool (parameterized queries), build full CRUD + filtering + pagination, save complete Postman collection',
-    coreCsAndComm:
-      'Core CS: SQL Injection & Connection Pooling | Comm: Walk through your end-to-end API -> SQL flow aloud',
-    dailyProof:
-      'Working Express + PostgreSQL REST API tested via committed Postman collection',
-    tasks: [
-      {
-        id: 'd27-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'Timed DSA Checkpoint: 45-min cold Java test — 1 Hash Table/Linked List + 1 Binary Tree/BST Medium (zero hints/AI)',
-      },
-      {
-        id: 'd27-b1',
-        block: 'B',
-        category: 'Backend',
-        title:
-          'Express + PostgreSQL Integration: Connect Express API to PostgreSQL using pg Pool (parameterized queries), build full CRUD + filtering + pagination, save complete Postman collection',
-      },
-      {
-        id: 'd27-c1',
-        block: 'C',
-        category: 'Core CS',
-        title: 'Core CS: SQL Injection & Connection Pooling',
-      },
-      {
-        id: 'd27-c2',
-        block: 'C',
-        category: 'Comm',
-        title: 'Comm: Walk through your end-to-end API -> SQL flow aloud',
-      },
-      {
-        id: 'd27-p1',
-        block: 'PROOF',
-        category: 'Backend',
-        title:
-          'Working Express + PostgreSQL REST API tested via committed Postman collection',
-      },
-    ],
+    dateIso: '2027-01-27',
+    dateLabel: 'Wed, Jan 27',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [{ stackId: 'java', topicIndex: 33 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 24 }],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan27-js-cap',
+          label: 'JS Capstone Step 1: Design & scaffold clean vanilla JS + Fetch + localStorage app',
+        },
+      ],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [
+        {
+          id: 'jan27-cs-comm',
+          label: '10-min English explanation of Java Lambdas & why AVL trees self-balance',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan27-p1',
+          label: 'Commit JS Capstone scaffold + AVL rotation trace notes',
+        },
+      ],
+    },
+    dailyProof: 'Commit JS Capstone scaffold + AVL rotation trace notes',
   },
   {
     dayNumber: 28,
-    weekNumber: 4,
-    weekTitle: WEEK_METADATA[3].title,
-    weekGoal: WEEK_METADATA[3].goal,
-    javaDsaTopics:
-      'Month-1 DSA Audit: Audit total problems solved (~25–30+), re-solve top 3 weakest problems cold, note Month 2 starts at W3Schools DSA Graphs -> Shortest Path -> Minimum Spanning Tree -> Dynamic Programming',
-    mainStackTopics:
-      'Month-1 Integration & Project 1 Kickoff: Connect Next.js frontend to Express + PostgreSQL API locally; lock Project 1 ER diagram & API spec (ready to start Prisma + JWT/RBAC in Week 5)',
-    coreCsAndComm:
-      'Record 3-min English walkthrough explaining your ER diagram, API flow, and 2 bugs you fixed in Month 1',
-    dailyProof:
-      'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete',
-    tasks: [
-      {
-        id: 'd28-a1',
-        block: 'A',
-        category: 'DSA',
-        title:
-          'Month-1 DSA Audit: Audit total problems solved (~25–30+), re-solve top 3 weakest problems cold, note Month 2 starts at W3Schools DSA Graphs -> Shortest Path -> Minimum Spanning Tree -> Dynamic Programming',
-      },
-      {
-        id: 'd28-b1',
-        block: 'B',
-        category: 'Backend',
-        title:
-          'Month-1 Integration & Project 1 Kickoff: Connect Next.js frontend to Express + PostgreSQL API locally; lock Project 1 ER diagram & API spec (ready to start Prisma + JWT/RBAC in Week 5)',
-      },
-      {
-        id: 'd28-c1',
-        block: 'C',
-        category: 'Comm',
-        title:
-          'Record 3-min English walkthrough explaining your ER diagram, API flow, and 2 bugs you fixed in Month 1',
-      },
-      {
-        id: 'd28-p1',
-        block: 'PROOF',
-        category: 'Cloud/DevOps',
-        title:
-          'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete',
-      },
-    ],
+    dateIso: '2027-01-28',
+    dateLabel: 'Thu, Jan 28',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [{ stackId: 'java', topicIndex: 34 }],
+      DSA: [{ stackId: 'dsa', topicIndex: 33 }],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan28-js-cap',
+          label: 'JS Capstone Step 2: Add search/filter, error states & clean DOM polish',
+        },
+      ],
+      JAVA: [],
+      DSA: [
+        {
+          id: 'jan28-dsa-drill',
+          label: 'Solve 2 Medium Tree/BST problems cold using 20-min No-AI timer',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan28-cs-comm',
+          label: '10-min English walkthrough of Big-O across all Month-1 data structures',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan28-p1',
+          label: 'Push JS Capstone v1 + log 2 Tree/BST Mediums',
+        },
+      ],
+    },
+    dailyProof: 'Push JS Capstone v1 + log 2 Tree/BST Mediums',
   },
+  {
+    dayNumber: 29,
+    dateIso: '2027-01-29',
+    dateLabel: 'Fri, Jan 29',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan29-js-cap',
+          label: 'JS Capstone Step 3: Refactor modules, add README & verify zero console errors',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan29-java-rev',
+          label: 'Java Core Audit: Solve 2 mixed Collections + Comparator + File I/O drills',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan29-dsa-rev',
+          label: 'Re-solve top 2 weakest DSA problems from January cold (no hints/AI)',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan29-cs-comm',
+          label: 'Record 2-min English demo of your JS Capstone & API error handling',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan29-p1',
+          label: 'JS Capstone repo live & documented on GitHub',
+        },
+      ],
+    },
+    dailyProof: 'JS Capstone repo live & documented on GitHub',
+  },
+  {
+    dayNumber: 30,
+    dateIso: '2027-01-30',
+    dateLabel: 'Sat, Jan 30',
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan30-js-prep',
+          label: 'Month 2 Preview: Install TypeScript & skim tsconfig.json strict setup',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan30-java-rev',
+          label: 'Review OOP, Collections, Exceptions & Lambdas cheat sheet',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan30-dsa-test',
+          label: 'Month-1 Timed DSA Test: 2 unseen Easy/Medium problems in 45 mins cold',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan30-cs-comm',
+          label: '10-min English review of DBMS, OS, CN & Git fundamentals',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan30-p1',
+          label: 'Month-1 Timed DSA Checkpoint Logged',
+        },
+      ],
+    },
+    dailyProof: 'Month-1 Timed DSA Checkpoint Logged',
+  },
+  {
+    dayNumber: 31,
+    dateIso: '2027-01-31',
+    dateLabel: 'Sun, Jan 31',
+    isBufferDay: true,
+    weekNumber: 5,
+    weekTitle: WEEK_METADATA[4].title,
+    weekGoal: WEEK_METADATA[4].goal,
+    syllabusRefs: {
+      JS_TS: [],
+      JAVA: [],
+      DSA: [],
+      CORE_CS: [],
+    },
+    practiceTasks: {
+      JS_TS: [
+        {
+          id: 'jan31-js-buf',
+          label: 'Month-1 Buffer: Verify all 37 JavaScript topics are checked & understood',
+        },
+      ],
+      JAVA: [
+        {
+          id: 'jan31-java-buf',
+          label: 'Month-1 Buffer: Verify all 34 Core Java topics are checked & practiced',
+        },
+      ],
+      DSA: [
+        {
+          id: 'jan31-dsa-buf',
+          label: 'Month-1 Buffer: Clear DSA Revision Queue & verify LeetCode profile',
+        },
+      ],
+      CORE_CS: [
+        {
+          id: 'jan31-cs-buf',
+          label: 'Record 3-min English Month-1 wrap-up & readiness check for Month 2 (TS + React)',
+        },
+      ],
+      PROOF: [
+        {
+          id: 'jan31-p1',
+          label: 'January 2027 Complete — Export JSON Backup from Dashboard',
+        },
+      ],
+    },
+    dailyProof: 'January 2027 Complete — Export JSON Backup from Dashboard',
+  },
+]
+
+export const MONTH_1_DAYS: DayRoadmapItem[] = RAW_MONTH_1_DAYS.map((d) => ({
+  ...d,
+  monthNumber: 1,
+}))
+
+export const ALL_ROADMAP_DAYS: DayRoadmapItem[] = [
+  ...MONTH_1_DAYS,
+  ...MONTH_2.days,
+  ...MONTH_3.days,
+  ...MONTH_4.days,
+  ...MONTH_5.days,
+  ...MONTH_6.days,
 ]
 
 export const TRACKER_DATA_BLUEPRINT: CoreDataFieldSpec[] = [
   {
-    entity: 'Day Record (dayNumber, weekNumber, monthNumber, date)',
-    typeAndValues: 'Integer / ISO Date',
-    purpose: 'Organizes Month 1–6 view into Calendar, Week Cards, and Daily Focus view',
+    entity: 'Day Record (dayNumber, dateIso, dateLabel, weekNumber)',
+    typeAndValues: 'Integer / ISO Date (Jan 1 – Jan 31, 2027)',
+    purpose: 'Organizes January 2027 into 5 calendar weeks with 5 Sunday Buffer Days',
   },
   {
-    entity: 'Stack Track (category)',
-    typeAndValues:
-      'Enum: JS/TS, Frontend, Backend, Database, Cloud/DevOps, AI, DSA, Core CS, Comm',
-    purpose: 'Powers skill-domain progress bars and radar/bar charts',
+    entity: 'Syllabus References (syllabusRefs)',
+    typeAndValues: '{ stackId, topicIndex, note? }[]',
+    purpose: 'Two-way live sync with STACK_SYLLABI in devtrack_syllabus_v2',
   },
   {
-    entity: 'Checklist Items (tasks[])',
-    typeAndValues:
-      "{ id, title, block: 'A'|'B'|'C', completed: boolean, noAiVerified: boolean }",
-    purpose: 'Granular daily checkboxes + tracks compliance with the 20-min No-AI rule',
+    entity: 'Practice Tasks (practiceTasks[])',
+    typeAndValues: '{ id, label }[]',
+    purpose: 'Stores non-syllabus coding drills, buffer reviews, and daily proofs per day',
   },
   {
     entity: 'DSA Log (dsaSolved[])',
@@ -2173,18 +1930,13 @@ export const TRACKER_DATA_BLUEPRINT: CoreDataFieldSpec[] = [
   {
     entity: 'Study Hours & Proof (hoursLogged, githubCommitUrl, commWalkthroughDone, notes)',
     typeAndValues: 'Number, URL, Boolean, Text',
-    purpose: 'Verifies daily 4-hour consistency, GitHub commit hygiene, and 10-min English habit',
-  },
-  {
-    entity: 'Phase Gate (lockedPhase)',
-    typeAndValues: 'Phase 1 (Active) vs Phase 2 (Locked: Spring Boot / Aptitude)',
-    purpose: 'Keeps future MNC/Service modules visible as a roadmap without cluttering daily tasks',
+    purpose: 'Verifies daily 3-hour consistency, GitHub commit hygiene, and 10-min English habit',
   },
 ]
 
 export const DASHBOARD_WIDGETS_SPEC: string[] = [
-  'Top KPI Strip: Current Study Streak (days), Total Hours Logged (vs 4h/day target), Overall Month Completion %, DSA Problems Solved (e.g., 28 / 150) & Cold-Solve %, Live Projects Deployed (0/2 → 2/2).',
-  'Daily Execution Card ("Today\'s Focus"): Displays only today\'s 3 blocks (Block A Java/DSA, Block B Main Stack, Block C Core CS + 10-Min English Walkthrough) with one-click checkboxes and a built-in 20-minute No-AI DSA countdown timer.',
-  'Domain Mastery Progress Bars: Visual completion % across all 8 active syllabus domains from Section 3.',
-  'Auto-Generated Weekly Report Card (Every Day 7): Summarizes Hours Hit vs Target (28h/week), Tasks Completed %, DSA Pattern Breakdown, Weak Topics Flagged for Revision, and GitHub Commits Shipped—exportable as Markdown or printable summary.',
+  'Top KPI Strip: Current Study Streak (days), Total Hours Logged (vs 3h/day target), Overall Month Completion %, DSA Problems Solved & Cold-Solve %, Live Projects Deployed (0/2 → 2/2).',
+  'Daily Execution Card ("Today\'s Focus"): Displays today\'s 4 synced sections (JS, Java, DSA, Core CS & Comm) with two-way Syllabus sync and a customizable No-AI Struggle Timer.',
+  'Domain Mastery Progress Bars: Visual completion % across active syllabus domains.',
+  'Auto-Generated Weekly Report Card: Summarizes Hours Hit vs Target, Tasks Completed %, DSA Pattern Breakdown, Weak Topics Flagged for Revision, and GitHub Commits Shipped—exportable as Markdown or printable summary.',
 ]

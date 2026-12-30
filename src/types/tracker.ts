@@ -1,4 +1,13 @@
-export type NavTab = 'tracker' | 'dashboard' | 'playbook' | 'syllabus'
+import type { StackId } from '#/data/syllabusData'
+
+export type NavTab =
+  | 'tracker'
+  | 'dashboard'
+  | 'syllabus'
+  | 'blueprint'
+  | 'ladder'
+  | 'hiring'
+  | 'pillars'
 
 export type PlaybookSubTab =
   | 'blueprint'
@@ -9,16 +18,17 @@ export type PlaybookSubTab =
 
 export type StackCategory =
   | 'JS/TS'
+  | 'Java'
+  | 'DSA'
+  | 'Core CS'
+  | 'Comm'
   | 'Frontend'
   | 'Backend'
   | 'Database'
   | 'Cloud/DevOps'
   | 'AI'
-  | 'DSA'
-  | 'Core CS'
-  | 'Comm'
 
-export type TaskBlock = 'A' | 'B' | 'C' | 'PROOF'
+export type TaskBlock = 'JS_TS' | 'JAVA' | 'DSA' | 'CORE_CS' | 'PROOF'
 
 export interface ChecklistTaskTemplate {
   id: string
@@ -27,16 +37,42 @@ export interface ChecklistTaskTemplate {
   category?: StackCategory
 }
 
+export type SyllabusRefStackId = StackId
+
+export interface SyllabusTaskRef {
+  stackId: SyllabusRefStackId
+  topicIndex: number // 1-based topic number matching STACK_SYLLABI[stackId].topics[topicIndex - 1]
+  note?: string
+}
+
+export interface PracticeTask {
+  id: string
+  label: string
+}
+
 export interface DayRoadmapItem {
   dayNumber: number
+  monthNumber: number
+  dateIso: string
+  dateLabel: string
+  isBufferDay?: boolean
   weekNumber: number
   weekTitle: string
   weekGoal: string
-  mainStackTopics: string
-  javaDsaTopics: string
-  coreCsAndComm: string
+  syllabusRefs: {
+    JS_TS: SyllabusTaskRef[]
+    JAVA: SyllabusTaskRef[]
+    DSA: SyllabusTaskRef[]
+    CORE_CS: SyllabusTaskRef[]
+  }
+  practiceTasks: {
+    JS_TS: PracticeTask[]
+    JAVA: PracticeTask[]
+    DSA: PracticeTask[]
+    CORE_CS: PracticeTask[]
+    PROOF: PracticeTask[]
+  }
   dailyProof: string
-  tasks: ChecklistTaskTemplate[]
 }
 
 export interface WeekMeta {
@@ -82,6 +118,7 @@ export interface SyllabusDomain {
   rawDescription: string
   topics: SyllabusTopic[]
   locked?: boolean
+  upcomingLabel?: string
 }
 
 export interface MacroMonth {
@@ -133,6 +170,8 @@ export interface DsaProblemLog {
   date: string
 }
 
+export type FlagshipOptionId = 'option-1' | 'option-2' | 'option-3'
+
 export interface TrackerState {
   days: Record<number, DayProgress>
   dsaLog: DsaProblemLog[]
@@ -140,4 +179,8 @@ export interface TrackerState {
   project1Live: boolean
   project2Live: boolean
   darkMode: boolean
+  timerDurationMins: number
+  portalReadyIds: string[]
+  lockedFlagshipId: FlagshipOptionId | null
+  strictSequentialMode: boolean
 }

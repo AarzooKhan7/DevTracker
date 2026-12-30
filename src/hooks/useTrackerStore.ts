@@ -3,9 +3,15 @@ import type {
   CustomDayTask,
   DayProgress,
   DsaProblemLog,
+  FlagshipOptionId,
   TaskBlock,
   TrackerState,
 } from '#/types/tracker'
+
+import {
+  SYLLABUS_STORAGE_KEY,
+  SYLLABUS_UPDATED_EVENT,
+} from '#/hooks/useSyllabusStore'
 
 const STORAGE_KEY = 'devtrack_learning_tracker_v1'
 
@@ -28,6 +34,10 @@ const DEFAULT_STATE: TrackerState = {
   project1Live: false,
   project2Live: false,
   darkMode: false,
+  timerDurationMins: 20,
+  portalReadyIds: [],
+  lockedFlagshipId: null,
+  strictSequentialMode: true,
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -52,13 +62,19 @@ function sanitizeState(raw: unknown): TrackerState {
           ? val.customTasks
               .filter((t): t is Record<string, unknown> => isRecord(t))
               .map((t): CustomDayTask => {
+                const rawBlock = t.block
                 const block: TaskBlock =
-                  t.block === 'A' ||
-                  t.block === 'B' ||
-                  t.block === 'C' ||
-                  t.block === 'PROOF'
-                    ? t.block
-                    : 'B'
+                  rawBlock === 'JS_TS' ||
+                  rawBlock === 'JAVA' ||
+                  rawBlock === 'DSA' ||
+                  rawBlock === 'CORE_CS' ||
+                  rawBlock === 'PROOF'
+                    ? rawBlock
+                    : rawBlock === 'A'
+                      ? 'DSA'
+                      : rawBlock === 'C'
+                        ? 'CORE_CS'
+                        : 'JS_TS'
                 return {
                   id: typeof t.id === 'string' ? t.id : `custom-${Date.now()}`,
                   title: typeof t.title === 'string' ? t.title : '',
@@ -107,6 +123,28 @@ function sanitizeState(raw: unknown): TrackerState {
     ? raw.completedSyllabusTopicIds.filter((id): id is string => typeof id === 'string')
     : []
 
+  const timerDurationMins =
+    typeof raw.timerDurationMins === 'number' &&
+    Number.isFinite(raw.timerDurationMins)
+      ? Math.max(1, Math.min(180, Math.round(raw.timerDurationMins)))
+      : 20
+
+  const portalReadyIds = Array.isArray(raw.portalReadyIds)
+    ? raw.portalReadyIds.filter((id): id is string => typeof id === 'string')
+    : []
+
+  const lockedFlagshipId: FlagshipOptionId | null =
+    raw.lockedFlagshipId === 'option-1' ||
+    raw.lockedFlagshipId === 'option-2' ||
+    raw.lockedFlagshipId === 'option-3'
+      ? raw.lockedFlagshipId
+      : null
+
+  const strictSequentialMode =
+    typeof raw.strictSequentialMode === 'boolean'
+      ? raw.strictSequentialMode
+      : true
+
   return {
     days,
     dsaLog,
@@ -114,6 +152,10 @@ function sanitizeState(raw: unknown): TrackerState {
     project1Live: Boolean(raw.project1Live),
     project2Live: Boolean(raw.project2Live),
     darkMode: Boolean(raw.darkMode),
+    timerDurationMins,
+    portalReadyIds,
+    lockedFlagshipId,
+    strictSequentialMode,
   }
 }
 
@@ -299,12 +341,55 @@ export function useTrackerStore() {
     setState((prev) => ({ ...prev, darkMode: !prev.darkMode }))
   }, [])
 
+  const setTimerDurationMins = useCallback((mins: number) => {
+    const clamped = Math.max(1, Math.min(180, Math.round(mins)))
+    setState((prev) => ({ ...prev, timerDurationMins: clamped }))
+  }, [])
+
+  const togglePortalReady = useCallback((portalId: string) => {
+    setState((prev) => {
+      const exists = prev.portalReadyIds.includes(portalId)
+      return {
+        ...prev,
+        portalReadyIds: exists
+          ? prev.portalReadyIds.filter((id) => id !== portalId)
+          : [...prev.portalReadyIds, portalId],
+      }
+    })
+  }, [])
+
+  const setLockedFlagship = useCallback((id: FlagshipOptionId | null) => {
+    setState((prev) => ({
+      ...prev,
+      lockedFlagshipId: prev.lockedFlagshipId === id ? null : id,
+    }))
+  }, [])
+
+  const toggleStrictSequentialMode = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      strictSequentialMode: !prev.strictSequentialMode,
+    }))
+  }, [])
+
   const exportProgressJson = useCallback(() => {
+    let syllabusV2: Record<string, unknown> = {}
+    try {
+      const rawSyllabus = window.localStorage.getItem(SYLLABUS_STORAGE_KEY)
+      if (rawSyllabus) {
+        const parsed: unknown = JSON.parse(rawSyllabus)
+        if (isRecord(parsed)) syllabusV2 = parsed
+      }
+    } catch {
+      // Ignore malformed syllabus storage
+    }
+
     const payload = {
       app: 'DevTrack — Learning Tracker & Roadmap',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       data: state,
+      syllabusV2,
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -329,6 +414,17 @@ export function useTrackerStore() {
           return { ok: false, error: 'Invalid backup JSON structure.' }
         }
         setState(sanitizeState(candidate))
+        if (isRecord(parsed) && isRecord(parsed.syllabusV2)) {
+          try {
+            window.localStorage.setItem(
+              SYLLABUS_STORAGE_KEY,
+              JSON.stringify(parsed.syllabusV2),
+            )
+            window.dispatchEvent(new Event(SYLLABUS_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
         return { ok: true }
       } catch {
         return { ok: false, error: 'Could not parse JSON file.' }
@@ -359,6 +455,10 @@ export function useTrackerStore() {
     toggleProject1Live,
     toggleProject2Live,
     toggleDarkMode,
+    setTimerDurationMins,
+    togglePortalReady,
+    setLockedFlagship,
+    toggleStrictSequentialMode,
     exportProgressJson,
     importProgressJson,
     resetProgress,
