@@ -26,7 +26,7 @@ function getLevelBadgeClasses(tone: 'indigo' | 'emerald' | 'amber') {
   if (tone === 'amber') {
     return 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
   }
-  return 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+  return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
 }
 
 export function ProjectsView() {
@@ -144,8 +144,8 @@ export function ProjectsView() {
               onClick={() => setActiveTab(proj.id)}
               className={`flex flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-150 active:scale-[0.99] ${
                 active
-                  ? 'border-indigo-600 bg-white ring-1 ring-indigo-600 dark:border-indigo-400 dark:bg-slate-900 dark:ring-indigo-400'
-                  : 'border-slate-200/80 bg-white hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
+                  ? 'border-emerald-600 bg-white ring-1 ring-emerald-600 dark:border-emerald-400 dark:bg-slate-900 dark:ring-emerald-400'
+                  : 'border-slate-200/80 bg-white hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
               }`}
             >
               <div className="flex items-center justify-between gap-2">
@@ -157,7 +157,7 @@ export function ProjectsView() {
                     stats.pct === 100
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : active
-                        ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                         : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >
@@ -172,7 +172,7 @@ export function ProjectsView() {
                   className={`h-full rounded-full transition-all duration-500 ease-out ${
                     stats.pct === 100
                       ? 'bg-emerald-500 dark:bg-emerald-400'
-                      : 'bg-indigo-600 dark:bg-indigo-400'
+                      : 'bg-emerald-600 dark:bg-emerald-400'
                   }`}
                   style={{ width: `${stats.pct}%` }}
                 />
@@ -187,8 +187,8 @@ export function ProjectsView() {
           onClick={() => setActiveTab('ideas')}
           className={`flex flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-150 active:scale-[0.99] ${
             activeTab === 'ideas'
-              ? 'border-indigo-600 bg-white ring-1 ring-indigo-600 dark:border-indigo-400 dark:bg-slate-900 dark:ring-indigo-400'
-              : 'border-slate-200/80 bg-white hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
+              ? 'border-emerald-600 bg-white ring-1 ring-emerald-600 dark:border-emerald-400 dark:bg-slate-900 dark:ring-emerald-400'
+              : 'border-slate-200/80 bg-white hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
@@ -217,12 +217,12 @@ export function ProjectsView() {
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Rocket className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                  <Rocket className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                   <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                     {activeProject.title}
                   </h2>
                 </div>
-                <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                <p className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
                   Target Window: {activeProject.targetWindow}
                 </p>
               </div>
@@ -271,7 +271,7 @@ export function ProjectsView() {
                         })
                       }
                       placeholder="https://..."
-                      className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                     {isValidHttpUrl(activeRecord.liveUrl) && (
                       <a
@@ -279,7 +279,7 @@ export function ProjectsView() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open live deployed URL"
-                        className="inline-flex shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -305,7 +305,7 @@ export function ProjectsView() {
                         })
                       }
                       placeholder="https://github.com/..."
-                      className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                      className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     />
                     {isValidHttpUrl(activeRecord.repoUrl) && (
                       <a
@@ -313,7 +313,7 @@ export function ProjectsView() {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open GitHub repository URL"
-                        className="inline-flex shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                        className="inline-flex shrink-0 items-center rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </a>
@@ -326,7 +326,7 @@ export function ProjectsView() {
               <div className="pt-1">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500 ease-out"
+                    className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-500 ease-out"
                     style={{
                       width: `${projectStats[activeProject.id].pct}%`,
                     }}
@@ -355,7 +355,7 @@ export function ProjectsView() {
                 ) : (
                   <ChevronRight className="h-4 w-4 text-slate-400" />
                 )}
-                <Layers className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Structured Tech Stack Breakdown
                 </span>
@@ -376,7 +376,7 @@ export function ProjectsView() {
                       key={group.category}
                       className="rounded-md border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                         {group.category}
                       </h3>
                       <div className="mt-3 space-y-2.5">
@@ -437,7 +437,7 @@ export function ProjectsView() {
                         .join('\n'),
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300"
                 >
                   {copiedImpactId === `all-${activeProject.id}` ? (
                     <>
@@ -506,7 +506,7 @@ export function ProjectsView() {
                                 {entry.tech.map((t) => (
                                   <span
                                     key={t}
-                                    className="rounded border border-indigo-200/80 bg-indigo-50/70 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800/80 dark:bg-indigo-950/50 dark:text-indigo-300"
+                                    className="rounded border border-emerald-200/80 bg-emerald-50/70 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/80 dark:bg-emerald-950/50 dark:text-emerald-300"
                                   >
                                     {t}
                                   </span>
@@ -523,7 +523,7 @@ export function ProjectsView() {
                                   onClick={() =>
                                     handleCopyImpactText(entry.id, entry.bullet)
                                   }
-                                  className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300"
+                                  className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300"
                                 >
                                   {isCopied ? (
                                     <>
@@ -583,7 +583,7 @@ export function ProjectsView() {
                           {entry.tech.map((t) => (
                             <span
                               key={t}
-                              className="rounded border border-indigo-200/80 bg-indigo-50/70 px-1.5 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800/80 dark:bg-indigo-950/50 dark:text-indigo-300"
+                              className="rounded border border-emerald-200/80 bg-emerald-50/70 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800/80 dark:bg-emerald-950/50 dark:text-emerald-300"
                             >
                               {t}
                             </span>
@@ -614,7 +614,7 @@ export function ProjectsView() {
               className="flex w-full items-center justify-between px-5 py-3.5 text-left transition-colors hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
             >
               <div className="flex items-center gap-2.5">
-                <Database className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Database className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <div>
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {activeProject.schemaNote}
@@ -641,7 +641,7 @@ export function ProjectsView() {
                       className="rounded-md border border-slate-200/80 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                        <span className="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                           {table.name}
                         </span>
                         {table.note && (
@@ -682,7 +682,7 @@ export function ProjectsView() {
                   className={`overflow-hidden rounded-lg border bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ${
                     isComplete
                       ? 'border-emerald-200/90 dark:border-emerald-800/80'
-                      : 'border-slate-200/80 hover:border-indigo-200/80 dark:border-slate-800 dark:bg-slate-900'
+                      : 'border-slate-200/80 hover:border-emerald-200/80 dark:border-slate-800 dark:bg-slate-900'
                   }`}
                 >
                   {/* Level Header */}
@@ -724,7 +724,7 @@ export function ProjectsView() {
                           isComplete
                             ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                             : doneCount > 0
-                              ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                               : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                         }`}
                       >
@@ -798,7 +798,7 @@ export function ProjectsView() {
                                 className={`flex w-full items-start gap-2.5 rounded-md border px-3 py-2.5 text-left transition-all duration-150 active:scale-[0.99] ${
                                   checked
                                     ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/80 dark:bg-emerald-950/30'
-                                    : 'border-slate-200/80 bg-white hover:border-indigo-200 hover:bg-indigo-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-800'
+                                    : 'border-slate-200/80 bg-white hover:border-emerald-200 hover:bg-emerald-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-emerald-800'
                                 }`}
                               >
                                 <span
@@ -826,7 +826,7 @@ export function ProjectsView() {
                       </div>
 
                       {/* Resume Bullets Unlocked at This Level */}
-                      <div className="rounded-lg border border-indigo-200/70 bg-indigo-50/40 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/20">
+                      <div className="rounded-lg border border-emerald-200/70 bg-emerald-50/40 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/20">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
                             <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
@@ -841,7 +841,7 @@ export function ProjectsView() {
                             onClick={() =>
                               handleCopyBullets(level.id, level.resumeBullets)
                             }
-                            className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
                           >
                             {copiedLevelId === level.id ? (
                               <Check className="h-3.5 w-3.5" />
@@ -862,7 +862,7 @@ export function ProjectsView() {
                               key={idx}
                               className="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-sm dark:text-slate-300"
                             >
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                               <span>{bullet}</span>
                             </li>
                           ))}
@@ -906,7 +906,7 @@ export function ProjectsView() {
                   value={ideaTitle}
                   onChange={(e) => setIdeaTitle(e.target.value)}
                   placeholder="e.g., Distributed Rate Limiter Gateway"
-                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
 
@@ -923,7 +923,7 @@ export function ProjectsView() {
                   value={ideaStack}
                   onChange={(e) => setIdeaStack(e.target.value)}
                   placeholder="e.g., Java, Spring Boot, Kafka, Redis"
-                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -941,14 +941,14 @@ export function ProjectsView() {
                 value={ideaProblem}
                 onChange={(e) => setIdeaProblem(e.target.value)}
                 placeholder="What real-world problem does it solve?"
-                className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
             </div>
 
             <div className="mt-3 flex justify-end">
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add to Parking Lot</span>

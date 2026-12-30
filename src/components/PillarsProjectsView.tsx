@@ -73,7 +73,7 @@ export function PillarsProjectsView({
           onClick={() => setSubTab('pillars')}
           className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
             subTab === 'pillars'
-              ? 'border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
               : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
           }`}
         >
@@ -88,7 +88,7 @@ export function PillarsProjectsView({
           onClick={() => setSubTab('projects')}
           className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
             subTab === 'projects'
-              ? 'border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
               : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
           }`}
         >
@@ -112,8 +112,8 @@ export function PillarsProjectsView({
                   onClick={() => setActivePillarId(pillar.id)}
                   className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
                     active
-                      ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -138,7 +138,7 @@ export function PillarsProjectsView({
                   key={sec.heading}
                   className="rounded-md border border-slate-200/80 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/50"
                 >
-                  <h3 className="text-xs font-semibold tracking-wide text-indigo-700 uppercase dark:text-indigo-300">
+                  <h3 className="text-xs font-semibold tracking-wide text-emerald-700 uppercase dark:text-emerald-300">
                     {sec.heading}
                   </h3>
                   <div className="mt-2 space-y-1.5">
@@ -180,13 +180,13 @@ export function PillarsProjectsView({
               {LOCKED_TWO_PROJECT_STRATEGY.map((proj) => (
                 <div
                   key={proj.id}
-                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {proj.title}
                     </h3>
-                    <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                       {proj.timebox}
                     </span>
                   </div>
@@ -218,7 +218,7 @@ export function PillarsProjectsView({
                   key={item.step}
                   className="rounded-md border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50"
                 >
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-indigo-600 text-xs font-semibold text-white">
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-emerald-600 text-xs font-semibold text-white">
                     {item.step}
                   </span>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
@@ -233,7 +233,7 @@ export function PillarsProjectsView({
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Rocket className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                <Rocket className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <h2 className="text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-slate-100">
                   Section C — 3 Flagship Project Candidates
                 </h2>
@@ -251,7 +251,7 @@ export function PillarsProjectsView({
                 const isLocked = lockedFlagshipId === cand.id
                 const badgeClasses =
                   cand.badgeTone === 'indigo'
-                    ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                     : cand.badgeTone === 'emerald'
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                       : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
@@ -262,7 +262,7 @@ export function PillarsProjectsView({
                     className={`flex flex-col justify-between rounded-lg border bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ${
                       isLocked
                         ? 'border-emerald-400 ring-1 ring-emerald-400/50 dark:border-emerald-500'
-                        : 'border-slate-200/80 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900'
+                        : 'border-slate-200/80 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900'
                     }`}
                   >
                     <div>
@@ -289,7 +289,7 @@ export function PillarsProjectsView({
                       className={`mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
                         isLocked
                           ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm hover:bg-emerald-700'
-                          : 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15 hover:bg-indigo-700'
+                          : 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15 hover:bg-emerald-700'
                       }`}
                     >
                       {isLocked ? (

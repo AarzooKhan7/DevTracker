@@ -91,7 +91,7 @@ export function HiringPlaybookView({
               onClick={() => setSubTab(tab.id)}
               className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
                 active
-                  ? 'border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
               }`}
             >
@@ -114,10 +114,10 @@ export function HiringPlaybookView({
               {CTO_TESTS_CARDS.map((card) => (
                 <div
                   key={card.number}
-                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-50 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                       {card.number}
                     </span>
                     <div>
@@ -193,10 +193,10 @@ export function HiringPlaybookView({
               {STARTUP_HIRING_BAR_PARTS.map((part) => (
                 <div
                   key={part.part}
-                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                       {part.part}
                     </span>
                     <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -209,7 +209,7 @@ export function HiringPlaybookView({
                         key={idx}
                         className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -228,7 +228,7 @@ export function HiringPlaybookView({
               {KEYWORD_TACTICS.map((tactic) => (
                 <div
                   key={tactic.number}
-                  className="rounded-lg border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
                   <p className="text-xs font-semibold text-slate-900 sm:text-sm dark:text-slate-100">
                     {tactic.number}) {tactic.title}
@@ -244,7 +244,7 @@ export function HiringPlaybookView({
           {/* Section E: 4-Step Internship Cracking Playbook */}
           <section className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2">
-              <Zap className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Zap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-slate-100">
                 Section E — 4-Step Internship Cracking Playbook
               </h2>
@@ -256,7 +256,7 @@ export function HiringPlaybookView({
                   className="rounded-md border border-slate-200/80 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="flex h-5 w-5 items-center justify-center rounded bg-indigo-600 text-[11px] font-semibold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded bg-emerald-600 text-[11px] font-semibold text-white">
                       {s.step}
                     </span>
                     <h3 className="text-xs font-semibold text-slate-900 sm:text-sm dark:text-slate-100">
@@ -285,9 +285,9 @@ export function HiringPlaybookView({
               {SELECTION_GATES.map((g) => (
                 <div
                   key={g.gate}
-                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {g.gate}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -299,7 +299,7 @@ export function HiringPlaybookView({
                         key={i}
                         className="flex items-start gap-2 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                         <span>{b}</span>
                       </li>
                     ))}
@@ -344,7 +344,7 @@ export function HiringPlaybookView({
                     className={`flex w-full items-start justify-between gap-3 rounded-md border px-4 py-3 text-left transition-all duration-150 active:scale-[0.99] ${
                       checked
                         ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30'
-                        : 'border-slate-200 bg-slate-50/60 hover:border-indigo-200 hover:bg-indigo-50/30 dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-indigo-800'
+                        : 'border-slate-200 bg-slate-50/60 hover:border-emerald-200 hover:bg-emerald-50/30 dark:border-slate-800 dark:bg-slate-950/40 dark:hover:border-emerald-800'
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -384,7 +384,7 @@ export function HiringPlaybookView({
           {/* Section C: Key 2027–2028 Hiring Windows Timeline */}
           <section className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Calendar className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 Section C — Key 2027–2028 Hiring Windows Timeline
               </h2>
@@ -394,9 +394,9 @@ export function HiringPlaybookView({
               {HIRING_WINDOWS_TIMELINE.map((item) => (
                 <div
                   key={item.event}
-                  className="rounded-md border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:border-indigo-200/80 dark:border-slate-800 dark:bg-slate-950/50"
+                  className="rounded-md border border-slate-200/80 bg-slate-50/70 p-3.5 transition-all duration-200 hover:border-emerald-200/80 dark:border-slate-800 dark:bg-slate-950/50"
                 >
-                  <span className="inline-block rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <span className="inline-block rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {item.window}
                   </span>
                   <h3 className="mt-2 text-xs font-semibold text-slate-900 sm:text-sm dark:text-slate-100">
@@ -463,9 +463,9 @@ export function HiringPlaybookView({
               {THREE_REAL_DIFFERENCES.map((diff) => (
                 <div
                   key={diff.number}
-                  className="rounded-lg border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-lg border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-indigo-50 text-xs font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-emerald-50 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                     {diff.number}
                   </span>
                   <h3 className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -482,7 +482,7 @@ export function HiringPlaybookView({
           {/* Section C: What Companies Reward in 2026 */}
           <section className="space-y-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <h2 className="text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-slate-100">
                 Section C — What Companies Reward in 2026
               </h2>

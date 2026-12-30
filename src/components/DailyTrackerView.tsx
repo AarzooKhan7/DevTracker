@@ -107,7 +107,7 @@ function getSectionLabels(monthNumber: number): {
       number: 1,
       title: s1Title,
       duration: '1h 00m',
-      dotClass: 'bg-indigo-500',
+      dotClass: 'bg-emerald-500',
     },
     {
       block: 'JAVA',
@@ -419,7 +419,7 @@ export function DailyTrackerView({
         <button
           type="button"
           onClick={handleJumpToCurrent}
-          className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+          className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
         >
           <Crosshair className="h-3.5 w-3.5" />
           <span>
@@ -464,8 +464,8 @@ export function DailyTrackerView({
                 !unlocked
                   ? 'border-slate-200 bg-slate-100/70 text-slate-400 dark:border-slate-800 dark:bg-slate-900/40 dark:text-slate-500'
                   : active
-                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
               {!unlocked && <Lock className="h-3 w-3 shrink-0" />}
@@ -516,8 +516,8 @@ export function DailyTrackerView({
                 onClick={() => handleSelectWeek(week.weekNumber)}
                 className={`flex flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-150 active:scale-[0.99] ${
                   isSelected
-                    ? 'border-indigo-600 bg-white ring-1 ring-indigo-600 dark:border-indigo-400 dark:bg-slate-900 dark:ring-indigo-400'
-                    : 'border-slate-200/80 bg-white hover:border-indigo-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
+                    ? 'border-emerald-600 bg-white ring-1 ring-emerald-600 dark:border-emerald-400 dark:bg-slate-900 dark:ring-emerald-400'
+                    : 'border-slate-200/80 bg-white hover:border-emerald-200/80 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -533,7 +533,7 @@ export function DailyTrackerView({
                 </p>
                 <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                   <div
-                    className="h-full rounded-full bg-indigo-600 transition-all duration-500 ease-out dark:bg-indigo-400"
+                    className="h-full rounded-full bg-emerald-600 transition-all duration-500 ease-out dark:bg-emerald-400"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -579,7 +579,7 @@ export function DailyTrackerView({
         <div className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-600 text-sm font-semibold text-white shadow-sm shadow-emerald-600/20">
                 D{activeDay.dayNumber}
               </div>
               <div>
@@ -594,7 +594,7 @@ export function DailyTrackerView({
                     </span>
                   )}
                   {activeDay.dayNumber === currentActiveDay.dayNumber && (
-                    <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                       Active
                     </span>
                   )}
@@ -631,7 +631,7 @@ export function DailyTrackerView({
 
           <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-500 ease-out"
               style={{ width: `${dayStats.pct}%` }}
             />
           </div>
@@ -655,10 +655,10 @@ export function DailyTrackerView({
                   key={sec.block}
                   className={`overflow-hidden rounded-lg border bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ${
                     isHighlighted
-                      ? 'border-indigo-500 ring-2 ring-indigo-500/30'
+                      ? 'border-emerald-500 ring-2 ring-emerald-500/30'
                       : allDone
                         ? 'border-emerald-200/90 dark:border-emerald-800/80'
-                        : 'border-slate-200/80 hover:border-indigo-200/80 dark:border-slate-800 dark:bg-slate-900'
+                        : 'border-slate-200/80 hover:border-emerald-200/80 dark:border-slate-800 dark:bg-slate-900'
                   }`}
                 >
                   <button
@@ -717,7 +717,7 @@ export function DailyTrackerView({
                                 className={`flex items-start justify-between gap-2 rounded-md border px-3 py-2 transition-all duration-150 ${
                                   checked
                                     ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/80 dark:bg-emerald-950/30'
-                                    : 'border-slate-200/80 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-800'
+                                    : 'border-slate-200/80 bg-slate-50/50 hover:border-emerald-200 hover:bg-emerald-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-emerald-800'
                                 }`}
                               >
                                 <button
@@ -747,7 +747,7 @@ export function DailyTrackerView({
                                       {item.title}
                                     </span>
                                     {item.note && (
-                                      <span className="ml-1.5 inline-block rounded border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                      <span className="ml-1.5 inline-block rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                                         {item.note}
                                       </span>
                                     )}
@@ -792,7 +792,7 @@ export function DailyTrackerView({
                 aria-label="Custom task section"
                 value={customBlock}
                 onChange={(e) => setCustomBlock(e.target.value as TaskBlock)}
-                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
               >
                 <option value="JS_TS">{sectionConfig[0].title}</option>
                 <option value="JAVA">{sectionConfig[1].title}</option>
@@ -804,11 +804,11 @@ export function DailyTrackerView({
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="e.g., Extra debugging drill or college exam revision"
-                className="min-w-[200px] flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="min-w-[200px] flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add</span>
@@ -836,7 +836,7 @@ export function DailyTrackerView({
             <div
               className={`space-y-3.5 rounded-lg border bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:bg-slate-900 ${
                 highlightedSection === 'PROOF'
-                  ? 'border-indigo-500 ring-2 ring-indigo-500/30'
+                  ? 'border-emerald-500 ring-2 ring-emerald-500/30'
                   : 'border-slate-200/80 dark:border-slate-800'
               }`}
             >
@@ -861,7 +861,7 @@ export function DailyTrackerView({
                       className={`flex w-full items-start gap-2.5 rounded-md border px-3 py-2 text-left transition-all duration-150 active:scale-[0.99] disabled:cursor-not-allowed ${
                         checked
                           ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30'
-                          : 'border-slate-200/80 bg-slate-50/60 hover:border-indigo-200 hover:bg-indigo-50/30 dark:border-slate-800 dark:bg-slate-950/50'
+                          : 'border-slate-200/80 bg-slate-50/60 hover:border-emerald-200 hover:bg-emerald-50/30 dark:border-slate-800 dark:bg-slate-950/50'
                       }`}
                     >
                       <span
@@ -898,7 +898,7 @@ export function DailyTrackerView({
                 className={`flex w-full items-center justify-between rounded-md border px-3 py-2 text-xs font-medium transition-all duration-150 active:scale-[0.99] ${
                   activeProgress.commWalkthroughDone
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-200 hover:bg-emerald-50/50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -933,7 +933,7 @@ export function DailyTrackerView({
                           ),
                         })
                       }
-                      className="rounded border border-slate-200 bg-white p-1 text-slate-600 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      className="rounded border border-slate-200 bg-white p-1 text-slate-600 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
@@ -957,7 +957,7 @@ export function DailyTrackerView({
                           ),
                         })
                       }
-                      className="rounded border border-slate-200 bg-white p-1 text-slate-600 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                      className="rounded border border-slate-200 bg-white p-1 text-slate-600 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                     >
                       <Plus className="h-3 w-3" />
                     </button>
@@ -976,7 +976,7 @@ export function DailyTrackerView({
                   <button
                     type="button"
                     onClick={() => setDsaModalOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+                    className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
                   >
                     <Plus className="h-3 w-3" />
                     <span>Log DSA Problem</span>
@@ -1047,7 +1047,7 @@ export function DailyTrackerView({
                       })
                     }
                     placeholder="https://github.com/..."
-                    className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                    className="min-w-0 flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                   />
                   {hasValidCommitUrl && (
                     <a
@@ -1055,7 +1055,7 @@ export function DailyTrackerView({
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Open GitHub commit URL"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-700 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -1080,7 +1080,7 @@ export function DailyTrackerView({
                     })
                   }
                   placeholder="Log takeaways, bugs isolated, or concepts to revisit..."
-                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 />
               </div>
             </div>
@@ -1132,7 +1132,7 @@ export function DailyTrackerView({
                     locked
                       ? 'bg-slate-50/80 opacity-65 hover:bg-slate-100/70 dark:bg-slate-950/40 dark:hover:bg-slate-900/60'
                       : isSelected
-                        ? 'bg-indigo-50/40 dark:bg-slate-800/70'
+                        ? 'bg-emerald-50/40 dark:bg-slate-800/70'
                         : 'hover:bg-slate-50/70 dark:hover:bg-slate-800/40'
                   }`}
                 >
@@ -1144,7 +1144,7 @@ export function DailyTrackerView({
                           : stats.isComplete
                             ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950'
                             : isSelected
-                              ? 'bg-indigo-600 text-white'
+                              ? 'bg-emerald-600 text-white'
                               : day.isBufferDay
                                 ? 'bg-amber-50 text-amber-800 ring-1 ring-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800'
                                 : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
@@ -1169,7 +1169,7 @@ export function DailyTrackerView({
                           </span>
                         )}
                         {day.dayNumber === currentActiveDay.dayNumber && (
-                          <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                             Active
                           </span>
                         )}

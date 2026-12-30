@@ -310,7 +310,7 @@ export function ResumeBuilderView() {
       <div className="sticky top-0 z-10 -mx-4 border-b border-slate-200/80 bg-slate-50/95 px-4 py-3.5 backdrop-blur-xs print:hidden sm:-mx-6 sm:px-6 lg:top-12 lg:-mx-8 lg:px-8 dark:border-slate-800 dark:bg-slate-950/95">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
               <FileText className="h-4 w-4" />
             </div>
             <div>
@@ -327,7 +327,7 @@ export function ResumeBuilderView() {
             <button
               type="button"
               onClick={handlePrintPdf}
-              className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 hover:shadow-md hover:shadow-indigo-600/20 active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 hover:shadow-md hover:shadow-emerald-600/20 active:scale-[0.98]"
             >
               <Printer className="h-3.5 w-3.5" />
               Export PDF
@@ -336,7 +336,7 @@ export function ResumeBuilderView() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300"
             >
               {resetDone ? (
                 <>
@@ -354,7 +354,7 @@ export function ResumeBuilderView() {
             <button
               type="button"
               onClick={handleCopyPlainText}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-emerald-700 dark:hover:bg-emerald-950/60 dark:hover:text-emerald-300"
             >
               {copiedPlain ? (
                 <>
@@ -592,7 +592,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <User className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <User className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 1. Header & Contact
               </span>
@@ -637,7 +637,7 @@ export function ResumeBuilderView() {
                         },
                       }))
                     }
-                    className="mt-1 w-full rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-indigo-500 dark:focus:bg-slate-800"
+                    className="mt-1 w-full rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
                   />
                 </label>
               ))}
@@ -658,7 +658,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <Sparkles className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Sparkles className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 2. Professional Summary
               </span>
@@ -682,7 +682,7 @@ export function ResumeBuilderView() {
                     summary: e.target.value,
                   }))
                 }
-                className="w-full rounded-md border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm leading-relaxed text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-indigo-500 dark:focus:bg-slate-800"
+                className="w-full rounded-md border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm leading-relaxed text-slate-900 focus:border-emerald-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
               />
               <p className="mt-1.5 text-right text-xs text-slate-500 dark:text-slate-400">
                 {resume.summary.length} characters
@@ -704,7 +704,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <Wrench className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Wrench className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 3. Technical Skills (Add / Remove Tech Chips)
               </span>
@@ -738,7 +738,7 @@ export function ResumeBuilderView() {
                           ),
                         }))
                       }
-                      className="rounded border border-transparent bg-transparent px-1 py-0.5 text-xs font-semibold text-slate-900 hover:border-slate-200 focus:border-indigo-400 focus:bg-white focus:outline-none dark:text-slate-100 dark:hover:border-slate-700 dark:focus:bg-slate-800"
+                      className="rounded border border-transparent bg-transparent px-1 py-0.5 text-xs font-semibold text-slate-900 hover:border-slate-200 focus:border-emerald-400 focus:bg-white focus:outline-none dark:text-slate-100 dark:hover:border-slate-700 dark:focus:bg-slate-800"
                     />
                     <button
                       type="button"
@@ -786,12 +786,12 @@ export function ResumeBuilderView() {
                           handleAddSkill(cat.id)
                         }
                       }}
-                      className="flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                     <button
                       type="button"
                       onClick={() => handleAddSkill(cat.id)}
-                      className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-700"
+                      className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
                     >
                       <Plus className="h-3 w-3" />
                       Add
@@ -830,7 +830,7 @@ export function ResumeBuilderView() {
                             }))
                           }
                           aria-expanded={isSugOpen}
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 transition-colors hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
                         >
                           {isSugOpen ? (
                             <ChevronDown className="h-3.5 w-3.5" />
@@ -841,7 +841,7 @@ export function ResumeBuilderView() {
                           <span>
                             Suggest from Career DB (Startup · MNC · GCC)
                           </span>
-                          <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                             {remainingCount} new
                           </span>
                         </button>
@@ -871,12 +871,12 @@ export function ResumeBuilderView() {
                                     }
                                     className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
                                       selected
-                                        ? 'border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
+                                        ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300'
                                         : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                                     }`}
                                   >
                                     {pill.id === 'startup' && (
-                                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                                     )}
                                     {pill.id === 'mnc' && (
                                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -898,13 +898,13 @@ export function ResumeBuilderView() {
                                 )
                                 const trackStyle =
                                   sug.track === 'startup'
-                                    ? 'border-indigo-200/90 bg-indigo-50/60 text-indigo-800 hover:border-indigo-300 hover:bg-indigo-100/70 dark:border-indigo-800/80 dark:bg-indigo-950/40 dark:text-indigo-200 dark:hover:bg-indigo-900/60'
+                                    ? 'border-emerald-200/90 bg-emerald-50/60 text-emerald-800 hover:border-emerald-300 hover:bg-emerald-100/70 dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200 dark:hover:bg-emerald-900/60'
                                     : sug.track === 'mnc'
                                       ? 'border-emerald-200/90 bg-emerald-50/60 text-emerald-800 hover:border-emerald-300 hover:bg-emerald-100/70 dark:border-emerald-800/80 dark:bg-emerald-950/40 dark:text-emerald-200 dark:hover:bg-emerald-900/60'
                                       : 'border-amber-200/90 bg-amber-50/60 text-amber-800 hover:border-amber-300 hover:bg-amber-100/70 dark:border-amber-800/80 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-900/60'
                                 const dotColor =
                                   sug.track === 'startup'
-                                    ? 'bg-indigo-500'
+                                    ? 'bg-emerald-500'
                                     : sug.track === 'mnc'
                                       ? 'bg-emerald-500'
                                       : 'bg-amber-500'
@@ -959,12 +959,12 @@ export function ResumeBuilderView() {
                       handleAddSkillCategory()
                     }
                   }}
-                  className="flex-1 rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="flex-1 rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 <button
                   type="button"
                   onClick={handleAddSkillCategory}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add New Skill Category
@@ -987,7 +987,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <Briefcase className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Briefcase className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 4. Projects (Add / Edit / Remove)
               </span>
@@ -1008,7 +1008,7 @@ export function ResumeBuilderView() {
                   className="space-y-3 rounded-md border border-slate-200/80 bg-slate-50/50 p-4 dark:border-slate-800 dark:bg-slate-950/30"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">
                       Project {pIdx + 1}
                     </span>
                     <button
@@ -1047,7 +1047,7 @@ export function ResumeBuilderView() {
                             ),
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </label>
 
@@ -1068,7 +1068,7 @@ export function ResumeBuilderView() {
                             ),
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </label>
 
@@ -1089,7 +1089,7 @@ export function ResumeBuilderView() {
                             ),
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </label>
 
@@ -1110,7 +1110,7 @@ export function ResumeBuilderView() {
                             ),
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </label>
                   </div>
@@ -1139,7 +1139,7 @@ export function ResumeBuilderView() {
                               ),
                             }))
                           }
-                          className="flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs leading-relaxed text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                          className="flex-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs leading-relaxed text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         />
                         <button
                           type="button"
@@ -1177,7 +1177,7 @@ export function ResumeBuilderView() {
                           ),
                         }))
                       }
-                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-indigo-200 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                      className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-emerald-200 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
                       <Plus className="h-3 w-3" />
                       Add Bullet
@@ -1189,7 +1189,7 @@ export function ResumeBuilderView() {
               <button
                 type="button"
                 onClick={handleAddProject}
-                className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Project
@@ -1211,7 +1211,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <GraduationCap className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <GraduationCap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 5. Education (Add / Edit / Remove)
               </span>
@@ -1248,7 +1248,7 @@ export function ResumeBuilderView() {
                           ),
                         }))
                       }
-                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </label>
                   <label className="block sm:col-span-3">
@@ -1268,7 +1268,7 @@ export function ResumeBuilderView() {
                           ),
                         }))
                       }
-                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </label>
                   <label className="block sm:col-span-2">
@@ -1288,7 +1288,7 @@ export function ResumeBuilderView() {
                           ),
                         }))
                       }
-                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                      className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                     />
                   </label>
                   <div className="flex items-end gap-1.5 sm:col-span-2">
@@ -1309,7 +1309,7 @@ export function ResumeBuilderView() {
                             ),
                           }))
                         }
-                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                        className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-900 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </label>
                     <button
@@ -1334,7 +1334,7 @@ export function ResumeBuilderView() {
               <button
                 type="button"
                 onClick={handleAddEducation}
-                className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Education
@@ -1356,7 +1356,7 @@ export function ResumeBuilderView() {
               ) : (
                 <ChevronRight className="h-4 w-4 text-slate-400" />
               )}
-              <Award className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <Award className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
               <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 6. Achievements & Activities (Add / Edit / Remove)
               </span>
@@ -1384,7 +1384,7 @@ export function ResumeBuilderView() {
                         ),
                       }))
                     }
-                    className="flex-1 rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs leading-relaxed text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-indigo-500 dark:focus:bg-slate-800"
+                    className="flex-1 rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs leading-relaxed text-slate-900 focus:border-emerald-400 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:border-emerald-500 dark:focus:bg-slate-800"
                   />
                   <button
                     type="button"
@@ -1407,7 +1407,7 @@ export function ResumeBuilderView() {
               <button
                 type="button"
                 onClick={handleAddAchievement}
-                className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 transition-colors hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300"
+                className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Achievement

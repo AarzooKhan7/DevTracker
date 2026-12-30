@@ -105,7 +105,7 @@ export function CareerBlueprintView() {
               onClick={() => setSubTab(tab.id)}
               className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
                 active
-                  ? 'border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'border-transparent text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-200'
               }`}
             >
@@ -345,8 +345,8 @@ export function CareerBlueprintView() {
                   onClick={() => setSelectedTrackId(track.id)}
                   className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-all duration-150 active:scale-[0.98] sm:text-sm ${
                     active
-                      ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                      ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                   }`}
                 >
                   {track.shortTitle}
@@ -369,7 +369,7 @@ export function CareerBlueprintView() {
               <button
                 type="button"
                 onClick={handleCopyTrack}
-                className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
               >
                 {copiedTrackId === activeTrack.id ? (
                   <Check className="h-3.5 w-3.5 text-emerald-600" />

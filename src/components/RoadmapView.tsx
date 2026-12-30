@@ -235,12 +235,12 @@ export function RoadmapView({
       <section className="rounded-lg border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <MapPin className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
             <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
               You Are Here — 6-Month Sequential Tracker
             </h2>
           </div>
-          <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
             Paused at Day {currentActiveDay.dayNumber} ·{' '}
             {currentActiveDay.dateLabel} — {activeDayMissing}{' '}
             {activeDayMissing === 1 ? 'task' : 'tasks'} left
@@ -251,9 +251,9 @@ export function RoadmapView({
         <div className="relative mt-7 mb-4 px-2">
           {/* Background Track */}
           <div className="absolute top-4 right-6 left-6 h-1 rounded-full bg-slate-200 dark:bg-slate-800" />
-          {/* Active Indigo-to-Emerald Progress Line */}
+          {/* Active Emerald-to-Teal Progress Line */}
           <div
-            className="absolute top-4 left-6 h-1 rounded-full bg-gradient-to-r from-emerald-500 to-indigo-600 transition-all duration-500 ease-out"
+            className="absolute top-4 left-6 h-1 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-500 ease-out"
             style={{
               width: `calc(${monthComputation.sequentialBarPct}% - 3rem)`,
               minWidth: '0px',
@@ -280,8 +280,8 @@ export function RoadmapView({
                       status === 'completed'
                         ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
                         : status === 'current'
-                          ? 'animate-pulse border-indigo-600 bg-indigo-600 text-white ring-4 ring-indigo-600/20'
-                          : 'border-slate-300 bg-white text-slate-500 group-hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
+                          ? 'animate-pulse border-emerald-600 bg-emerald-500/15 text-emerald-700 ring-4 ring-emerald-500/15 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : 'border-slate-300 bg-white text-slate-500 group-hover:border-emerald-300 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400'
                     }`}
                   >
                     {status === 'completed' ? (
@@ -293,7 +293,7 @@ export function RoadmapView({
                   <span
                     className={`mt-2 text-[11px] font-semibold sm:text-xs ${
                       status === 'current'
-                        ? 'text-indigo-700 dark:text-indigo-300'
+                        ? 'text-emerald-700 dark:text-emerald-300'
                         : status === 'completed'
                           ? 'text-emerald-700 dark:text-emerald-300'
                           : 'text-slate-500 dark:text-slate-400'
@@ -328,7 +328,7 @@ export function RoadmapView({
             <button
               type="button"
               onClick={() => onResumeDay(currentActiveDay.dayNumber)}
-              className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+              className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
             >
               <span>Resume Here</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -343,7 +343,7 @@ export function RoadmapView({
               </p>
               <p className="mt-1 text-xl font-semibold text-slate-900 dark:text-slate-100">
                 {monthComputation.overallDone} / {monthComputation.overallTotal}{' '}
-                <span className="text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                <span className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
                   ({monthComputation.overallPct}%)
                 </span>
               </p>
@@ -353,7 +353,7 @@ export function RoadmapView({
             </div>
             <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500 ease-out"
+                className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-500 ease-out"
                 style={{ width: `${monthComputation.overallPct}%` }}
               />
             </div>
@@ -393,7 +393,7 @@ export function RoadmapView({
               onClick={() => setFilter(pill.id)}
               className={`rounded px-2.5 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
                 filter === pill.id
-                  ? 'border border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
@@ -405,7 +405,7 @@ export function RoadmapView({
         <button
           type="button"
           onClick={handleToggleExpandAll}
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
           {areAllExpanded ? (
             <>
@@ -439,10 +439,10 @@ export function RoadmapView({
                 key={spec.monthNumber}
                 className={`overflow-hidden rounded-lg border bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-200 ${
                   status === 'current'
-                    ? 'border-indigo-300 ring-1 ring-indigo-500/20 dark:border-indigo-700'
+                    ? 'border-emerald-300 ring-1 ring-emerald-500/20 dark:border-emerald-700'
                     : status === 'completed'
                       ? 'border-emerald-200/90 dark:border-emerald-800/80'
-                      : 'border-slate-200/80 hover:border-indigo-200/80 dark:border-slate-800 dark:bg-slate-900'
+                      : 'border-slate-200/80 hover:border-emerald-200/80 dark:border-slate-800 dark:bg-slate-900'
                 }`}
               >
                 {/* Month Card Header */}
@@ -475,7 +475,7 @@ export function RoadmapView({
                         </span>
                       )}
                       {status === 'current' && (
-                        <span className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                           In Progress — You Are Here
                         </span>
                       )}
@@ -504,7 +504,7 @@ export function RoadmapView({
                           className={`h-full rounded-full transition-all duration-500 ease-out ${
                             status === 'completed'
                               ? 'bg-emerald-500'
-                              : 'bg-indigo-600 dark:bg-indigo-400'
+                              : 'bg-emerald-600 dark:bg-emerald-400'
                           }`}
                           style={{ width: `${pct}%` }}
                         />
@@ -532,7 +532,7 @@ export function RoadmapView({
                           1. What You Are Learning (Synced with Syllabus & Daily Tracker)
                         </h4>
                         {spec.projectHighlight && (
-                          <span className="inline-flex items-center gap-1.5 rounded border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                          <span className="inline-flex items-center gap-1.5 rounded border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                             <Rocket className="h-3 w-3" />
                             {spec.projectHighlight}
                           </span>
@@ -581,7 +581,7 @@ export function RoadmapView({
                                       className={`flex items-start gap-2 rounded-md border px-2.5 py-2 text-left transition-all duration-150 active:scale-[0.99] ${
                                         checked
                                           ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/80 dark:bg-emerald-950/30'
-                                          : 'border-slate-200/80 bg-slate-50/50 hover:border-indigo-200 hover:bg-indigo-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-800'
+                                          : 'border-slate-200/80 bg-slate-50/50 hover:border-emerald-200 hover:bg-emerald-50/30 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-emerald-800'
                                       }`}
                                     >
                                       <span
@@ -636,7 +636,7 @@ export function RoadmapView({
                             }))
                           }
                           placeholder='e.g., "Practice 5 Express webhook bugs"'
-                          className="min-w-[220px] flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                          className="min-w-[220px] flex-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                         />
                         <select
                           aria-label="Custom topic category"
@@ -648,7 +648,7 @@ export function RoadmapView({
                                 .value as RoadmapCustomCategory,
                             }))
                           }
-                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                          className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-emerald-400 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
                         >
                           {CUSTOM_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -658,7 +658,7 @@ export function RoadmapView({
                         </select>
                         <button
                           type="submit"
-                          className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-indigo-600/15 transition-all duration-150 hover:bg-indigo-700 active:scale-[0.98]"
+                          className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white shadow-sm shadow-emerald-600/15 transition-all duration-150 hover:bg-emerald-700 active:scale-[0.98]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                           <span>Add Topic</span>

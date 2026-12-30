@@ -50,7 +50,7 @@ export function NotificationBell({
         onClick={() => setOpen((prev) => !prev)}
         aria-label="Pending task reminders"
         aria-expanded={open}
-        className="relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+        className="relative inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.96] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
       >
         <Bell className="h-4 w-4" />
         {reminders.length > 0 ? (
@@ -120,11 +120,11 @@ export function NotificationBell({
                           onSelectReminder(item)
                           setOpen(false)
                         }}
-                        className="flex w-full items-start justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-indigo-50/70 dark:hover:bg-slate-800/70"
+                        className="flex w-full items-start justify-between gap-2 rounded-md px-2.5 py-2 text-left transition-colors hover:bg-emerald-50/70 dark:hover:bg-slate-800/70"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
+                            <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                               Day {item.dayNumber} · {item.dateLabel}
                             </span>
                             {item.isOverdue && (

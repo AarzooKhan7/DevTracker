@@ -16,7 +16,7 @@ function getLevelBadgeClasses(level: DataLadderLevel): string {
     case 'L2':
       return 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-300'
     case 'L3':
-      return 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-300'
+      return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
     case 'L4':
       return 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
   }
@@ -100,7 +100,7 @@ export function TechStackLadderView() {
                 onClick={() => setLevelFilter(pill.id)}
                 className={`rounded px-2.5 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
                   levelFilter === pill.id
-                    ? 'border border-indigo-200 bg-indigo-50 text-indigo-700 shadow-xs dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                    ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-xs dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
@@ -118,8 +118,8 @@ export function TechStackLadderView() {
               onClick={() => setActiveDomainId('all')}
               className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
                 activeDomainId === 'all'
-                  ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                  ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15'
+                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
               All 5 Domains
@@ -131,8 +131,8 @@ export function TechStackLadderView() {
                 onClick={() => setActiveDomainId(d.id)}
                 className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-all duration-150 active:scale-[0.98] ${
                   activeDomainId === d.id
-                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/15'
-                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                    ? 'border-emerald-600 bg-emerald-600 text-white shadow-sm shadow-emerald-600/15'
+                    : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
                 {d.title}

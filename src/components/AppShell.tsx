@@ -139,8 +139,8 @@ export function AppShell({
                     }}
                     className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-all duration-150 active:scale-[0.98] ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                        : 'text-slate-600 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
+                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                        : 'border border-transparent text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -171,8 +171,8 @@ export function AppShell({
                     }}
                     className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-all duration-150 active:scale-[0.98] ${
                       active
-                        ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/20'
-                        : 'text-slate-600 hover:bg-indigo-50/70 hover:text-indigo-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
+                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                        : 'border border-transparent text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -324,7 +324,7 @@ export function AppShell({
               type="button"
               onClick={onToggleDarkMode}
               aria-label="Toggle dark mode"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-indigo-200 hover:bg-indigo-50/70 hover:text-indigo-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-all duration-150 hover:border-emerald-200 hover:bg-emerald-50/70 hover:text-emerald-700 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               {darkMode ? (
                 <>

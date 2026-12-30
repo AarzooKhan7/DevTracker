@@ -590,7 +590,7 @@ export function DashboardView({
                   </div>
                   <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
-                      className="h-full rounded-full bg-indigo-600 transition-all duration-500 ease-out dark:bg-indigo-400"
+                      className="h-full rounded-full bg-emerald-600 transition-all duration-500 ease-out dark:bg-emerald-400"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -852,7 +852,7 @@ export function DashboardView({
               aria-pressed={strictSequentialMode}
               className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 strictSequentialMode
-                  ? 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300'
+                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
                   : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
               }`}
             >
