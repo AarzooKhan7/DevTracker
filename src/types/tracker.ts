@@ -77,6 +77,7 @@ export interface SyllabusDomain {
   number: number
   title: string
   category: StackCategory | 'LOCKED'
+  referenceSource?: string
   targetPhaseAndDepth: string
   rawDescription: string
   topics: SyllabusTopic[]

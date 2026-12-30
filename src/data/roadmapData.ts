@@ -217,22 +217,54 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 1,
     title: '1. JavaScript (ES6+) & TypeScript',
     category: 'JS/TS',
-    targetPhaseAndDepth: 'Month 1 (Deep Core — Zero AI Crutches)',
+    referenceSource: 'W3Schools.com/js & /typescript',
+    targetPhaseAndDepth:
+      'Month 1 (W3Schools.com/js & /typescript — Deep Core, Zero AI Crutches)',
     rawDescription:
-      'Execution context, call stack, event loop, microtasks vs macrotasks, closures, prototypes, this binding, Promises, async/await, Promise.all/allSettled, fetch & error handling, modules, array methods (map/filter/reduce). TypeScript: primitive/union/intersection types, interfaces vs type aliases, generics, utility types (Partial, Pick, Omit, Record), type narrowing/guards, strict tsconfig, typing Express & React props/events.',
+      'W3Schools JS Objects & Functions (Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps, Scope, Hoisting, Strict Mode, this, Arrow Functions, Parameters, Invocation, call/apply/bind, Closures, Classes/Inheritance/Static), JS Async & Web APIs (Callbacks, Asynchronous, Promises, Async/Await, Modules, JSON, Web Fetch API, try/catch). W3Schools TypeScript (Intro, Get Started tsconfig.json, Simple Types, Special Types any/unknown/never, Arrays, Tuples, Object Types, Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes, Basic Generics, Utility Types Partial/Required/Record/Omit/Pick/Exclude/ReturnType, keyof, Null & Undefined, Definitely Typed).',
     topics: [
-      { id: 'js-exec-context', label: 'Execution context & call stack' },
-      { id: 'js-event-loop', label: 'Event loop, microtasks vs macrotasks' },
-      { id: 'js-closures', label: 'Closures, prototypes & this binding' },
-      { id: 'js-promises', label: 'Promises & Promise.all / allSettled' },
-      { id: 'js-async-await', label: 'async/await, fetch & error handling' },
-      { id: 'js-modules-arrays', label: 'ES Modules & array methods (map/filter/reduce)' },
-      { id: 'ts-primitives-unions', label: 'TS: primitive, union & intersection types' },
-      { id: 'ts-interfaces-aliases', label: 'TS: interfaces vs type aliases' },
-      { id: 'ts-generics', label: 'TS: generics' },
-      { id: 'ts-utility-types', label: 'TS: utility types (Partial, Pick, Omit, Record)' },
-      { id: 'ts-narrowing', label: 'TS: type narrowing & type guards' },
-      { id: 'ts-strict-express-react', label: 'TS: strict tsconfig, typing Express & React props/events' },
+      {
+        id: 'js-objects',
+        label:
+          'W3Schools JS Objects: Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps',
+      },
+      {
+        id: 'js-scope-this',
+        label: 'W3Schools JS Scope, Hoisting, Strict Mode & this',
+      },
+      {
+        id: 'js-functions-closures',
+        label:
+          'W3Schools JS Functions: Arrow Functions, Parameters, Invocation, call/apply/bind, Closures',
+      },
+      {
+        id: 'js-classes',
+        label: 'W3Schools JS Classes: Intro, Inheritance & Static',
+      },
+      {
+        id: 'js-async-promises',
+        label:
+          'W3Schools JS Async: Callbacks, Asynchronous, Promises, Async/Await',
+      },
+      {
+        id: 'js-modules-fetch',
+        label: 'W3Schools JS Modules, JSON, Web Fetch API & try/catch',
+      },
+      {
+        id: 'ts-basics',
+        label:
+          'W3Schools TS Part 1: Intro, tsconfig.json, Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
+      },
+      {
+        id: 'ts-types-classes',
+        label:
+          'W3Schools TS Part 2: Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
+      },
+      {
+        id: 'ts-generics-utility',
+        label:
+          'W3Schools TS Part 3: Basic Generics, Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
+      },
     ],
   },
   {
@@ -240,21 +272,67 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 2,
     title: '2. Frontend (React & Next.js)',
     category: 'Frontend',
-    targetPhaseAndDepth: 'Month 1–2 (Build fluency via Project 1 & 2)',
+    referenceSource: 'W3Schools.com/react + Official Docs',
+    targetPhaseAndDepth:
+      'Month 1–2 (W3Schools.com/react + Next.js/Tailwind/Shadcn/RHF+Zod/TanStack/Zustand Official Docs)',
     rawDescription:
-      'React: component architecture, props/composition, useState, useEffect cleanup & race conditions, useRef, useMemo/useCallback, custom hooks, error boundaries, controlled forms. Styling & UI: Tailwind CSS responsive design, Shadcn UI / Radix accessibility primitives. Validation & State: React Hook Form + Zod schemas, TanStack Query (caching, mutations, invalidation, optimistic updates), Zustand lightweight global state. Next.js App Router: Server vs Client Components, dynamic/nested routes, layouts, loading/error.tsx, SSR/SSG/ISR, Route Handlers, middleware, SEO metadata.',
+      'W3Schools React (Intro, Get Started Vite + TS, ES6, Render HTML, JSX, Components, Props, Events, Conditionals, Lists/Keys, Forms, CSS Styling, React Router, Memo, Hooks: useState, useEffect + AbortController, useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks). Official Docs: Tailwind CSS, Shadcn UI / Radix, Zod + React Hook Form, Next.js App Router (nextjs.org/learn Ch 1–5, 7–9, 12: File-based Routing, nested layout.tsx, Route Groups, Dynamic Routes [id], Server vs Client Components, Streaming loading.tsx, error.tsx, not-found.tsx, Metadata, Route Handlers, middleware.ts), TanStack Query (useQuery, useMutation, invalidation, optimistic updates), Zustand.',
     topics: [
-      { id: 'fe-react-core', label: 'React: component architecture, props/composition & useState' },
-      { id: 'fe-useeffect', label: 'React: useEffect cleanup & race conditions' },
-      { id: 'fe-hooks-perf', label: 'React: useRef, useMemo/useCallback & custom hooks' },
-      { id: 'fe-error-forms', label: 'React: error boundaries & controlled forms' },
-      { id: 'fe-tailwind-shadcn', label: 'Tailwind CSS responsive design & Shadcn UI / Radix' },
-      { id: 'fe-rhf-zod', label: 'React Hook Form + Zod schemas' },
-      { id: 'fe-tanstack-query', label: 'TanStack Query (caching, mutations, invalidation, optimistic updates)' },
-      { id: 'fe-zustand', label: 'Zustand lightweight global state' },
-      { id: 'fe-next-rsc', label: 'Next.js App Router: Server vs Client Components' },
-      { id: 'fe-next-routing', label: 'Next.js: dynamic/nested routes, layouts, loading/error.tsx' },
-      { id: 'fe-next-rendering', label: 'Next.js: SSR/SSG/ISR, Route Handlers, middleware & SEO metadata' },
+      {
+        id: 'fe-react-part1',
+        label:
+          'W3Schools React Part 1: Intro, Vite+TS, ES6, Render HTML, JSX, Components, Props',
+      },
+      {
+        id: 'fe-react-part2',
+        label:
+          'W3Schools React Part 2: Events, Conditionals, Lists (Keys), Forms, CSS Styling',
+      },
+      {
+        id: 'fe-react-hooks1',
+        label:
+          'W3Schools React Part 3 (Hooks 1): Router, Memo, useState, useEffect (cleanup & AbortController)',
+      },
+      {
+        id: 'fe-react-hooks2',
+        label:
+          'W3Schools React Part 4 (Hooks 2): useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks',
+      },
+      {
+        id: 'fe-tailwind-shadcn',
+        label:
+          'Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints) + Shadcn UI / Radix primitives',
+      },
+      {
+        id: 'fe-zod-rhf',
+        label:
+          'Official Docs: Zod Schema Validation + React Hook Form (useForm, zodResolver)',
+      },
+      {
+        id: 'fe-next-routing',
+        label:
+          'Next.js App Router (nextjs.org/learn Ch 1–5): Routing, layout.tsx, Route Groups, [id], Link & useRouter',
+      },
+      {
+        id: 'fe-next-rsc-streaming',
+        label:
+          'Next.js App Router (Ch 7–9, 12): Server vs Client Components, Streaming loading.tsx, error.tsx, Metadata',
+      },
+      {
+        id: 'fe-next-api-middleware',
+        label:
+          'Next.js APIs & Middleware: Route Handlers (route.ts), middleware.ts & NEXT_PUBLIC_ vs server-only',
+      },
+      {
+        id: 'fe-tanstack-query',
+        label:
+          'TanStack Query: QueryClientProvider, useQuery, useMutation, invalidateQueries & optimistic rollback',
+      },
+      {
+        id: 'fe-zustand',
+        label:
+          'Zustand: Typed stores, selectors, Client UI vs Server State & persist middleware',
+      },
     ],
   },
   {
@@ -262,20 +340,50 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 3,
     title: '3. Backend, APIs & Auth',
     category: 'Backend',
+    referenceSource: 'W3Schools.com/nodejs + Express Official Docs',
     targetPhaseAndDepth:
-      'Month 1–2 (Core API + Auth) → Month 3–4 (WebSockets, SSE, Webhooks, Payments)',
+      'Month 1–2 (W3Schools.com/nodejs + Express Docs + Auth) → Month 3–4 (WebSockets, SSE, Webhooks, Payments)',
     rawDescription:
-      'Node.js runtime, event-driven I/O, streams/buffers basics. Express.js: modular folder structure (routes → controllers → services → repositories), custom middleware, centralized error handling, Zod request validation, CORS, Helmet, rate limiting, logging (Pino/Morgan). REST API design: HTTP methods, status codes, pagination/filtering/sorting, idempotency keys. Auth & Security: password hashing (bcrypt/argon2), JWT access + refresh token rotation, HttpOnly cookies vs headers, OAuth 2.0 (Google login), Role-Based Access Control (RBAC). Real-Time & Integrations: WebSockets (Socket.io / ws), Server-Sent Events (SSE), Webhooks (signature verification & idempotent processing), Razorpay payment flow.',
+      'W3Schools Node.js (Intro, Get Started, Modules, HTTP Module, File System fs, URL Module, NPM, Events EventEmitter). Express.js Official Docs: Express + TS (tsx), layered folder structure (routes → controllers → services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware, pg Pool integration. Month 2–4: Password hashing (bcrypt/argon2), JWT access + refresh token rotation, HttpOnly cookies, OAuth 2.0 (Google login), RBAC, WebSockets (Socket.io / ws), Server-Sent Events (SSE), Webhooks (signature verification & idempotency), Razorpay payment flow.',
     topics: [
-      { id: 'be-node-runtime', label: 'Node.js runtime, event-driven I/O & streams/buffers' },
-      { id: 'be-express-arch', label: 'Express.js modular structure (routes → controllers → services → repositories)' },
-      { id: 'be-middleware-errors', label: 'Custom middleware, centralized error handling & Zod validation' },
-      { id: 'be-security-logging', label: 'CORS, Helmet, rate limiting & logging (Pino/Morgan)' },
-      { id: 'be-rest-design', label: 'REST API design: HTTP methods, status codes, pagination/filtering/sorting, idempotency keys' },
-      { id: 'be-hashing-jwt', label: 'Password hashing (bcrypt/argon2), JWT access + refresh token rotation' },
-      { id: 'be-cookies-oauth-rbac', label: 'HttpOnly cookies vs headers, OAuth 2.0 (Google login) & RBAC' },
-      { id: 'be-realtime-ws-sse', label: 'WebSockets (Socket.io / ws) & Server-Sent Events (SSE)' },
-      { id: 'be-webhooks-razorpay', label: 'Webhooks (signature verification & idempotency) & Razorpay payment flow' },
+      {
+        id: 'be-node-w3s',
+        label:
+          'W3Schools Node.js: Intro, Get Started, Modules, HTTP, File System (fs), URL, NPM, Events (EventEmitter)',
+      },
+      {
+        id: 'be-express-ts',
+        label:
+          'Express.js + TS (Official Docs): tsx, layered routes → controllers → services, CORS, Helmet',
+      },
+      {
+        id: 'be-express-errors-zod',
+        label:
+          'Express Middleware: Centralized errorHandler, AppError & Zod validation middleware',
+      },
+      {
+        id: 'be-express-pg',
+        label:
+          'Express + PostgreSQL: pg Pool parameterized queries, CRUD, filtering & pagination',
+      },
+      {
+        id: 'be-hashing-jwt',
+        label:
+          'Auth (Month 2): bcrypt/argon2, JWT access + refresh token rotation & HttpOnly cookies',
+      },
+      {
+        id: 'be-oauth-rbac',
+        label: 'Auth (Month 2): OAuth 2.0 (Google login) & Role-Based Access Control (RBAC)',
+      },
+      {
+        id: 'be-realtime-ws-sse',
+        label: 'Real-Time (Month 3–4): WebSockets (Socket.io / ws) & Server-Sent Events (SSE)',
+      },
+      {
+        id: 'be-webhooks-razorpay',
+        label:
+          'Integrations (Month 3–4): Webhooks (signature verification & idempotency) & Razorpay payment flow',
+      },
     ],
   },
   {
@@ -283,18 +391,43 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 4,
     title: '4. Databases & Caching',
     category: 'Database',
-    targetPhaseAndDepth: 'Month 1–2 (PostgreSQL + Prisma) → Month 3 (Redis + Advanced SQL)',
+    referenceSource: 'W3Schools.com/postgresql + Prisma/Redis Docs',
+    targetPhaseAndDepth:
+      'Month 1 (W3Schools.com/postgresql) → Month 2 (Prisma) → Month 3 (Redis + Advanced SQL)',
     rawDescription:
-      'Relational Modeling: 1:1, 1:N, M:N schemas, foreign keys, constraints, migrations. Raw SQL (PostgreSQL): DDL/DML, INNER/LEFT/RIGHT/SELF JOINs, GROUP BY/HAVING, CTEs, subqueries, Window Functions (ROW_NUMBER, RANK, DENSE_RANK), B-Tree indexing, EXPLAIN ANALYZE, ACID transactions & isolation levels, row locks (SELECT FOR UPDATE). Prisma ORM: schema modeling, relations, transactions ($transaction), preventing N+1 queries. Redis: Cache-Aside pattern, TTL expiry, session/token storage, distributed locks (NX/EX), sliding-window API rate limiting.',
+      'W3Schools PostgreSQL Part 1 (Intro, Install, Get Started, CREATE TABLE, INSERT INTO, SELECT, ALTER TABLE, UPDATE, DELETE, DROP TABLE), Part 2 (Operators, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS Aliases), Part 3 (INNER/LEFT/RIGHT/FULL/CROSS JOIN, UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE) + B-Tree Indexes & EXPLAIN ANALYZE. Month 2–3: Prisma ORM (schema modeling, relations, $transaction, preventing N+1), Redis (Cache-Aside, TTL expiry, session/token storage, distributed locks NX/EX, sliding-window rate limiting).',
     topics: [
-      { id: 'db-modeling', label: 'Relational Modeling: 1:1, 1:N, M:N schemas, foreign keys, constraints, migrations' },
-      { id: 'db-sql-joins', label: 'Raw SQL: DDL/DML, INNER/LEFT/RIGHT/SELF JOINs, GROUP BY/HAVING' },
-      { id: 'db-sql-advanced', label: 'Raw SQL: CTEs, subqueries & Window Functions (ROW_NUMBER, RANK, DENSE_RANK)' },
-      { id: 'db-indexing-explain', label: 'B-Tree indexing & EXPLAIN ANALYZE' },
-      { id: 'db-acid-locks', label: 'ACID transactions, isolation levels & row locks (SELECT FOR UPDATE)' },
-      { id: 'db-prisma', label: 'Prisma ORM: schema modeling, relations, $transaction & preventing N+1' },
-      { id: 'db-redis-cache', label: 'Redis: Cache-Aside pattern, TTL expiry & session/token storage' },
-      { id: 'db-redis-locks-ratelimit', label: 'Redis: distributed locks (NX/EX) & sliding-window rate limiting' },
+      {
+        id: 'db-pg-part1',
+        label:
+          'W3Schools PostgreSQL Part 1: Intro, Install, CREATE TABLE, INSERT INTO, SELECT, ALTER, UPDATE, DELETE, DROP',
+      },
+      {
+        id: 'db-pg-part2',
+        label:
+          'W3Schools PostgreSQL Part 2: Operators, DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS',
+      },
+      {
+        id: 'db-pg-part3',
+        label:
+          'W3Schools PostgreSQL Part 3: INNER/LEFT/RIGHT/FULL/CROSS JOIN, UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE',
+      },
+      {
+        id: 'db-indexing-explain',
+        label: 'PostgreSQL Indexes & Performance: B-Tree Indexes & EXPLAIN ANALYZE',
+      },
+      {
+        id: 'db-prisma',
+        label: 'Prisma ORM (Month 2): Schema modeling, relations, $transaction & preventing N+1',
+      },
+      {
+        id: 'db-redis-cache',
+        label: 'Redis (Month 3): Cache-Aside pattern, TTL expiry & session/token storage',
+      },
+      {
+        id: 'db-redis-locks-ratelimit',
+        label: 'Redis (Month 3): Distributed locks (NX/EX) & sliding-window rate limiting',
+      },
     ],
   },
   {
@@ -302,17 +435,45 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 5,
     title: '5. Cloud, DevOps & Testing',
     category: 'Cloud/DevOps',
+    referenceSource: 'W3Schools.com/git + AWS/Docker Docs',
     targetPhaseAndDepth:
-      'Month 2 (Git/Vercel/Postman) → Month 3–4 (Docker, CI/CD, AWS, Vitest, Playwright)',
+      'Month 1–2 (W3Schools.com/git, Vercel, Postman) → Month 3–4 (Docker, CI/CD, AWS, Vitest, Playwright)',
     rawDescription:
-      'Git/GitHub: feature branches, rebase/merge, Pull Requests, clean commit hygiene. Linux CLI & Networking: SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx reverse proxy. Containers: Dockerfile (multi-stage builds), Docker Compose (App + Postgres + Redis). CI/CD: GitHub Actions (automated lint, test, build, deploy). Cloud: Vercel (frontend), AWS Core (EC2, RDS, S3 presigned URLs, IAM least-privilege roles, Security Groups). Testing: Postman collections, Vitest (unit + Supertest API integration tests), Playwright (critical E2E flow).',
+      'W3Schools Git & GitHub (Git Intro, Get Started, New Files, Staging, Commit, Branch, Branch Merge, Pull, Push, Pull Request, Fork, Clone, .gitignore, SSH, Undo: Revert/Reset/Amend). Month 2–4: Linux CLI & Networking (SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx reverse proxy), Containers (Dockerfile multi-stage builds, Docker Compose App + Postgres + Redis), CI/CD (GitHub Actions lint/test/build/deploy), Cloud (Vercel frontend, AWS EC2, RDS, S3 presigned URLs, IAM least-privilege, Security Groups), Testing (Postman collections, Vitest + Supertest, Playwright E2E).',
     topics: [
-      { id: 'ops-git', label: 'Git/GitHub: feature branches, rebase/merge, PRs & clean commit hygiene' },
-      { id: 'ops-linux-nginx', label: 'Linux CLI & Networking: SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx' },
-      { id: 'ops-docker', label: 'Containers: Dockerfile (multi-stage builds) & Docker Compose (App + Postgres + Redis)' },
-      { id: 'ops-cicd', label: 'CI/CD: GitHub Actions (automated lint, test, build, deploy)' },
-      { id: 'ops-vercel-aws', label: 'Cloud: Vercel & AWS Core (EC2, RDS, S3 presigned URLs, IAM least-privilege, Security Groups)' },
-      { id: 'ops-testing', label: 'Testing: Postman collections, Vitest (+ Supertest) & Playwright E2E' },
+      {
+        id: 'ops-git-basics',
+        label:
+          'W3Schools Git Basics: Intro, Get Started, New Files, Staging, Commit, Branch, Branch Merge',
+      },
+      {
+        id: 'ops-github-undo',
+        label:
+          'W3Schools GitHub & Undo: Pull, Push, Pull Request, Fork, Clone, .gitignore, SSH, Revert/Reset/Amend',
+      },
+      {
+        id: 'ops-linux-nginx',
+        label:
+          'Linux CLI & Networking (Month 3): SSH, permissions, systemd/PM2, logs, ports, DNS, HTTPS/TLS, Nginx',
+      },
+      {
+        id: 'ops-docker',
+        label:
+          'Containers (Month 3): Dockerfile (multi-stage builds) & Docker Compose (App + Postgres + Redis)',
+      },
+      {
+        id: 'ops-cicd',
+        label: 'CI/CD (Month 3): GitHub Actions (automated lint, test, build, deploy)',
+      },
+      {
+        id: 'ops-vercel-aws',
+        label:
+          'Cloud: Vercel & AWS Core (EC2, RDS, S3 presigned URLs, IAM least-privilege, Security Groups)',
+      },
+      {
+        id: 'ops-testing',
+        label: 'Testing: Postman collections, Vitest (+ Supertest) & Playwright E2E',
+      },
     ],
   },
   {
@@ -320,15 +481,34 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 6,
     title: '6. Applied GenAI & Modern Tooling',
     category: 'AI',
+    referenceSource: 'Official Docs (Gemini/OpenAI/Claude, Vercel AI SDK, pgvector, MCP)',
     targetPhaseAndDepth: 'Month 4 (Integrated inside Project 2 Flagship)',
     rawDescription:
       'Tier 1: Gemini/OpenAI/Claude APIs, Vercel AI SDK, system prompts, Zod structured JSON outputs, tool/function calling. Tier 2: SSE streaming UI, timeouts, retries, rate limiting, token/cost logging, prompt-injection guardrails. Tier 3: RAG pipeline (document parsing, chunking strategy, embeddings, PostgreSQL pgvector similarity search, grounded citations). Bonus Differentiator: Building 1 lightweight MCP (Model Context Protocol) server exposing app tools. AI-Assisted Dev: Verified workflows with Claude Code / Cursor / GitHub Copilot.',
     topics: [
-      { id: 'ai-tier1', label: 'Tier 1: Gemini/OpenAI/Claude APIs, Vercel AI SDK, system prompts, Zod JSON, tool calling' },
-      { id: 'ai-tier2', label: 'Tier 2: SSE streaming UI, timeouts, retries, rate limiting, token/cost logging, prompt-injection guardrails' },
-      { id: 'ai-tier3', label: 'Tier 3: RAG pipeline (parsing, chunking, embeddings, pgvector search, grounded citations)' },
-      { id: 'ai-mcp', label: 'Bonus Differentiator: 1 lightweight MCP (Model Context Protocol) server' },
-      { id: 'ai-assisted-dev', label: 'AI-Assisted Dev: Verified workflows with Claude Code / Cursor / GitHub Copilot' },
+      {
+        id: 'ai-tier1',
+        label:
+          'Tier 1: Gemini/OpenAI/Claude APIs, Vercel AI SDK, system prompts, Zod JSON, tool calling',
+      },
+      {
+        id: 'ai-tier2',
+        label:
+          'Tier 2: SSE streaming UI, timeouts, retries, rate limiting, token/cost logging, prompt-injection guardrails',
+      },
+      {
+        id: 'ai-tier3',
+        label:
+          'Tier 3: RAG pipeline (parsing, chunking, embeddings, pgvector search, grounded citations)',
+      },
+      {
+        id: 'ai-mcp',
+        label: 'Bonus Differentiator: 1 lightweight MCP (Model Context Protocol) server',
+      },
+      {
+        id: 'ai-assisted-dev',
+        label: 'AI-Assisted Dev: Verified workflows with Claude Code / Cursor / GitHub Copilot',
+      },
     ],
   },
   {
@@ -336,22 +516,61 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 7,
     title: '7. Java + DSA (Constant Daily Core)',
     category: 'DSA',
+    referenceSource: 'W3Schools.com/java & /dsa',
     targetPhaseAndDepth:
-      'Daily from Week 1 → Graduation (100–120 solved by Month 6; 220–250+ by Month 12)',
+      'Daily from Week 1 → Graduation (W3Schools.com/java & /dsa order + NeetCode/LeetCode)',
     rawDescription:
-      'Core Java for DSA: syntax, OOP, Strings/StringBuilder, Collections (ArrayList, LinkedList, HashMap, HashSet, TreeMap, Stack, Queue, Deque, PriorityQueue, Comparator). Curated Sheet (NeetCode 150 → Striver SDE, target 200–250 problems): Arrays & Hashing, Two Pointers, Sliding Window, Binary Search, Linked Lists, Stacks & Queues, Trees & BST, Recursion & Backtracking, Heaps, Greedy, Graphs (BFS/DFS, Topo Sort, Dijkstra, Union-Find), 1D/2D Dynamic Programming. Weekly LeetCode contests (target public rating 1600+).',
+      'W3Schools Java (Basics 1 & 2, Methods & Recursion, OOP 1 & 2, Data Structures: ArrayList, LinkedList, List Sorting/Comparable/Comparator, HashMap, HashSet, Iterator, Wrapper Classes, Exceptions, Lambda). W3Schools DSA (Month 1: Intro, Simple Algorithm, Arrays, Bubble/Selection/Insertion/Quick/Merge/Counting/Radix Sort, Linear/Binary Search, Time Complexity, Linked Lists, Stacks, Queues, Hash Tables/Sets/Maps, Trees, Binary Trees, Binary Search Trees, AVL Trees; Month 2+: Graphs, Shortest Path, Minimum Spanning Tree, Dynamic Programming). Weekly LeetCode contests (target public rating 1600+).',
     topics: [
-      { id: 'dsa-java-core', label: 'Core Java for DSA: syntax, OOP, Strings/StringBuilder & Collections' },
-      { id: 'dsa-arrays-hashing', label: 'Arrays & Hashing' },
-      { id: 'dsa-two-pointers', label: 'Two Pointers & Sliding Window' },
-      { id: 'dsa-binary-search', label: 'Binary Search' },
-      { id: 'dsa-linked-lists', label: 'Linked Lists, Stacks & Queues' },
-      { id: 'dsa-trees-bst', label: 'Trees & BST' },
-      { id: 'dsa-recursion-bt', label: 'Recursion & Backtracking' },
-      { id: 'dsa-heaps-greedy', label: 'Heaps & Greedy' },
-      { id: 'dsa-graphs', label: 'Graphs (BFS/DFS, Topo Sort, Dijkstra, Union-Find)' },
-      { id: 'dsa-dp', label: '1D/2D Dynamic Programming' },
-      { id: 'dsa-contests', label: 'Weekly LeetCode contests (target public rating 1600+)' },
+      {
+        id: 'dsa-java-basics',
+        label:
+          'W3Schools Java Basics 1 & 2: Intro, Syntax, Variables, Casting, Operators, Strings, Math, Control Flow, Arrays',
+      },
+      {
+        id: 'dsa-java-methods-oop',
+        label:
+          'W3Schools Java Methods & OOP: Overloading, Scope, Recursion, Classes, Encapsulation, Inheritance, Polymorphism, Abstraction, Interfaces, Enums',
+      },
+      {
+        id: 'dsa-java-collections',
+        label:
+          'W3Schools Java Data Structures: ArrayList, LinkedList, Sorting (Comparable/Comparator), HashMap, HashSet, Iterator, Wrapper, Lambda',
+      },
+      {
+        id: 'dsa-w3s-intro-arrays',
+        label:
+          'W3Schools DSA Intro & Arrays: DSA HOME, Simple Algorithm, Arrays & Time Complexity',
+      },
+      {
+        id: 'dsa-w3s-sorting-search',
+        label:
+          'W3Schools DSA Sorting & Searching: Bubble, Selection, Insertion, Quick, Merge, Counting, Radix, Linear & Binary Search',
+      },
+      {
+        id: 'dsa-w3s-linear',
+        label:
+          'W3Schools DSA Linear Structures: Linked Lists (Singly/Doubly/Circular), Stacks & Queues (ArrayDeque)',
+      },
+      {
+        id: 'dsa-w3s-hashing',
+        label:
+          'W3Schools DSA Hash Tables: Hash Functions, Collisions, Hash Sets & Hash Maps',
+      },
+      {
+        id: 'dsa-w3s-trees',
+        label:
+          'W3Schools DSA Trees (Week 4): Binary Trees, Pre/In/Post-order Traversals, Binary Search Trees & AVL Trees',
+      },
+      {
+        id: 'dsa-w3s-graphs-dp',
+        label:
+          'W3Schools DSA Month 2+: Graphs, Shortest Path, Minimum Spanning Tree & Dynamic Programming',
+      },
+      {
+        id: 'dsa-contests',
+        label: 'Weekly LeetCode Contests (target public rating 1600+)',
+      },
     ],
   },
   {
@@ -359,17 +578,38 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 8,
     title: '8. Core CS & LLD (Constant Core)',
     category: 'Core CS',
+    referenceSource: 'Core CS Fundamentals & LLD',
     targetPhaseAndDepth:
       'Wave 1 (Months 1–3: SQL/HTTP/OOP) → Wave 2 (Months 4–6: OS/CN/DBMS/LLD)',
     rawDescription:
       'DBMS: ACID, normalization (1NF–BCNF), indexing, transactions, locks. Computer Networks: URL lifecycle, DNS, TCP 3-way handshake, TCP vs UDP, HTTP/HTTPS/TLS, REST vs WebSockets vs SSE, CORS, Cookies/Sessions. Operating Systems: processes vs threads, concurrency/mutex/semaphores, deadlocks, scheduling, stack vs heap, virtual memory/paging. OOP & LLD: SOLID principles, design patterns (Strategy, Factory, Observer, Singleton), clean schema/API design, machine coding basics.',
     topics: [
-      { id: 'cs-dbms', label: 'DBMS: ACID, normalization (1NF–BCNF), indexing, transactions & locks' },
-      { id: 'cs-cn-basics', label: 'Computer Networks: URL lifecycle, DNS, TCP 3-way handshake & TCP vs UDP' },
-      { id: 'cs-cn-web', label: 'Computer Networks: HTTP/HTTPS/TLS, REST vs WebSockets vs SSE, CORS, Cookies/Sessions' },
-      { id: 'cs-os-concurrency', label: 'Operating Systems: processes vs threads, mutex/semaphores & deadlocks' },
-      { id: 'cs-os-memory', label: 'Operating Systems: scheduling, stack vs heap & virtual memory/paging' },
-      { id: 'cs-lld', label: 'OOP & LLD: SOLID, patterns (Strategy, Factory, Observer, Singleton), clean schema/API & machine coding' },
+      {
+        id: 'cs-dbms',
+        label: 'DBMS: ACID, normalization (1NF–BCNF), indexing, transactions & locks',
+      },
+      {
+        id: 'cs-cn-basics',
+        label: 'Computer Networks: URL lifecycle, DNS, TCP 3-way handshake & TCP vs UDP',
+      },
+      {
+        id: 'cs-cn-web',
+        label:
+          'Computer Networks: HTTP/HTTPS/TLS, REST vs WebSockets vs SSE, CORS, Cookies/Sessions',
+      },
+      {
+        id: 'cs-os-concurrency',
+        label: 'Operating Systems: processes vs threads, mutex/semaphores & deadlocks',
+      },
+      {
+        id: 'cs-os-memory',
+        label: 'Operating Systems: scheduling, stack vs heap & virtual memory/paging',
+      },
+      {
+        id: 'cs-lld',
+        label:
+          'OOP & LLD: SOLID, patterns (Strategy, Factory, Observer, Singleton), clean schema/API & machine coding',
+      },
     ],
   },
   {
@@ -377,14 +617,30 @@ export const SYLLABUS_DOMAINS: SyllabusDomain[] = [
     number: 9,
     title: '9. LOCKED PHASE 2 MODULES (DO NOT START UNTIL MONTH 7)',
     category: 'LOCKED',
+    referenceSource: 'Parked Until Month 7 (Post-Internship Prep)',
     targetPhaseAndDepth: 'Strictly Parked Until Month 7 (Post-Internship Prep)',
     rawDescription:
       'Core Java Internals (HashMap internals, Streams/Lambdas, JVM memory, basic multithreading), Spring Boot 3+ (IoC/DI, Spring MVC, Spring Data JPA/Hibernate, Spring Security JWT, JUnit 5, Mockito, Swagger, 1 deployed Java project), Redux Toolkit basics, Entry Cloud Cert (AZ-900 / AWS CP). Pre-Drive 4–6 Week Sprint: Quantitative Aptitude, Logical/Game Reasoning, Pseudocode/Automata Fix, Automated Spoken English (Versant/Cognizant).',
     topics: [
-      { id: 'p2-java-internals', label: 'Core Java Internals (HashMap internals, Streams/Lambdas, JVM memory, basic multithreading)' },
-      { id: 'p2-spring-boot', label: 'Spring Boot 3+ (IoC/DI, Spring MVC, Spring Data JPA/Hibernate, Spring Security JWT, JUnit 5, Mockito, Swagger, 1 deployed Java project)' },
-      { id: 'p2-redux-cert', label: 'Redux Toolkit basics & Entry Cloud Cert (AZ-900 / AWS CP)' },
-      { id: 'p2-aptitude-sprint', label: 'Pre-Drive 4–6 Week Sprint: Quantitative Aptitude, Logical/Game Reasoning, Pseudocode/Automata Fix, Automated Spoken English (Versant/Cognizant)' },
+      {
+        id: 'p2-java-internals',
+        label:
+          'Core Java Internals (HashMap internals, Streams/Lambdas, JVM memory, basic multithreading)',
+      },
+      {
+        id: 'p2-spring-boot',
+        label:
+          'Spring Boot 3+ (IoC/DI, Spring MVC, Spring Data JPA/Hibernate, Spring Security JWT, JUnit 5, Mockito, Swagger, 1 deployed Java project)',
+      },
+      {
+        id: 'p2-redux-cert',
+        label: 'Redux Toolkit basics & Entry Cloud Cert (AZ-900 / AWS CP)',
+      },
+      {
+        id: 'p2-aptitude-sprint',
+        label:
+          'Pre-Drive 4–6 Week Sprint: Quantitative Aptitude, Logical/Game Reasoning, Pseudocode/Automata Fix, Automated Spoken English (Versant/Cognizant)',
+      },
     ],
     locked: true,
   },
@@ -394,20 +650,20 @@ export const MACRO_EXECUTION_MAP: MacroMonth[] = [
   {
     month: 'Month 1 (Weeks 1–4)',
     primaryLearningAndBuildFocus:
-      'JS Async, TypeScript, React, Tailwind/Shadcn, Forms/Zod, Next.js App Router, TanStack Query, Zustand, Node/Express, Raw SQL & PostgreSQL Basics',
+      'W3Schools JS (Objects/Functions/Classes/Async/Fetch) & TypeScript, W3Schools React + Tailwind/Shadcn/Zod/RHF, Next.js App Router + TanStack Query + Zustand, W3Schools Node.js + Express.js + W3Schools PostgreSQL',
     javaDsaMilestone:
-      'Weeks 1–2: Core Java + Collections; Weeks 3–4: 25–30 problems (Arrays, Hashing, Two Pointers, Sliding Window)',
+      'W3Schools Java Basics/OOP/Collections + W3Schools DSA (Intro, Sorting, Searching, Linked Lists, Stacks, Queues, Hash Tables, Trees, BST, AVL) + ~25–30 LeetCode problems',
     coreCsAndCommFocus:
-      'HTTP/REST lifecycle, CORS, SQL JOINs/GROUP BY, daily 10-min English code walkthrough',
+      'W3Schools Git & GitHub, HTTP/REST, CORS, ACID/Normalization, daily 10-min English code walkthrough',
     concreteDeliverable:
-      'Month-1 mini API + UI sandbox exercises; clean GitHub commits; Project 1 schema & wireframes ready',
+      'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete; Project 1 ER diagram & API spec ready',
   },
   {
     month: 'Month 2 (Weeks 5–8)',
     primaryLearningAndBuildFocus:
       'Prisma ORM, JWT + Refresh Tokens, OAuth 2.0, RBAC, Postman testing, live deployment → BUILD & SHIP PROJECT 1 (3–4 Weeks Hard Cap)',
     javaDsaMilestone:
-      '30–35 problems (Binary Search, Linked Lists, Stacks & Queues); total ~60 solved',
+      'W3Schools DSA Graphs → Shortest Path → Minimum Spanning Tree + ~30–35 LeetCode problems (Binary Search, Linked Lists, Stacks & Queues); total ~60 solved',
     coreCsAndCommFocus:
       'DBMS ACID, normalization, auth/cookies vs JWT, debugging logs without AI',
     concreteDeliverable:
@@ -439,7 +695,7 @@ export const MACRO_EXECUTION_MAP: MacroMonth[] = [
     primaryLearningAndBuildFocus:
       'Codebase polish, live debugging drills without AI, 24–72h mock take-home sprints, high-volume internship outreach',
     javaDsaMilestone:
-      '25–30 problems (Graphs + 1D DP basics + revision of missed Mediums); total ~145–150 solved',
+      'W3Schools DSA Dynamic Programming + 25–30 problems (Graphs + 1D DP basics + revision of missed Mediums); total ~145–150 solved',
     coreCsAndCommFocus:
       'Full mock technical interviews (project trade-off defense + live SQL + Core CS Q&A)',
     concreteDeliverable:
@@ -464,50 +720,54 @@ export const DAILY_OPERATING_RHYTHM: DailyRhythmBlock[] = [
     title: 'Block A — Java + DSA',
     duration: '1 hr 15 min',
     description:
-      'Non-negotiable first block or fixed daily slot. Weeks 1–2 learn Java/Collections cleanly; Weeks 3–4 solve 2 curated problems/day using the 20-minute no-AI struggle rule.',
+      'Non-negotiable first block or fixed daily slot. Follow W3Schools Java & W3Schools DSA chapter order cleanly while applying the 20-minute no-AI struggle rule on LeetCode drills.',
   },
   {
     block: 'B',
     title: 'Block B — Main Full-Stack Track',
     duration: '2 hrs 15 min',
     description:
-      'Hands-on coding over passive video watching (max 30% reading/docs, 70% writing and debugging real code).',
+      'Hands-on coding following W3Schools JS/TS/React/Node/PostgreSQL order + official docs for Next.js, Tailwind/Shadcn, RHF/Zod, TanStack Query, Zustand & Express.',
   },
   {
     block: 'C',
     title: 'Block C — Core CS + Communication + Git',
     duration: '30 min',
     description:
-      "20 mins targeted Core CS concept + 10 mins explaining today's code or logic out loud in English + pushing clean atomic commits to GitHub.",
+      "20 mins targeted Core CS + W3Schools Git/GitHub concept + 10 mins explaining today's code or logic out loud in English + pushing clean atomic commits to GitHub.",
   },
 ]
 
 export const WEEK_METADATA: WeekMeta[] = [
   {
     weekNumber: 1,
-    title: 'WEEK 1: Modern JavaScript Internals, TypeScript Foundations & Core Java Setup',
-    goal: 'Eliminate JS async confusion, gain strict TypeScript confidence, set up Java for DSA, and lock in Git + HTTP fundamentals.',
+    title:
+      'WEEK 1: W3Schools Java Basics & OOP | W3Schools JavaScript (Advanced/Async) & TypeScript | W3Schools Git',
+    goal: 'Master Java basics & OOP, JS Functions/Classes/Async, full TypeScript, and Git strictly following W3Schools chapter order.',
     dayStart: 1,
     dayEnd: 7,
   },
   {
     weekNumber: 2,
-    title: 'WEEK 2: React Core (TypeScript), Tailwind/Shadcn UI, Forms/Zod & Java Collections',
-    goal: 'Write clean, strongly-typed React UIs with modern styling, strict form validation, and master Java Collections so DSA starts at full speed in Week 3.',
+    title:
+      'WEEK 2: W3Schools Java Collections & DSA Start | W3Schools React (Exact Order) + Tailwind/Shadcn/Zod',
+    goal: 'Finish W3Schools Java Data Structures, begin W3Schools DSA, and complete the entire W3Schools React tutorial + modern form/UI tooling.',
     dayStart: 8,
     dayEnd: 14,
   },
   {
     weekNumber: 3,
-    title: 'WEEK 3: Next.js App Router, TanStack Query, Zustand & DSA Phase 1 (Arrays & Hashing)',
-    goal: 'Master modern Next.js architecture and server-state caching while kicking off daily NeetCode 150 Java DSA with the strict 20-minute no-AI rule.',
+    title:
+      'WEEK 3: W3Schools DSA (Linked Lists, Stacks, Queues & Hash Tables) | Next.js App Router, TanStack Query & Zustand',
+    goal: 'Master W3Schools DSA linear structures & hash tables in Java while learning Next.js App Router (nextjs.org/learn order), TanStack Query, and Zustand.',
     dayStart: 15,
     dayEnd: 21,
   },
   {
     weekNumber: 4,
-    title: 'WEEK 4: Node.js, Express Architecture, Raw SQL & PostgreSQL + DSA Phase 2 (Two Pointers & Sliding Window)',
-    goal: 'Build clean, modular, validated Express APIs backed by real PostgreSQL tables and raw SQL—ready to launch Project 1 on Day 29 (Month 2, Week 5).',
+    title:
+      'WEEK 4: W3Schools DSA (Trees Start) | W3Schools Node.js -> Express.js -> W3Schools PostgreSQL (Exact Order)',
+    goal: 'Begin W3Schools DSA Trees in Java while completing W3Schools Node.js, Express.js basics, and the full W3Schools PostgreSQL tutorial—ready to start Project 1 in Week 5.',
     dayStart: 22,
     dayEnd: 28,
   },
@@ -520,43 +780,52 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'JS Internals: Execution context, Call Stack, Lexical Scope, Closures, Hoisting, let/const vs var, this keyword & arrow functions',
     javaDsaTopics:
-      'Install JDK 17/21 + IntelliJ/VS Code; Java syntax, primitive types, loops, conditionals, functions, fast Scanner/BufferedReader I/O',
+      'W3Schools Java Basics 1: Java Intro, Get Started (JDK 17/21 setup), Syntax, Output, Comments, Variables, Data Types, Type Casting, Operators',
+    mainStackTopics:
+      'W3Schools JS Objects & Functions: JS Objects (Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps) + JS Scope, Hoisting, Strict Mode, this',
     coreCsAndComm:
-      'Core CS: How the browser runs JS (V8 engine basics). Comm: Explain closures out loud in 2 mins.',
-    dailyProof: 'Push 5 closure/scope exercises to GitHub repo month1-foundations',
+      'Core CS: V8 Engine & Call Stack basics | W3Schools Git: Git Intro, Get Started, New Files, Staging, Commit | Comm: 10-min English explanation of JS Objects & Scope',
+    dailyProof: 'Push Day 1 JS Objects + Java basics exercises to GitHub repo',
     tasks: [
       {
         id: 'd1-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Install JDK 17/21 + IntelliJ/VS Code; practice Java syntax, primitives, loops, conditionals, functions & fast Scanner/BufferedReader I/O',
+        title:
+          'W3Schools Java Basics 1: Java Intro, Get Started (JDK 17/21 setup), Syntax, Output, Comments, Variables, Data Types, Type Casting, Operators',
       },
       {
         id: 'd1-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'Master JS Internals: Execution context, Call Stack, Lexical Scope, Closures, Hoisting, let/const vs var, this keyword & arrow functions',
+        title:
+          'W3Schools JS Objects: Definitions, Properties, Methods, Constructors, Prototypes, Iterables, Sets, Maps',
+      },
+      {
+        id: 'd1-b2',
+        block: 'B',
+        category: 'JS/TS',
+        title: 'W3Schools JS Scope, Hoisting, Strict Mode & this',
       },
       {
         id: 'd1-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Study how the browser runs JS (V8 engine basics)',
+        title:
+          'Core CS: V8 Engine & Call Stack basics | W3Schools Git: Git Intro, Get Started, New Files, Staging, Commit',
       },
       {
         id: 'd1-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain closures out loud in 2 mins',
+        title: 'Comm: 10-min English explanation of JS Objects & Scope',
       },
       {
         id: 'd1-p1',
         block: 'PROOF',
         category: 'Cloud/DevOps',
-        title: 'Push 5 closure/scope exercises to GitHub repo month1-foundations',
+        title: 'Push Day 1 JS Objects + Java basics exercises to GitHub repo',
       },
     ],
   },
@@ -565,43 +834,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'Async JS Deep Dive: Event Loop, Callbacks, Microtask Queue vs Macrotask Queue, Promises (chaining, .catch, .finally), Promise.all / allSettled / race',
     javaDsaTopics:
-      'Java OOP Core: Classes, Objects, Constructors, Encapsulation, static, final, Pass-by-Value in Java',
+      'W3Schools Java Basics 2: Java Strings, Math, Booleans, If...Else, Switch, While Loop, For Loop, Break/Continue, Arrays',
+    mainStackTopics:
+      'W3Schools JS Functions & Classes: JS Arrow Functions, Function Parameters, Invocation, call(), apply(), bind(), Closures + JS Classes (Intro, Inheritance, Static)',
     coreCsAndComm:
-      'Core CS: Browser URL-to-Page Lifecycle (DNS → TCP → HTTP). Comm: Trace an event-loop output puzzle aloud.',
-    dailyProof: 'Write a custom retryFetch() utility with timeout & error handling',
+      'Core CS: Browser URL Lifecycle (DNS -> TCP -> HTTP) | W3Schools Git: Branch, Branch Merge | Comm: 10-min English walkthrough of Closures & this',
+    dailyProof:
+      'Build 5 closure & class exercises in JS and merge via a Git feature branch',
     tasks: [
       {
         id: 'd2-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java OOP Core: Classes, Objects, Constructors, Encapsulation, static, final & Pass-by-Value in Java',
+        title:
+          'W3Schools Java Basics 2: Java Strings, Math, Booleans, If...Else, Switch, While Loop, For Loop, Break/Continue, Arrays',
       },
       {
         id: 'd2-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'Async JS Deep Dive: Event Loop, Callbacks, Microtask vs Macrotask Queue, Promises (.catch, .finally), Promise.all / allSettled / race',
+        title:
+          'W3Schools JS Functions & Classes: JS Arrow Functions, Function Parameters, Invocation, call(), apply(), bind(), Closures + JS Classes (Intro, Inheritance, Static)',
       },
       {
         id: 'd2-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Browser URL-to-Page Lifecycle (DNS → TCP → HTTP)',
+        title:
+          'Core CS: Browser URL Lifecycle (DNS -> TCP -> HTTP) | W3Schools Git: Branch, Branch Merge',
       },
       {
         id: 'd2-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Trace an event-loop output puzzle aloud',
+        title: 'Comm: 10-min English walkthrough of Closures & this',
       },
       {
         id: 'd2-p1',
         block: 'PROOF',
         category: 'JS/TS',
-        title: 'Write a custom retryFetch() utility with timeout & error handling',
+        title:
+          'Build 5 closure & class exercises in JS and merge via a Git feature branch',
       },
     ],
   },
@@ -610,44 +884,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'Async/Await & Modern ES6+: try/catch error propagation, destructuring, spread/rest, optional chaining, map/filter/reduce, ES Modules (import/export)',
     javaDsaTopics:
-      'Java OOP Part 2: Inheritance, Polymorphism (Overloading vs Overriding), Abstract Classes vs Interfaces',
+      'W3Schools Java Methods: Java Methods, Method Parameters, Method Overloading, Java Scope, Java Recursion',
+    mainStackTopics:
+      'W3Schools JS Async, Modules & Web APIs: JS Callbacks, JS Asynchronous, JS Promises, JS Async/Await, JS Modules, JS JSON, JS Web Fetch API & Error Handling (try/catch)',
     coreCsAndComm:
-      'Core CS: HTTP Request/Response anatomy, Methods (GET/POST/PUT/PATCH/DELETE), Status Codes (2xx/4xx/5xx). Comm: Explain async/await vs Promises aloud.',
+      'Core CS: HTTP Methods, Headers & Status Codes | W3Schools GitHub: Pull, Push, Pull Request, Fork, Clone | Comm: 10-min English trace of Event Loop & Promises',
     dailyProof:
-      'Build a small Node CLI script fetching a public API with parallel Promise.all + clean error handling',
+      'Build an async retryFetch() script with Promise.all & clean error handling',
     tasks: [
       {
         id: 'd3-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java OOP Part 2: Inheritance, Polymorphism (Overloading vs Overriding), Abstract Classes vs Interfaces',
+        title:
+          'W3Schools Java Methods: Java Methods, Method Parameters, Method Overloading, Java Scope, Java Recursion',
       },
       {
         id: 'd3-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'Async/Await & Modern ES6+: try/catch error propagation, destructuring, spread/rest, optional chaining, map/filter/reduce, ES Modules',
+        title:
+          'W3Schools JS Async, Modules & Web APIs: JS Callbacks, JS Asynchronous, JS Promises, JS Async/Await, JS Modules, JS JSON, JS Web Fetch API & Error Handling (try/catch)',
       },
       {
         id: 'd3-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: HTTP Request/Response anatomy, Methods (GET/POST/PUT/PATCH/DELETE), Status Codes (2xx/4xx/5xx)',
+        title:
+          'Core CS: HTTP Methods, Headers & Status Codes | W3Schools GitHub: Pull, Push, Pull Request, Fork, Clone',
       },
       {
         id: 'd3-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain async/await vs Promises aloud',
+        title: 'Comm: 10-min English trace of Event Loop & Promises',
       },
       {
         id: 'd3-p1',
         block: 'PROOF',
         category: 'JS/TS',
-        title: 'Build a small Node CLI script fetching a public API with parallel Promise.all + clean error handling',
+        title:
+          'Build an async retryFetch() script with Promise.all & clean error handling',
       },
     ],
   },
@@ -656,43 +934,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'TypeScript Foundations: Setup (tsconfig.json, strict: true), primitive types, arrays, tuples, unknown vs any, union & intersection types, literal types',
     javaDsaTopics:
-      'Java Arrays & Strings: 1D/2D arrays, String immutability, StringBuilder, common string methods, char manipulation',
+      'W3Schools Java OOP 1: Java OOP, Classes/Objects, Class Attributes, Class Methods, Constructors, Modifiers, Encapsulation, Packages/API',
+    mainStackTopics:
+      'W3Schools TypeScript Part 1: TS Intro, Get Started (tsconfig.json), Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
     coreCsAndComm:
-      'Core CS: Stack vs Heap Memory (how Java & JS store primitives vs object references). Comm: Explain unknown vs any aloud.',
-    dailyProof: 'Convert Day 2–3 JS utilities into strict TypeScript with zero any errors',
+      'Core CS: Stack vs Heap Memory | W3Schools Git: .gitignore, SSH, Undo (Revert, Reset, Amend) | Comm: 10-min English explanation of unknown vs any',
+    dailyProof:
+      'Convert Day 3 JS fetch script to strict TypeScript with zero any types',
     tasks: [
       {
         id: 'd4-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Arrays & Strings: 1D/2D arrays, String immutability, StringBuilder, common string methods & char manipulation',
+        title:
+          'W3Schools Java OOP 1: Java OOP, Classes/Objects, Class Attributes, Class Methods, Constructors, Modifiers, Encapsulation, Packages/API',
       },
       {
         id: 'd4-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'TypeScript Foundations: tsconfig.json (strict: true), primitives, arrays, tuples, unknown vs any, union/intersection & literal types',
+        title:
+          'W3Schools TypeScript Part 1: TS Intro, Get Started (tsconfig.json), Simple Types, Special Types (any, unknown, never), Arrays, Tuples, Object Types',
       },
       {
         id: 'd4-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Stack vs Heap Memory (how Java & JS store primitives vs object references)',
+        title:
+          'Core CS: Stack vs Heap Memory | W3Schools Git: .gitignore, SSH, Undo (Revert, Reset, Amend)',
       },
       {
         id: 'd4-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain unknown vs any aloud',
+        title: 'Comm: 10-min English explanation of unknown vs any',
       },
       {
         id: 'd4-p1',
         block: 'PROOF',
         category: 'JS/TS',
-        title: 'Convert Day 2–3 JS utilities into strict TypeScript with zero any errors',
+        title:
+          'Convert Day 3 JS fetch script to strict TypeScript with zero any types',
       },
     ],
   },
@@ -701,43 +984,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'TypeScript Objects & Functions: interface vs type, optional/readonly properties, function signatures, type narrowing (typeof, in, discriminated unions)',
     javaDsaTopics:
-      'Java Recursion Basics: Base case, call stack tracing, dry-running factorial/Fibonacci/palindrome/array sum',
+      'W3Schools Java OOP 2: Java Inheritance, Polymorphism, Inner Classes, Abstraction, Interface, Enums, User Input (Scanner), Date',
+    mainStackTopics:
+      'W3Schools TypeScript Part 2: TS Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
     coreCsAndComm:
-      'Core CS: REST API conventions (resource naming, idempotency, headers vs query params vs body). Comm: Narrate a recursive call tree aloud.',
-    dailyProof: 'Model a strict TypeScript domain file (Users, Orders, APIResponse discriminated union)',
+      'Core CS: REST API conventions & Idempotency | Comm: 10-min English walkthrough of Java Interfaces vs Abstract Classes & TS interface vs type',
+    dailyProof:
+      'Model typed User/Order/ApiResponse domain models in TypeScript + Java OOP mini-class',
     tasks: [
       {
         id: 'd5-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Recursion Basics: Base case, call stack tracing, dry-running factorial/Fibonacci/palindrome/array sum',
+        title:
+          'W3Schools Java OOP 2: Java Inheritance, Polymorphism, Inner Classes, Abstraction, Interface, Enums, User Input (Scanner), Date',
       },
       {
         id: 'd5-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'TypeScript Objects & Functions: interface vs type, optional/readonly properties, function signatures & type narrowing (typeof, in, discriminated unions)',
+        title:
+          'W3Schools TypeScript Part 2: TS Enums, Aliases & Interfaces, Union Types, Functions, Casting, Classes',
       },
       {
         id: 'd5-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: REST API conventions (resource naming, idempotency, headers vs query params vs body)',
+        title: 'Core CS: REST API conventions & Idempotency',
       },
       {
         id: 'd5-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Narrate a recursive call tree aloud',
+        title:
+          'Comm: 10-min English walkthrough of Java Interfaces vs Abstract Classes & TS interface vs type',
       },
       {
         id: 'd5-p1',
         block: 'PROOF',
         category: 'JS/TS',
-        title: 'Model a strict TypeScript domain file (Users, Orders, APIResponse discriminated union)',
+        title:
+          'Model typed User/Order/ApiResponse domain models in TypeScript + Java OOP mini-class',
       },
     ],
   },
@@ -746,43 +1034,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'TypeScript Generics & Utility Types: Generic functions/interfaces (ApiResponse<T>), keyof, Partial, Pick, Omit, Record, ReturnType',
     javaDsaTopics:
-      'Big-O Time & Space Complexity: O(1), O(log N), O(N), O(N log N), O(N^2), analyzing loops & recursion, constraint-to-complexity math (N <= 10^5)',
+      'W3Schools Java Data Structures 1: Java ArrayList, Java LinkedList, Java List Sorting (Collections.sort, Comparable, Comparator)',
+    mainStackTopics:
+      'W3Schools TypeScript Part 3: TS Basic Generics, TS Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
     coreCsAndComm:
-      'Core CS: Git Hygiene (branching, staging, atomic commits, pull requests, .gitignore). Comm: Explain how to pick O(N) vs O(N^2) from constraints.',
-    dailyProof: 'Build a typed generic CacheStore<T> class in TypeScript + clean PR merge',
+      'Core CS: Big-O Time & Space Complexity basics | Comm: 10-min English walkthrough of TypeScript Generics & Utility Types',
+    dailyProof:
+      'Build a generic CacheStore<T> class in TypeScript + clean PR merge',
     tasks: [
       {
         id: 'd6-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Big-O Time & Space Complexity: O(1), O(log N), O(N), O(N log N), O(N^2), loop/recursion analysis & constraint math (N <= 10^5)',
+        title:
+          'W3Schools Java Data Structures 1: Java ArrayList, Java LinkedList, Java List Sorting (Collections.sort, Comparable, Comparator)',
       },
       {
         id: 'd6-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'TypeScript Generics & Utility Types: Generic functions/interfaces (ApiResponse<T>), keyof, Partial, Pick, Omit, Record, ReturnType',
+        title:
+          'W3Schools TypeScript Part 3: TS Basic Generics, TS Utility Types (Partial, Required, Record, Omit, Pick, Exclude, ReturnType), keyof, Null & Undefined, Definitely Typed',
       },
       {
         id: 'd6-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Git Hygiene (branching, staging, atomic commits, pull requests, .gitignore)',
+        title: 'Core CS: Big-O Time & Space Complexity basics',
       },
       {
         id: 'd6-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain how to pick O(N) vs O(N^2) from constraints',
+        title:
+          'Comm: 10-min English walkthrough of TypeScript Generics & Utility Types',
       },
       {
         id: 'd6-p1',
         block: 'PROOF',
         category: 'JS/TS',
-        title: 'Build a typed generic CacheStore<T> class in TypeScript + clean PR merge',
+        title:
+          'Build a generic CacheStore<T> class in TypeScript + clean PR merge',
       },
     ],
   },
@@ -791,37 +1084,40 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 1,
     weekTitle: WEEK_METADATA[0].title,
     weekGoal: WEEK_METADATA[0].goal,
-    mainStackTopics:
-      'Week 1 Review & Mini-Build: Build a strict TypeScript CLI Task/Expense processor (filter, aggregate, save JSON) without AI autocomplete',
     javaDsaTopics:
-      'Week 1 Java Audit: Solve 5 basic Java array/string/recursion warm-ups cold on LeetCode/GFG',
+      'Week 1 Java Check: Complete W3Schools Java Exercises (Basics -> OOP -> Lists) + solve 5 Easy Java array/string warm-ups cold',
+    mainStackTopics:
+      'Week 1 Mini-Build: Build a strict TypeScript CLI Task/Expense processor (async JSON read/filter/aggregate) with zero AI autocomplete',
     coreCsAndComm:
-      'Record a 2-min English walkthrough explaining your TypeScript generics + Event Loop; log Week 1 metrics',
-    dailyProof: 'Clean GitHub repo + Week 1 self-scorecard completed',
+      'Record a 2-min English walkthrough of your TS code & JS Async flow; log Week 1 scorecard',
+    dailyProof: 'Clean GitHub repo + Week 1 W3Schools chapters verified',
     tasks: [
       {
         id: 'd7-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Week 1 Java Audit: Solve 5 basic Java array/string/recursion warm-ups cold on LeetCode/GFG',
+        title:
+          'Week 1 Java Check: Complete W3Schools Java Exercises (Basics -> OOP -> Lists) + solve 5 Easy Java array/string warm-ups cold',
       },
       {
         id: 'd7-b1',
         block: 'B',
         category: 'JS/TS',
-        title: 'Week 1 Mini-Build: Strict TypeScript CLI Task/Expense processor (filter, aggregate, save JSON) without AI autocomplete',
+        title:
+          'Week 1 Mini-Build: Build a strict TypeScript CLI Task/Expense processor (async JSON read/filter/aggregate) with zero AI autocomplete',
       },
       {
         id: 'd7-c1',
         block: 'C',
         category: 'Comm',
-        title: 'Record a 2-min English walkthrough explaining TypeScript generics + Event Loop; log Week 1 metrics',
+        title:
+          'Record a 2-min English walkthrough of your TS code & JS Async flow; log Week 1 scorecard',
       },
       {
         id: 'd7-p1',
         block: 'PROOF',
         category: 'Cloud/DevOps',
-        title: 'Clean GitHub repo + Week 1 self-scorecard completed',
+        title: 'Clean GitHub repo + Week 1 W3Schools chapters verified',
       },
     ],
   },
@@ -832,43 +1128,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'React + TypeScript Core: Component composition, JSX/TSX, typing props/children/events, useState batching & functional updates, keys & list rendering',
     javaDsaTopics:
-      'Java Collections Part 1: ArrayList, LinkedList, Collections.sort, Arrays.sort, Wrapper classes & Autoboxing',
+      'W3Schools Java Data Structures 2: Java HashMap, Java HashSet, Java Iterator, Wrapper Classes, Exceptions, Java Lambda',
+    mainStackTopics:
+      'W3Schools React Part 1: React Intro, Get Started (Vite + TS), React ES6, Render HTML, JSX, Components (Functional), Props',
     coreCsAndComm:
-      'Core CS: Virtual DOM, reconciliation & why array index keys break stateful lists. Comm: Explain component lifting-state aloud.',
-    dailyProof: 'Scaffold Vite React+TS sandbox; build a filterable typed data list with clean state',
+      'Core CS: Virtual DOM & Reconciliation | Comm: 10-min English explanation of React Props & HashMap usage',
+    dailyProof:
+      'Scaffold Vite React+TS app; build a typed reusable card/list component',
     tasks: [
       {
         id: 'd8-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Collections Part 1: ArrayList, LinkedList, Collections.sort, Arrays.sort, Wrapper classes & Autoboxing',
+        title:
+          'W3Schools Java Data Structures 2: Java HashMap, Java HashSet, Java Iterator, Wrapper Classes, Exceptions, Java Lambda',
       },
       {
         id: 'd8-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'React + TypeScript Core: Component composition, JSX/TSX, typing props/children/events, useState batching & functional updates, keys & list rendering',
+        title:
+          'W3Schools React Part 1: React Intro, Get Started (Vite + TS), React ES6, Render HTML, JSX, Components (Functional), Props',
       },
       {
         id: 'd8-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Virtual DOM, reconciliation & why array index keys break stateful lists',
+        title: 'Core CS: Virtual DOM & Reconciliation',
       },
       {
         id: 'd8-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain component lifting-state aloud',
+        title:
+          'Comm: 10-min English explanation of React Props & HashMap usage',
       },
       {
         id: 'd8-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Scaffold Vite React+TS sandbox; build a filterable typed data list with clean state',
+        title:
+          'Scaffold Vite React+TS app; build a typed reusable card/list component',
       },
     ],
   },
@@ -877,44 +1178,47 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'React Effects & Lifecycle: useEffect dependency arrays, cleanup functions, fixing stale closures & fetch race conditions (AbortController), useRef',
     javaDsaTopics:
-      'Java Collections Part 2: HashMap, HashSet, LinkedHashMap, getOrDefault, computeIfAbsent, iterating entries cleanly',
+      'W3Schools DSA Intro: DSA HOME, DSA Intro, DSA Simple Algorithm (Fibonacci loop vs recursion), DSA Arrays (traversal & finding lowest value) + 2 Easy LeetCode Array Qs',
+    mainStackTopics:
+      'W3Schools React Part 2: React Events, React Conditionals, React Lists (Keys), React Forms, React CSS Styling',
     coreCsAndComm:
-      'Core CS: CORS (Preflight OPTIONS requests, why browsers block cross-origin APIs). Comm: Explain an AbortController fix aloud.',
+      'Core CS: CORS & Preflight OPTIONS | Comm: 10-min English explanation of controlled forms & list keys',
     dailyProof:
-      'Build a debounced search component calling an API with proper cleanup & loading/error UI',
+      'Build an interactive filterable list + controlled form in React+TS',
     tasks: [
       {
         id: 'd9-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Collections Part 2: HashMap, HashSet, LinkedHashMap, getOrDefault, computeIfAbsent & iterating entries cleanly',
+        title:
+          'W3Schools DSA Intro: DSA HOME, DSA Intro, DSA Simple Algorithm (Fibonacci loop vs recursion), DSA Arrays (traversal & finding lowest value) + 2 Easy LeetCode Array Qs',
       },
       {
         id: 'd9-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'React Effects & Lifecycle: useEffect dependency arrays, cleanup functions, stale closures, AbortController race-condition fixes & useRef',
+        title:
+          'W3Schools React Part 2: React Events, React Conditionals, React Lists (Keys), React Forms, React CSS Styling',
       },
       {
         id: 'd9-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: CORS (Preflight OPTIONS requests & why browsers block cross-origin APIs)',
+        title: 'Core CS: CORS & Preflight OPTIONS',
       },
       {
         id: 'd9-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain an AbortController fix aloud',
+        title: 'Comm: 10-min English explanation of controlled forms & list keys',
       },
       {
         id: 'd9-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Build a debounced search component calling an API with proper cleanup & loading/error UI',
+        title:
+          'Build an interactive filterable list + controlled form in React+TS',
       },
     ],
   },
@@ -923,43 +1227,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'Custom Hooks & Performance Hygiene: Writing reusable custom hooks (useDebounce, useLocalStorage), useMemo & useCallback (when NOT to overuse), Error Boundaries',
     javaDsaTopics:
-      'Java Collections Part 3: Stack, ArrayDeque (preferred stack/queue), Queue, PriorityQueue (Min-Heap & Max-Heap)',
+      'W3Schools DSA — Sorting 1: DSA Bubble Sort, DSA Selection Sort, DSA Insertion Sort (implement all 3 in Java + trace time/space) + 1 Easy LeetCode Q',
+    mainStackTopics:
+      'W3Schools React Part 3 — Hooks 1: React Router, React Memo, What is a Hook?, useState, useEffect (dependencies, cleanup, AbortController)',
     coreCsAndComm:
-      'Core CS: OOP SOLID Principles (Single Responsibility & Open/Closed with real code examples). Comm: Explain custom hooks aloud.',
-    dailyProof: 'Refactor Day 9 search + theme toggle into clean custom hooks',
+      'Core CS: OOP SOLID Principles (SRP & OCP) | Comm: 10-min English comparison of Bubble vs Insertion Sort & useEffect cleanup',
+    dailyProof:
+      'Build multi-view React app with debounced API search & AbortController cleanup',
     tasks: [
       {
         id: 'd10-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Collections Part 3: Stack, ArrayDeque (preferred stack/queue), Queue & PriorityQueue (Min-Heap & Max-Heap)',
+        title:
+          'W3Schools DSA — Sorting 1: DSA Bubble Sort, DSA Selection Sort, DSA Insertion Sort (implement all 3 in Java + trace time/space) + 1 Easy LeetCode Q',
       },
       {
         id: 'd10-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Custom Hooks & Performance Hygiene: useDebounce, useLocalStorage, useMemo/useCallback (when NOT to overuse) & Error Boundaries',
+        title:
+          'W3Schools React Part 3 — Hooks 1: React Router, React Memo, What is a Hook?, useState, useEffect (dependencies, cleanup, AbortController)',
       },
       {
         id: 'd10-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: OOP SOLID Principles (Single Responsibility & Open/Closed with real code examples)',
+        title: 'Core CS: OOP SOLID Principles (SRP & OCP)',
       },
       {
         id: 'd10-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain custom hooks aloud',
+        title:
+          'Comm: 10-min English comparison of Bubble vs Insertion Sort & useEffect cleanup',
       },
       {
         id: 'd10-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Refactor Day 9 search + theme toggle into clean custom hooks',
+        title:
+          'Build multi-view React app with debounced API search & AbortController cleanup',
       },
     ],
   },
@@ -968,44 +1277,46 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'Tailwind CSS & Shadcn UI: Utility-first responsive layout (Flexbox/Grid, breakpoints, spacing scale), setting up Shadcn UI + Radix primitives (Dialog, Table, Dropdown, Toast)',
     javaDsaTopics:
-      'Java Comparators & Sorting: Comparable vs Comparator, lambda sorting of custom objects & 2D arrays, TreeMap/TreeSet basics',
+      'W3Schools DSA — Sorting 2: DSA Quick Sort, DSA Merge Sort (divide & conquer recursion in Java) + 1 Medium LeetCode Sorting Q (e.g., Sort Colors / Merge Intervals)',
+    mainStackTopics:
+      'W3Schools React Part 4 — Hooks 2: useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks (useDebounce, useLocalStorage)',
     coreCsAndComm:
-      'Core CS: Semantic HTML & Accessibility basics (keyboard navigation, ARIA via Radix). Comm: Explain responsive grid patterns aloud.',
-    dailyProof:
-      'Build a clean, minimalist SaaS dashboard shell (Sidebar + Header + Responsive Cards + Modal)',
+      'Core CS: Semantic HTML & Accessibility (ARIA) | Comm: 10-min English explanation of Merge Sort vs Quick Sort & Custom Hooks',
+    dailyProof: 'Refactor Day 10 app with custom hooks & context theme/state',
     tasks: [
       {
         id: 'd11-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Comparators & Sorting: Comparable vs Comparator, lambda sorting of custom objects & 2D arrays, TreeMap/TreeSet basics',
+        title:
+          'W3Schools DSA — Sorting 2: DSA Quick Sort, DSA Merge Sort (divide & conquer recursion in Java) + 1 Medium LeetCode Sorting Q (e.g., Sort Colors / Merge Intervals)',
       },
       {
         id: 'd11-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Tailwind CSS & Shadcn UI: Flexbox/Grid, breakpoints, spacing scale & Shadcn UI + Radix primitives (Dialog, Table, Dropdown, Toast)',
+        title:
+          'W3Schools React Part 4 — Hooks 2: useContext, useRef, useReducer, useCallback, useMemo, Custom Hooks (useDebounce, useLocalStorage)',
       },
       {
         id: 'd11-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Semantic HTML & Accessibility basics (keyboard navigation, ARIA via Radix)',
+        title: 'Core CS: Semantic HTML & Accessibility (ARIA)',
       },
       {
         id: 'd11-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain responsive grid patterns aloud',
+        title:
+          'Comm: 10-min English explanation of Merge Sort vs Quick Sort & Custom Hooks',
       },
       {
         id: 'd11-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Build a clean, minimalist SaaS dashboard shell (Sidebar + Header + Responsive Cards + Modal)',
+        title: 'Refactor Day 10 app with custom hooks & context theme/state',
       },
     ],
   },
@@ -1014,43 +1325,46 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'Zod Schema Validation: Defining schemas (z.object, .string(), .email(), .refine()), z.infer<typeof schema>, safeParse vs parse, reusable shared validation',
     javaDsaTopics:
-      'Java Collections Drill: Implement frequency counting, grouping anagrams, Top-K elements with PriorityQueue, custom interval sorting',
+      'W3Schools DSA — Sorting 3 & Searching: DSA Counting Sort, DSA Radix Sort, DSA Linear Search, DSA Binary Search + 2 LeetCode Binary Search Qs (Binary Search, Search Insert Position)',
+    mainStackTopics:
+      'Modern UI — Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints, spacing) + Shadcn UI / Radix primitives (Dialog, Table, Dropdown, Toast)',
     coreCsAndComm:
-      'Core CS: Client-side vs Server-side validation (why client validation alone is never security). Comm: Walk through a Zod schema aloud.',
-    dailyProof: 'Write a reusable schemas/ module validating signup, login, and multi-field resource forms',
+      'Core CS: Client vs Server validation | Comm: 10-min English walkthrough of Binary Search invariant',
+    dailyProof:
+      'Build minimalist SaaS dashboard shell using Tailwind + Shadcn UI',
     tasks: [
       {
         id: 'd12-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Java Collections Drill: Frequency counting, grouping anagrams, Top-K elements with PriorityQueue & custom interval sorting',
+        title:
+          'W3Schools DSA — Sorting 3 & Searching: DSA Counting Sort, DSA Radix Sort, DSA Linear Search, DSA Binary Search + 2 LeetCode Binary Search Qs (Binary Search, Search Insert Position)',
       },
       {
         id: 'd12-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Zod Schema Validation: z.object, .string(), .email(), .refine(), z.infer<typeof schema>, safeParse vs parse & shared validation',
+        title:
+          'Modern UI — Official Docs: Tailwind CSS (Flexbox/Grid, breakpoints, spacing) + Shadcn UI / Radix primitives (Dialog, Table, Dropdown, Toast)',
       },
       {
         id: 'd12-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Client-side vs Server-side validation (why client validation alone is never security)',
+        title: 'Core CS: Client vs Server validation',
       },
       {
         id: 'd12-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Walk through a Zod schema aloud',
+        title: 'Comm: 10-min English walkthrough of Binary Search invariant',
       },
       {
         id: 'd12-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Write a reusable schemas/ module validating signup, login, and multi-field resource forms',
+        title: 'Build minimalist SaaS dashboard shell using Tailwind + Shadcn UI',
       },
     ],
   },
@@ -1059,44 +1373,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'React Hook Form + Zod Integration: useForm, zodResolver, field-level errors, submitting/disabled states, multi-step or dynamic form arrays, toast feedback',
     javaDsaTopics:
-      'Pre-DSA Diagnostic: Solve 4 Easy LeetCode problems cold in Java (Two Sum, Valid Anagram, Contains Duplicate, Valid Palindrome) using 20-min rule',
+      'W3Schools DSA — Complexity & Binary Search Practice: DSA Time Complexity page + 2 Medium LeetCode Binary Search Qs (Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array) using 20-min No-AI rule',
+    mainStackTopics:
+      'Modern Forms — Official Docs: Zod Schema Validation (z.object, .refine(), z.infer) + React Hook Form (useForm, zodResolver, error/loading states)',
     coreCsAndComm:
-      'Core CS: Debugging Practice — intentionally break 3 React state/form bugs and isolate them via React DevTools & Console. Comm: Explain root cause aloud.',
+      'Core CS: Debugging Practice — fix 3 broken React state/form bugs via DevTools without AI | Comm: Explain root causes aloud',
     dailyProof:
-      'Complete a polished Shadcn + React Hook Form + Zod modal form with real error/loading states',
+      'Polished Shadcn + React Hook Form + Zod modal form with strict validation',
     tasks: [
       {
         id: 'd13-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Pre-DSA Diagnostic: Solve 4 Easy LeetCode problems cold in Java (Two Sum, Valid Anagram, Contains Duplicate, Valid Palindrome) using 20-min rule',
+        title:
+          'W3Schools DSA — Complexity & Binary Search Practice: DSA Time Complexity page + 2 Medium LeetCode Binary Search Qs (Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array) using 20-min No-AI rule',
       },
       {
         id: 'd13-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'React Hook Form + Zod Integration: useForm, zodResolver, field-level errors, submitting/disabled states, dynamic form arrays & toast feedback',
+        title:
+          'Modern Forms — Official Docs: Zod Schema Validation (z.object, .refine(), z.infer) + React Hook Form (useForm, zodResolver, error/loading states)',
       },
       {
         id: 'd13-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Debugging Practice — intentionally break 3 React state/form bugs and isolate them via React DevTools & Console',
+        title:
+          'Core CS: Debugging Practice — fix 3 broken React state/form bugs via DevTools without AI',
       },
       {
         id: 'd13-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain root cause aloud',
+        title: 'Comm: Explain root causes aloud',
       },
       {
         id: 'd13-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Complete a polished Shadcn + React Hook Form + Zod modal form with real error/loading states',
+        title:
+          'Polished Shadcn + React Hook Form + Zod modal form with strict validation',
       },
     ],
   },
@@ -1105,37 +1423,40 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 2,
     weekTitle: WEEK_METADATA[1].title,
     weekGoal: WEEK_METADATA[1].goal,
-    mainStackTopics:
-      'Week 2 Review & Mini-Build: Connect your Week 2 Dashboard Shell + Debounced Search + Shadcn Modal Form + Local persistence into one clean interactive UI',
     javaDsaTopics:
-      'Week 2 Java Audit: Timed 45-min mini-test of 3 Easy Java Collections problems (no hints, no AI)',
+      'Week 2 DSA Audit: Timed 45-min cold Java test: 1 Sorting + 2 Binary Search LeetCode problems (no hints/AI)',
+    mainStackTopics:
+      'Week 2 Mini-Build: Connect Dashboard Shell + Search + Shadcn/Zod Form + Custom Hooks into one clean React+TS app',
     coreCsAndComm:
-      'Record a 2-min English demo of your UI & explain how React Hook Form + Zod prevent bad payloads',
-    dailyProof: 'Push Week 2 checkpoint commit + verify LeetCode profile link is public',
+      'Record 2-min English walkthrough of your React UI & Binary Search complexity',
+    dailyProof: 'Push Week 2 checkpoint commit + verify public LeetCode profile',
     tasks: [
       {
         id: 'd14-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Week 2 Java Audit: Timed 45-min mini-test of 3 Easy Java Collections problems (no hints, no AI)',
+        title:
+          'Week 2 DSA Audit: Timed 45-min cold Java test: 1 Sorting + 2 Binary Search LeetCode problems (no hints/AI)',
       },
       {
         id: 'd14-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Week 2 Mini-Build: Connect Dashboard Shell + Debounced Search + Shadcn Modal Form + Local persistence into one clean interactive UI',
+        title:
+          'Week 2 Mini-Build: Connect Dashboard Shell + Search + Shadcn/Zod Form + Custom Hooks into one clean React+TS app',
       },
       {
         id: 'd14-c1',
         block: 'C',
         category: 'Comm',
-        title: 'Record a 2-min English demo of your UI & explain how React Hook Form + Zod prevent bad payloads',
+        title:
+          'Record 2-min English walkthrough of your React UI & Binary Search complexity',
       },
       {
         id: 'd14-p1',
         block: 'PROOF',
         category: 'Cloud/DevOps',
-        title: 'Push Week 2 checkpoint commit + verify LeetCode profile link is public',
+        title: 'Push Week 2 checkpoint commit + verify public LeetCode profile',
       },
     ],
   },
@@ -1146,44 +1467,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'Next.js App Router Core: File-based routing, nested layout.tsx, dynamic routes ([id]), Route Groups (auth)/(dashboard), Link & useRouter',
     javaDsaTopics:
-      'Arrays & Hashing (2 Qs): Group Anagrams (Med), Top K Frequent Elements (Med) — dry-run hash bucket & heap approaches',
+      'W3Schools DSA — Linked Lists 1: DSA Linked Lists, Linked Lists in Memory, Linked List Types (Singly, Doubly, Circular), Linked List Operations in Java + 1 LeetCode Q (Reverse Linked List)',
+    mainStackTopics:
+      'Next.js App Router — nextjs.org/learn Ch 1–5: Project setup, File-based Routing, Nested layout.tsx, Route Groups, Dynamic Routes [id], <Link> & useRouter',
     coreCsAndComm:
-      'Core CS: Server-Side Rendering (SSR) vs Client-Side Rendering (CSR) vs SSG. Comm: Explain when to use SSR vs CSR aloud.',
+      'Core CS: SSR vs CSR vs SSG | Comm: 10-min English explanation of Linked List vs Array memory layout',
     dailyProof:
-      'Initialize Next.js + TypeScript + Tailwind + Shadcn starter with route groups & layouts',
+      'Initialize Next.js + TS + Tailwind + Shadcn app with route groups & layouts',
     tasks: [
       {
         id: 'd15-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Arrays & Hashing (2 Qs): Group Anagrams (Med), Top K Frequent Elements (Med) — dry-run hash bucket & heap approaches',
+        title:
+          'W3Schools DSA — Linked Lists 1: DSA Linked Lists, Linked Lists in Memory, Linked List Types (Singly, Doubly, Circular), Linked List Operations in Java + 1 LeetCode Q (Reverse Linked List)',
       },
       {
         id: 'd15-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Next.js App Router Core: File-based routing, nested layout.tsx, dynamic routes ([id]), Route Groups (auth)/(dashboard), Link & useRouter',
+        title:
+          'Next.js App Router — nextjs.org/learn Ch 1–5: Project setup, File-based Routing, Nested layout.tsx, Route Groups, Dynamic Routes [id], <Link> & useRouter',
       },
       {
         id: 'd15-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Server-Side Rendering (SSR) vs Client-Side Rendering (CSR) vs SSG',
+        title: 'Core CS: SSR vs CSR vs SSG',
       },
       {
         id: 'd15-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain when to use SSR vs CSR aloud',
+        title:
+          'Comm: 10-min English explanation of Linked List vs Array memory layout',
       },
       {
         id: 'd15-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Initialize Next.js + TypeScript + Tailwind + Shadcn starter with route groups & layouts',
+        title:
+          'Initialize Next.js + TS + Tailwind + Shadcn app with route groups & layouts',
       },
     ],
   },
@@ -1192,32 +1517,35 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'Server vs Client Components: "use client" boundary rule, data fetching in Server Components, loading.tsx (Suspense streaming), error.tsx, not-found.tsx, SEO Metadata',
     javaDsaTopics:
-      'Arrays & Hashing (2 Qs): Product of Array Except Self (Med), Valid Sudoku (Med) — O(1) extra space prefix/suffix',
+      'W3Schools DSA — Linked Lists 2: Practice Linked List patterns in Java (Merge Two Sorted Lists, Linked List Cycle, Remove Nth Node From End) using 20-min No-AI rule',
+    mainStackTopics:
+      'Next.js App Router — nextjs.org/learn Ch 7–9, 12: Server vs Client Components ("use client"), Server data fetching, Static vs Dynamic Rendering, Streaming (loading.tsx), error.tsx, not-found.tsx, Metadata',
     coreCsAndComm:
-      'Core CS: Computer Networks — TCP 3-Way Handshake (SYN, SYN-ACK, ACK) & TCP vs UDP. Comm: Explain Server vs Client boundary aloud.',
+      'Core CS: Computer Networks — TCP 3-Way Handshake & TCP vs UDP | Comm: Explain Server vs Client boundary aloud',
     dailyProof:
-      'Build a Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx fallback',
+      'Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx',
     tasks: [
       {
         id: 'd16-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Arrays & Hashing (2 Qs): Product of Array Except Self (Med), Valid Sudoku (Med) — O(1) extra space prefix/suffix',
+        title:
+          'W3Schools DSA — Linked Lists 2: Practice Linked List patterns in Java (Merge Two Sorted Lists, Linked List Cycle, Remove Nth Node From End) using 20-min No-AI rule',
       },
       {
         id: 'd16-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Server vs Client Components: "use client" boundary rule, Server Component fetching, loading.tsx, error.tsx, not-found.tsx & SEO Metadata',
+        title:
+          'Next.js App Router — nextjs.org/learn Ch 7–9, 12: Server vs Client Components ("use client"), Server data fetching, Static vs Dynamic Rendering, Streaming (loading.tsx), error.tsx, not-found.tsx, Metadata',
       },
       {
         id: 'd16-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Computer Networks — TCP 3-Way Handshake (SYN, SYN-ACK, ACK) & TCP vs UDP',
+        title:
+          'Core CS: Computer Networks — TCP 3-Way Handshake & TCP vs UDP',
       },
       {
         id: 'd16-c2',
@@ -1229,7 +1557,8 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
         id: 'd16-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Build a Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx fallback',
+        title:
+          'Next.js page with Server Component fetch, skeleton loading.tsx, and error.tsx',
       },
     ],
   },
@@ -1238,43 +1567,45 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'Next.js Route Handlers & Middleware: app/api/.../route.ts, reading params/headers/cookies, middleware.ts route protection concepts, environment variables (NEXT_PUBLIC_ vs server-only)',
     javaDsaTopics:
-      'Arrays & Hashing (2 Qs): Encode and Decode Strings (Med), Longest Consecutive Sequence (Med)',
+      'W3Schools DSA — Stacks: DSA Stacks (array & linked-list implementation in Java) + 2 LeetCode Stack Qs (Valid Parentheses, Min Stack)',
+    mainStackTopics:
+      'Next.js APIs & Middleware: Route Handlers (app/api/.../route.ts), reading params/headers/cookies, middleware.ts, env vars (NEXT_PUBLIC_ vs server-only)',
     coreCsAndComm:
-      'Core CS: HTTPS & TLS Handshake basics (certificates, symmetric vs asymmetric encryption). Comm: Explain why secrets must never use NEXT_PUBLIC_.',
-    dailyProof: 'Create 2 typed Next.js Route Handlers with Zod validation + env guard',
+      'Core CS: HTTPS & TLS Handshake basics | Comm: Explain Stack LIFO applications & env security aloud',
+    dailyProof: 'Create 2 typed Next.js Route Handlers with Zod validation',
     tasks: [
       {
         id: 'd17-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Arrays & Hashing (2 Qs): Encode and Decode Strings (Med), Longest Consecutive Sequence (Med)',
+        title:
+          'W3Schools DSA — Stacks: DSA Stacks (array & linked-list implementation in Java) + 2 LeetCode Stack Qs (Valid Parentheses, Min Stack)',
       },
       {
         id: 'd17-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Next.js Route Handlers & Middleware: app/api/.../route.ts, params/headers/cookies, middleware.ts & NEXT_PUBLIC_ vs server-only env vars',
+        title:
+          'Next.js APIs & Middleware: Route Handlers (app/api/.../route.ts), reading params/headers/cookies, middleware.ts, env vars (NEXT_PUBLIC_ vs server-only)',
       },
       {
         id: 'd17-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: HTTPS & TLS Handshake basics (certificates, symmetric vs asymmetric encryption)',
+        title: 'Core CS: HTTPS & TLS Handshake basics',
       },
       {
         id: 'd17-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain why secrets must never use NEXT_PUBLIC_',
+        title: 'Comm: Explain Stack LIFO applications & env security aloud',
       },
       {
         id: 'd17-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Create 2 typed Next.js Route Handlers with Zod validation + env guard',
+        title: 'Create 2 typed Next.js Route Handlers with Zod validation',
       },
     ],
   },
@@ -1283,32 +1614,34 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'TanStack Query Fundamentals: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), automatic caching, background refetching, pagination & dependent queries',
     javaDsaTopics:
-      "Prefix Sums & Subarrays (2 Qs): Subarray Sum Equals K (Med), Maximum Subarray / Kadane's (Med)",
+      'W3Schools DSA — Queues: DSA Queues (array & linked-list implementation, ArrayDeque in Java) + 2 LeetCode Stack/Queue Qs (Implement Queue using Stacks, Daily Temperatures)',
+    mainStackTopics:
+      'TanStack Query — Official Docs: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), caching, background refetching, search/pagination queries',
     coreCsAndComm:
-      'Core CS: Caching Fundamentals (cache hit/miss, staleness, invalidation). Comm: Explain why TanStack Query beats raw useEffect fetching.',
+      'Core CS: Caching Fundamentals (hit/miss, TTL, invalidation) | Comm: Explain why TanStack Query beats raw useEffect fetching',
     dailyProof:
-      'Wire a Next.js dashboard table to useQuery with search/filter query keys & skeleton states',
+      'Wire Next.js dashboard table to useQuery with search/filter keys & skeleton UI',
     tasks: [
       {
         id: 'd18-a1',
         block: 'A',
         category: 'DSA',
-        title: "Prefix Sums & Subarrays (2 Qs): Subarray Sum Equals K (Med), Maximum Subarray / Kadane's (Med)",
+        title:
+          'W3Schools DSA — Queues: DSA Queues (array & linked-list implementation, ArrayDeque in Java) + 2 LeetCode Stack/Queue Qs (Implement Queue using Stacks, Daily Temperatures)',
       },
       {
         id: 'd18-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'TanStack Query Fundamentals: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), caching, background refetching, pagination & dependent queries',
+        title:
+          'TanStack Query — Official Docs: QueryClientProvider, useQuery (queryKey, staleTime, gcTime), caching, background refetching, search/pagination queries',
       },
       {
         id: 'd18-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Caching Fundamentals (cache hit/miss, staleness, invalidation)',
+        title: 'Core CS: Caching Fundamentals (hit/miss, TTL, invalidation)',
       },
       {
         id: 'd18-c2',
@@ -1320,7 +1653,8 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
         id: 'd18-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Wire a Next.js dashboard table to useQuery with search/filter query keys & skeleton states',
+        title:
+          'Wire Next.js dashboard table to useQuery with search/filter keys & skeleton UI',
       },
     ],
   },
@@ -1329,12 +1663,12 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'TanStack Mutations & Optimistic Updates: useMutation, queryClient.invalidateQueries, optimistic UI rollback on error, handling 401/500 responses cleanly',
     javaDsaTopics:
-      'Matrix / Hashing Drills (2 Qs): Set Matrix Zeroes (Med), Spiral Matrix (Med)',
+      'W3Schools DSA — Hash Tables 1: DSA Hash Tables, Hash Functions, Collisions, DSA Hash Sets, DSA Hash Maps + 2 LeetCode Hashing Qs (Two Sum, Group Anagrams)',
+    mainStackTopics:
+      'TanStack Mutations: useMutation, queryClient.invalidateQueries, optimistic updates & rollback on error, handling 401/500 states',
     coreCsAndComm:
-      'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF basics). Comm: Walk through an optimistic update rollback aloud.',
+      'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF) | Comm: Explain Hash Table collisions aloud',
     dailyProof:
       'Add Create/Update/Delete mutations with instant cache invalidation & error toasts',
     tasks: [
@@ -1342,31 +1676,35 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
         id: 'd19-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Matrix / Hashing Drills (2 Qs): Set Matrix Zeroes (Med), Spiral Matrix (Med)',
+        title:
+          'W3Schools DSA — Hash Tables 1: DSA Hash Tables, Hash Functions, Collisions, DSA Hash Sets, DSA Hash Maps + 2 LeetCode Hashing Qs (Two Sum, Group Anagrams)',
       },
       {
         id: 'd19-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'TanStack Mutations & Optimistic Updates: useMutation, queryClient.invalidateQueries, optimistic UI rollback & 401/500 error handling',
+        title:
+          'TanStack Mutations: useMutation, queryClient.invalidateQueries, optimistic updates & rollback on error, handling 401/500 states',
       },
       {
         id: 'd19-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF basics)',
+        title:
+          'Core CS: Cookies vs LocalStorage vs SessionStorage (XSS & CSRF)',
       },
       {
         id: 'd19-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Walk through an optimistic update rollback aloud',
+        title: 'Comm: Explain Hash Table collisions aloud',
       },
       {
         id: 'd19-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Add Create/Update/Delete mutations with instant cache invalidation & error toasts',
+        title:
+          'Add Create/Update/Delete mutations with instant cache invalidation & error toasts',
       },
     ],
   },
@@ -1375,44 +1713,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'Zustand Global UI State: Creating typed stores, selectors to prevent unnecessary re-renders, separating Client UI state (Zustand) from Server state (TanStack Query), persist middleware',
     javaDsaTopics:
-      'Timed Mixed Revision (2 Qs): Re-solve 2 previously missed Arrays/Hashing Mediums cold in 35 mins (strict no-AI)',
+      'W3Schools DSA — Hash Tables 2: 2 Medium LeetCode Hashing Qs (Top K Frequent Elements, Longest Consecutive Sequence) cold using 20-min No-AI rule',
+    mainStackTopics:
+      'Zustand — Official Docs: Typed Zustand stores, selectors, separating Client UI State (Zustand) from Server State (TanStack Query), persist middleware',
     coreCsAndComm:
-      'Core CS: Browser DevTools Network Tab mastery (inspecting headers, payload, timing waterfall, CORS errors). Comm: Explain Zustand vs TanStack split aloud.',
+      'Core CS: Browser DevTools Network Tab (headers, payloads, waterfall) | Comm: Explain Zustand vs TanStack Query split aloud',
     dailyProof:
-      'Add Zustand store for sidebar/filter/modal state cleanly separated from TanStack server state',
+      'Add Zustand store for sidebar/filter/modal state cleanly separated from server state',
     tasks: [
       {
         id: 'd20-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Timed Mixed Revision (2 Qs): Re-solve 2 previously missed Arrays/Hashing Mediums cold in 35 mins (strict no-AI)',
+        title:
+          'W3Schools DSA — Hash Tables 2: 2 Medium LeetCode Hashing Qs (Top K Frequent Elements, Longest Consecutive Sequence) cold using 20-min No-AI rule',
       },
       {
         id: 'd20-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Zustand Global UI State: Typed stores, selectors, separating Client UI state from Server state & persist middleware',
+        title:
+          'Zustand — Official Docs: Typed Zustand stores, selectors, separating Client UI State (Zustand) from Server State (TanStack Query), persist middleware',
       },
       {
         id: 'd20-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Browser DevTools Network Tab mastery (headers, payload, timing waterfall, CORS errors)',
+        title:
+          'Core CS: Browser DevTools Network Tab (headers, payloads, waterfall)',
       },
       {
         id: 'd20-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain Zustand vs TanStack split aloud',
+        title: 'Comm: Explain Zustand vs TanStack Query split aloud',
       },
       {
         id: 'd20-p1',
         block: 'PROOF',
         category: 'Frontend',
-        title: 'Add Zustand store for sidebar/filter/modal state cleanly separated from TanStack server state',
+        title:
+          'Add Zustand store for sidebar/filter/modal state cleanly separated from server state',
       },
     ],
   },
@@ -1421,37 +1763,42 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 3,
     weekTitle: WEEK_METADATA[2].title,
     weekGoal: WEEK_METADATA[2].goal,
-    mainStackTopics:
-      'Week 3 Review & Deployment: Deploy your Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; fix any TypeScript/ESLint build warnings',
     javaDsaTopics:
-      'Week 3 DSA Audit: Review all 12 Arrays/Hashing patterns in a personal pattern notes sheet; log time/space complexity',
+      'Week 3 DSA Audit: Timed 45-min cold Java test: 1 Linked List + 1 Stack/Queue + 1 HashMap Medium problem',
+    mainStackTopics:
+      'Week 3 Deploy: Deploy your Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; resolve all TS/ESLint warnings',
     coreCsAndComm:
-      'Record a 2-min English walkthrough of your live Vercel app + solve 1 unseen Easy-Med problem while narrating out loud',
-    dailyProof: 'Live Vercel URL + 12+ NeetCode problems logged cleanly',
+      'Record 2-min English walkthrough of your live Vercel app + narrate 1 HashMap solution out loud',
+    dailyProof:
+      'Live Vercel URL + W3Schools DSA Linear Structures & Hash Tables completed',
     tasks: [
       {
         id: 'd21-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Week 3 DSA Audit: Review all 12 Arrays/Hashing patterns in a personal pattern notes sheet; log time/space complexity',
+        title:
+          'Week 3 DSA Audit: Timed 45-min cold Java test: 1 Linked List + 1 Stack/Queue + 1 HashMap Medium problem',
       },
       {
         id: 'd21-b1',
         block: 'B',
         category: 'Frontend',
-        title: 'Week 3 Deployment: Deploy Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; fix any TS/ESLint warnings',
+        title:
+          'Week 3 Deploy: Deploy your Next.js + TanStack Query + Zustand + Shadcn practice app live on Vercel; resolve all TS/ESLint warnings',
       },
       {
         id: 'd21-c1',
         block: 'C',
         category: 'Comm',
-        title: 'Record a 2-min English walkthrough of live Vercel app + solve 1 unseen Easy-Med problem while narrating out loud',
+        title:
+          'Record 2-min English walkthrough of your live Vercel app + narrate 1 HashMap solution out loud',
       },
       {
         id: 'd21-p1',
         block: 'PROOF',
         category: 'Cloud/DevOps',
-        title: 'Live Vercel URL + 12+ NeetCode problems logged cleanly',
+        title:
+          'Live Vercel URL + W3Schools DSA Linear Structures & Hash Tables completed',
       },
     ],
   },
@@ -1462,44 +1809,47 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Node.js & Express Architecture: Node event-driven I/O, Express + TypeScript setup (tsx), layered folder structure (routes → controllers → services), dotenv, CORS, Helmet, Pino/Morgan logging',
     javaDsaTopics:
-      'Two Pointers (2 Qs): Two Sum II — Input Array Is Sorted (Med), 3Sum (Med)',
+      'W3Schools DSA — Trees 1: DSA Trees, DSA Binary Trees (Node structure, types of binary trees), Pre-order, In-order, Post-order Traversal in Java + 1 LeetCode Q (Invert Binary Tree)',
+    mainStackTopics:
+      'W3Schools Node.js — Exact Order: Node.js Intro, Get Started, Modules, HTTP Module, File System (fs), URL Module, NPM, Events (EventEmitter)',
     coreCsAndComm:
-      'Core CS: REST vs WebSockets vs SSE (when to use each). Comm: Explain layered backend architecture aloud.',
+      'Core CS: Node.js Event Loop & Non-blocking I/O | Comm: Explain Tree traversals (Pre/In/Post) aloud',
     dailyProof:
-      'Scaffold a clean Express + TS backend template with /health route & structured logging',
+      'Build a pure Node.js HTTP + FS logging utility script and push to GitHub',
     tasks: [
       {
         id: 'd22-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Two Pointers (2 Qs): Two Sum II — Input Array Is Sorted (Med), 3Sum (Med)',
+        title:
+          'W3Schools DSA — Trees 1: DSA Trees, DSA Binary Trees (Node structure, types of binary trees), Pre-order, In-order, Post-order Traversal in Java + 1 LeetCode Q (Invert Binary Tree)',
       },
       {
         id: 'd22-b1',
         block: 'B',
         category: 'Backend',
-        title: 'Node.js & Express Architecture: Event-driven I/O, Express + TS (tsx), layered structure (routes → controllers → services), dotenv, CORS, Helmet, Pino/Morgan',
+        title:
+          'W3Schools Node.js — Exact Order: Node.js Intro, Get Started, Modules, HTTP Module, File System (fs), URL Module, NPM, Events (EventEmitter)',
       },
       {
         id: 'd22-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: REST vs WebSockets vs SSE (when to use each)',
+        title: 'Core CS: Node.js Event Loop & Non-blocking I/O',
       },
       {
         id: 'd22-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain layered backend architecture aloud',
+        title: 'Comm: Explain Tree traversals (Pre/In/Post) aloud',
       },
       {
         id: 'd22-p1',
         block: 'PROOF',
         category: 'Backend',
-        title: 'Scaffold a clean Express + TS backend template with /health route & structured logging',
+        title:
+          'Build a pure Node.js HTTP + FS logging utility script and push to GitHub',
       },
     ],
   },
@@ -1508,44 +1858,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Express Middleware & Global Error Handling: Request lifecycle, custom async error wrapper, centralized errorHandler middleware, custom AppError class (400/401/403/404/409/500), Zod validation middleware',
     javaDsaTopics:
-      'Two Pointers (2 Qs): Container With Most Water (Med), Trapping Rain Water (Hard — trace two-pointer optimization)',
+      'W3Schools DSA — Trees 2: DSA Binary Trees Array Implementation + 2 LeetCode Tree Qs (Maximum Depth of Binary Tree, Same Tree / Level-Order BFS)',
+    mainStackTopics:
+      'Express.js + TypeScript — Official Docs: Express setup with TS (tsx), layered structure (routes -> controllers -> services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware',
     coreCsAndComm:
-      'Core CS: Idempotency in HTTP APIs (why retrying a POST payment needs an idempotency key). Comm: Explain centralized error handling aloud.',
+      'Core CS: REST vs WebSockets vs SSE | Comm: Explain layered Express architecture & error middleware aloud',
     dailyProof:
-      'Build Zod validation middleware + global error handler; test 400/404/500 edge cases in Postman',
+      'Scaffold clean Express+TS API with Zod validation & global error handler tested in Postman',
     tasks: [
       {
         id: 'd23-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Two Pointers (2 Qs): Container With Most Water (Med), Trapping Rain Water (Hard — trace two-pointer optimization)',
+        title:
+          'W3Schools DSA — Trees 2: DSA Binary Trees Array Implementation + 2 LeetCode Tree Qs (Maximum Depth of Binary Tree, Same Tree / Level-Order BFS)',
       },
       {
         id: 'd23-b1',
         block: 'B',
         category: 'Backend',
-        title: 'Express Middleware & Global Error Handling: Request lifecycle, async error wrapper, errorHandler middleware, AppError class (400/401/403/404/409/500) & Zod middleware',
+        title:
+          'Express.js + TypeScript — Official Docs: Express setup with TS (tsx), layered structure (routes -> controllers -> services), Middleware, CORS, Helmet, centralized errorHandler, Zod validation middleware',
       },
       {
         id: 'd23-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Idempotency in HTTP APIs (why retrying a POST payment needs an idempotency key)',
+        title: 'Core CS: REST vs WebSockets vs SSE',
       },
       {
         id: 'd23-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain centralized error handling aloud',
+        title:
+          'Comm: Explain layered Express architecture & error middleware aloud',
       },
       {
         id: 'd23-p1',
         block: 'PROOF',
         category: 'Backend',
-        title: 'Build Zod validation middleware + global error handler; test 400/404/500 edge cases in Postman',
+        title:
+          'Scaffold clean Express+TS API with Zod validation & global error handler tested in Postman',
       },
     ],
   },
@@ -1554,43 +1908,48 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'PostgreSQL Setup & SQL Fundamentals: Install PostgreSQL locally (or Neon/Supabase Postgres), psql/pgAdmin basics, DDL (CREATE TABLE, data types, PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK), CRUD (INSERT/SELECT/UPDATE/DELETE)',
     javaDsaTopics:
-      'Sliding Window (2 Qs): Best Time to Buy and Sell Stock (Easy), Longest Substring Without Repeating Characters (Med)',
+      'W3Schools DSA — Binary Search Trees 1: DSA Binary Search Trees (Search, Insert, Delete, Find Lowest Value in Java) + 1 LeetCode BST Q (Search in a BST / Validate BST)',
+    mainStackTopics:
+      'W3Schools PostgreSQL Part 1 — Setup & Tables: PostgreSQL Intro, Install, Get Started, CREATE TABLE, INSERT INTO, Fetch Data (SELECT), ALTER TABLE, UPDATE, DELETE, DROP TABLE',
     coreCsAndComm:
-      'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & why relational beats NoSQL for structured data. Comm: Explain foreign key constraints aloud.',
-    dailyProof: 'Design and create 3 linked tables (users, projects, tasks) in PostgreSQL via raw SQL',
+      'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & Primary/Foreign Keys | Comm: Explain BST O(log N) vs O(N) worst case aloud',
+    dailyProof:
+      'Create 3 relational tables (users, projects, tasks) with constraints in PostgreSQL',
     tasks: [
       {
         id: 'd24-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Sliding Window (2 Qs): Best Time to Buy and Sell Stock (Easy), Longest Substring Without Repeating Characters (Med)',
+        title:
+          'W3Schools DSA — Binary Search Trees 1: DSA Binary Search Trees (Search, Insert, Delete, Find Lowest Value in Java) + 1 LeetCode BST Q (Search in a BST / Validate BST)',
       },
       {
         id: 'd24-b1',
         block: 'B',
         category: 'Database',
-        title: 'PostgreSQL Setup & SQL Fundamentals: psql/pgAdmin, DDL (CREATE TABLE, PK, FK, UNIQUE, NOT NULL, CHECK) & CRUD (INSERT/SELECT/UPDATE/DELETE)',
+        title:
+          'W3Schools PostgreSQL Part 1 — Setup & Tables: PostgreSQL Intro, Install, Get Started, CREATE TABLE, INSERT INTO, Fetch Data (SELECT), ALTER TABLE, UPDATE, DELETE, DROP TABLE',
       },
       {
         id: 'd24-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & why relational beats NoSQL for structured data',
+        title:
+          'Core CS: DBMS Normalization (1NF, 2NF, 3NF) & Primary/Foreign Keys',
       },
       {
         id: 'd24-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain foreign key constraints aloud',
+        title: 'Comm: Explain BST O(log N) vs O(N) worst case aloud',
       },
       {
         id: 'd24-p1',
         block: 'PROOF',
         category: 'Database',
-        title: 'Design and create 3 linked tables (users, projects, tasks) in PostgreSQL via raw SQL',
+        title:
+          'Create 3 relational tables (users, projects, tasks) with constraints in PostgreSQL',
       },
     ],
   },
@@ -1599,44 +1958,47 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Intermediate Raw SQL (JOINs & Aggregations): INNER JOIN, LEFT JOIN, RIGHT JOIN, SELF JOIN, fixing duplicate rows in 1:N joins, GROUP BY, HAVING, ORDER BY, LIMIT/OFFSET pagination',
     javaDsaTopics:
-      'Sliding Window (2 Qs): Longest Repeating Character Replacement (Med), Permutation in String (Med)',
+      'W3Schools DSA — Binary Search Trees 2 & AVL Intro: DSA AVL Trees (balance factor, left/right rotations concepts) + 2 LeetCode BST Qs (Lowest Common Ancestor of BST, Kth Smallest Element in BST)',
+    mainStackTopics:
+      'W3Schools PostgreSQL Part 2 — Querying: PostgreSQL Operators, SELECT, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS (Aliases)',
     coreCsAndComm:
-      'Core CS: ACID Properties explained using a real bank/payment transfer scenario. Comm: Explain WHERE vs HAVING aloud.',
+      'Core CS: ACID Properties (bank transfer example) | Comm: Explain why AVL/self-balancing trees exist',
     dailyProof:
-      'Write and run 10 raw SQL reporting queries (joins + group by + pagination) on your Postgres tables',
+      'Write & execute 12 querying/filtering/aggregate SQL scripts on your Postgres tables',
     tasks: [
       {
         id: 'd25-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Sliding Window (2 Qs): Longest Repeating Character Replacement (Med), Permutation in String (Med)',
+        title:
+          'W3Schools DSA — Binary Search Trees 2 & AVL Intro: DSA AVL Trees (balance factor, left/right rotations concepts) + 2 LeetCode BST Qs (Lowest Common Ancestor of BST, Kth Smallest Element in BST)',
       },
       {
         id: 'd25-b1',
         block: 'B',
         category: 'Database',
-        title: 'Intermediate Raw SQL: INNER/LEFT/RIGHT/SELF JOIN, fixing duplicate rows in 1:N joins, GROUP BY, HAVING, ORDER BY & LIMIT/OFFSET pagination',
+        title:
+          'W3Schools PostgreSQL Part 2 — Querying: PostgreSQL Operators, SELECT, SELECT DISTINCT, WHERE, ORDER BY, LIMIT, MIN/MAX, COUNT/AVG/SUM, LIKE, IN, BETWEEN, AS (Aliases)',
       },
       {
         id: 'd25-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: ACID Properties explained using a real bank/payment transfer scenario',
+        title: 'Core CS: ACID Properties (bank transfer example)',
       },
       {
         id: 'd25-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain WHERE vs HAVING aloud',
+        title: 'Comm: Explain why AVL/self-balancing trees exist',
       },
       {
         id: 'd25-p1',
         block: 'PROOF',
         category: 'Database',
-        title: 'Write and run 10 raw SQL reporting queries (joins + group by + pagination) on your Postgres tables',
+        title:
+          'Write & execute 12 querying/filtering/aggregate SQL scripts on your Postgres tables',
       },
     ],
   },
@@ -1645,44 +2007,47 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Advanced SQL Preview (Subqueries, CTEs & Indexes): WITH CTEs, correlated subqueries, Window Functions intro (ROW_NUMBER(), RANK(), DENSE_RANK()), B-Tree Index basics, running EXPLAIN ANALYZE',
     javaDsaTopics:
-      'Sliding Window (2 Qs): Minimum Size Subarray Sum (Med), Minimum Window Substring (Hard — attempt 25m, study template)',
+      'W3Schools DSA — Trees Revision: 2 Medium LeetCode Tree Qs (Binary Tree Level Order Traversal, Diameter of Binary Tree) using 20-min No-AI rule',
+    mainStackTopics:
+      'W3Schools PostgreSQL Part 3 — Joins & Grouping: PostgreSQL JOINS (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, CROSS JOIN), UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE + intro to B-Tree Indexes & EXPLAIN ANALYZE',
     coreCsAndComm:
-      'Core CS: Database Indexing trade-offs (fast reads vs slower writes/storage overhead). Comm: Explain EXPLAIN ANALYZE output aloud.',
+      'Core CS: Database Indexing trade-offs & WHERE vs HAVING | Comm: Explain INNER vs LEFT JOIN aloud',
     dailyProof:
-      'Solve 5 classic SQL interview queries (including 2nd highest salary / Top-N per group) in Postgres',
+      'Solve 6 multi-table JOIN + GROUP BY + HAVING SQL queries in PostgreSQL',
     tasks: [
       {
         id: 'd26-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Sliding Window (2 Qs): Minimum Size Subarray Sum (Med), Minimum Window Substring (Hard — attempt 25m, study template)',
+        title:
+          'W3Schools DSA — Trees Revision: 2 Medium LeetCode Tree Qs (Binary Tree Level Order Traversal, Diameter of Binary Tree) using 20-min No-AI rule',
       },
       {
         id: 'd26-b1',
         block: 'B',
         category: 'Database',
-        title: 'Advanced SQL Preview: WITH CTEs, correlated subqueries, Window Functions (ROW_NUMBER(), RANK(), DENSE_RANK()), B-Tree Indexes & EXPLAIN ANALYZE',
+        title:
+          'W3Schools PostgreSQL Part 3 — Joins & Grouping: PostgreSQL JOINS (INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, CROSS JOIN), UNION, GROUP BY, HAVING, EXISTS, ANY/ALL, CASE + intro to B-Tree Indexes & EXPLAIN ANALYZE',
       },
       {
         id: 'd26-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: Database Indexing trade-offs (fast reads vs slower writes/storage overhead)',
+        title: 'Core CS: Database Indexing trade-offs & WHERE vs HAVING',
       },
       {
         id: 'd26-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain EXPLAIN ANALYZE output aloud',
+        title: 'Comm: Explain INNER vs LEFT JOIN aloud',
       },
       {
         id: 'd26-p1',
         block: 'PROOF',
         category: 'Database',
-        title: 'Solve 5 classic SQL interview queries (including 2nd highest salary / Top-N per group) in Postgres',
+        title:
+          'Solve 6 multi-table JOIN + GROUP BY + HAVING SQL queries in PostgreSQL',
       },
     ],
   },
@@ -1691,44 +2056,47 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Connecting Express + PostgreSQL + Postman Suite: Wire Express routes to Postgres (pg pool with parameterized queries to prevent SQL injection), build full CRUD + filtering + pagination, save a complete Postman collection',
     javaDsaTopics:
-      'Timed DSA Checkpoint (2 Qs): 1 unseen Two Pointers + 1 unseen Sliding Window Medium in 45 mins cold (zero hints/AI)',
+      'Timed DSA Checkpoint: 45-min cold Java test — 1 Hash Table/Linked List + 1 Binary Tree/BST Medium (zero hints/AI)',
+    mainStackTopics:
+      'Express + PostgreSQL Integration: Connect Express API to PostgreSQL using pg Pool (parameterized queries), build full CRUD + filtering + pagination, save complete Postman collection',
     coreCsAndComm:
-      'Core CS: SQL Injection & Parameterized Queries. Comm: Explain how connection pooling works aloud.',
+      'Core CS: SQL Injection & Connection Pooling | Comm: Walk through your end-to-end API -> SQL flow aloud',
     dailyProof:
-      'Working Express + Postgres REST API tested end-to-end via Postman collection committed to GitHub',
+      'Working Express + PostgreSQL REST API tested via committed Postman collection',
     tasks: [
       {
         id: 'd27-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Timed DSA Checkpoint (2 Qs): 1 unseen Two Pointers + 1 unseen Sliding Window Medium in 45 mins cold (zero hints/AI)',
+        title:
+          'Timed DSA Checkpoint: 45-min cold Java test — 1 Hash Table/Linked List + 1 Binary Tree/BST Medium (zero hints/AI)',
       },
       {
         id: 'd27-b1',
         block: 'B',
         category: 'Backend',
-        title: 'Express + PostgreSQL + Postman Suite: Wire Express routes to pg pool (parameterized queries), full CRUD + filtering + pagination & Postman collection',
+        title:
+          'Express + PostgreSQL Integration: Connect Express API to PostgreSQL using pg Pool (parameterized queries), build full CRUD + filtering + pagination, save complete Postman collection',
       },
       {
         id: 'd27-c1',
         block: 'C',
         category: 'Core CS',
-        title: 'Core CS: SQL Injection & Parameterized Queries',
+        title: 'Core CS: SQL Injection & Connection Pooling',
       },
       {
         id: 'd27-c2',
         block: 'C',
         category: 'Comm',
-        title: 'Comm: Explain how connection pooling works aloud',
+        title: 'Comm: Walk through your end-to-end API -> SQL flow aloud',
       },
       {
         id: 'd27-p1',
         block: 'PROOF',
         category: 'Backend',
-        title: 'Working Express + Postgres REST API tested end-to-end via Postman collection committed to GitHub',
+        title:
+          'Working Express + PostgreSQL REST API tested via committed Postman collection',
       },
     ],
   },
@@ -1737,38 +2105,42 @@ export const MONTH_1_DAYS: DayRoadmapItem[] = [
     weekNumber: 4,
     weekTitle: WEEK_METADATA[3].title,
     weekGoal: WEEK_METADATA[3].goal,
-    mainStackTopics:
-      'Month-1 Integration & Project 1 Kickoff Prep: Connect your Next.js UI to your Express + Postgres API locally; finalize Project 1 scope, ER diagram (tables + relations), and API contract (ready to build in Weeks 5–8)',
     javaDsaTopics:
-      'Month-1 DSA Audit: Count total solved (target 25–30+ curated problems), re-solve top 3 weakest problems cold, register for first LeetCode Weekly Contest',
+      'Month-1 DSA Audit: Audit total problems solved (~25–30+), re-solve top 3 weakest problems cold, note Month 2 starts at W3Schools DSA Graphs -> Shortest Path -> Minimum Spanning Tree -> Dynamic Programming',
+    mainStackTopics:
+      'Month-1 Integration & Project 1 Kickoff: Connect Next.js frontend to Express + PostgreSQL API locally; lock Project 1 ER diagram & API spec (ready to start Prisma + JWT/RBAC in Week 5)',
     coreCsAndComm:
-      'Record a 3-min English walkthrough: Explain your ER diagram, API flow, and 2 bugs you debugged in Month 1',
+      'Record 3-min English walkthrough explaining your ER diagram, API flow, and 2 bugs you fixed in Month 1',
     dailyProof:
-      'Month-1 Readiness Gate Passed: ER Diagram + API Spec + ~28 DSA Problems + Live Sandbox UI',
+      'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete',
     tasks: [
       {
         id: 'd28-a1',
         block: 'A',
         category: 'DSA',
-        title: 'Month-1 DSA Audit: Count total solved (target 25–30+ curated problems), re-solve top 3 weakest problems cold, register for first LeetCode Weekly Contest',
+        title:
+          'Month-1 DSA Audit: Audit total problems solved (~25–30+), re-solve top 3 weakest problems cold, note Month 2 starts at W3Schools DSA Graphs -> Shortest Path -> Minimum Spanning Tree -> Dynamic Programming',
       },
       {
         id: 'd28-b1',
         block: 'B',
         category: 'Backend',
-        title: 'Month-1 Integration & Project 1 Kickoff Prep: Connect Next.js UI to Express + Postgres API locally; finalize Project 1 scope, ER diagram & API contract',
+        title:
+          'Month-1 Integration & Project 1 Kickoff: Connect Next.js frontend to Express + PostgreSQL API locally; lock Project 1 ER diagram & API spec (ready to start Prisma + JWT/RBAC in Week 5)',
       },
       {
         id: 'd28-c1',
         block: 'C',
         category: 'Comm',
-        title: 'Record a 3-min English walkthrough: Explain your ER diagram, API flow, and 2 bugs you debugged in Month 1',
+        title:
+          'Record 3-min English walkthrough explaining your ER diagram, API flow, and 2 bugs you fixed in Month 1',
       },
       {
         id: 'd28-p1',
         block: 'PROOF',
         category: 'Cloud/DevOps',
-        title: 'Month-1 Readiness Gate Passed: ER Diagram + API Spec + ~28 DSA Problems + Live Sandbox UI',
+        title:
+          'Month-1 Gate Passed — W3Schools Java, JS Async, TS, React, Node.js, PostgreSQL, Git & DSA (up to Trees/AVL) complete',
       },
     ],
   },
