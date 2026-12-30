@@ -21,6 +21,10 @@ import {
   ROADMAP_CUSTOM_STORAGE_KEY,
   ROADMAP_CUSTOM_UPDATED_EVENT,
 } from '#/hooks/useRoadmapCustomStore'
+import {
+  RESUME_STORAGE_KEY,
+  RESUME_UPDATED_EVENT,
+} from '#/hooks/useResumeStore'
 
 const STORAGE_KEY = 'devtrack_learning_tracker_v1'
 
@@ -426,15 +430,27 @@ export function useTrackerStore() {
       // Ignore malformed roadmap custom storage
     }
 
+    let resumeV1: Record<string, unknown> | null = null
+    try {
+      const rawResume = window.localStorage.getItem(RESUME_STORAGE_KEY)
+      if (rawResume) {
+        const parsed: unknown = JSON.parse(rawResume)
+        if (isRecord(parsed)) resumeV1 = parsed
+      }
+    } catch {
+      // Ignore malformed resume storage
+    }
+
     const payload = {
       app: 'DevTrack — Learning Tracker & Roadmap',
-      version: 4,
+      version: 5,
       exportedAt: new Date().toISOString(),
       data: state,
       syllabusV2,
       projectsV1,
       projectIdeasV1,
       roadmapCustomV1,
+      resumeV1,
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -499,6 +515,17 @@ export function useTrackerStore() {
               JSON.stringify(parsed.roadmapCustomV1),
             )
             window.dispatchEvent(new Event(ROADMAP_CUSTOM_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+        if (isRecord(parsed) && isRecord(parsed.resumeV1)) {
+          try {
+            window.localStorage.setItem(
+              RESUME_STORAGE_KEY,
+              JSON.stringify(parsed.resumeV1),
+            )
+            window.dispatchEvent(new Event(RESUME_UPDATED_EVENT))
           } catch {
             // Ignore storage quota errors
           }

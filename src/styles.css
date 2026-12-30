@@ -35,3 +35,20 @@ body {
 .animate-fade-slide-in {
   animation: fadeSlideIn 220ms ease-out both;
 }
+
+@page {
+  size: A4;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

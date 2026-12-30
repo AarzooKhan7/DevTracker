@@ -20,6 +20,7 @@ import { DashboardView } from '#/components/DashboardView'
 import { MasterSyllabusView } from '#/components/MasterSyllabusView'
 import { RoadmapView } from '#/components/RoadmapView'
 import { ProjectsView } from '#/components/ProjectsView'
+import { ResumeBuilderView } from '#/components/ResumeBuilderView'
 
 export const Route = createFileRoute('/')({ component: DevTrackApp })
 
@@ -149,6 +150,7 @@ function DevTrackApp() {
           />
         )}
         {activeTab === 'projects' && <ProjectsView />}
+        {activeTab === 'resume' && <ResumeBuilderView />}
         {activeTab === 'blueprint' && <CareerBlueprintView />}
         {activeTab === 'ladder' && <TechStackLadderView />}
         {activeTab === 'hiring' && (

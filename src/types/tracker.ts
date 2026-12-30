@@ -6,6 +6,7 @@ export type NavTab =
   | 'syllabus'
   | 'roadmap'
   | 'projects'
+  | 'resume'
   | 'blueprint'
   | 'ladder'
   | 'hiring'

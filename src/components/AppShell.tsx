@@ -5,6 +5,7 @@ import {
   CheckSquare,
   Compass,
   Download,
+  FileText,
   FolderGit2,
   Layers,
   ListChecks,
@@ -47,6 +48,7 @@ const DAILY_WORKSPACE_ITEMS: NavItem[] = [
   { id: 'syllabus', label: 'Syllabus', icon: ListChecks },
   { id: 'roadmap', label: 'Roadmap', icon: MapIcon },
   { id: 'projects', label: 'Projects', icon: FolderGit2 },
+  { id: 'resume', label: 'Resume Builder', icon: FileText },
 ]
 
 const CAREER_KB_ITEMS: NavItem[] = [
@@ -259,7 +261,7 @@ export function AppShell({
   )
 
   return (
-    <div className="min-h-screen bg-slate-50/80 text-[#0f172a] dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-slate-50/80 text-[#0f172a] print:min-h-0 print:bg-white dark:bg-slate-950 dark:text-slate-100">
       {/* Mobile Header */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 print:hidden lg:hidden dark:border-slate-800 dark:bg-slate-900">
         <div className="flex items-center gap-2">
@@ -338,7 +340,7 @@ export function AppShell({
             </button>
           </div>
 
-          <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto max-w-6xl px-4 py-6 print:m-0 print:max-w-none print:p-0 sm:px-6 lg:px-8 lg:py-8">
             {children}
           </div>
         </main>
