@@ -12,6 +12,15 @@ import {
   SYLLABUS_STORAGE_KEY,
   SYLLABUS_UPDATED_EVENT,
 } from '#/hooks/useSyllabusStore'
+import {
+  PROJECT_IDEAS_STORAGE_KEY,
+  PROJECTS_STORAGE_KEY,
+  PROJECTS_UPDATED_EVENT,
+} from '#/hooks/useProjectsStore'
+import {
+  ROADMAP_CUSTOM_STORAGE_KEY,
+  ROADMAP_CUSTOM_UPDATED_EVENT,
+} from '#/hooks/useRoadmapCustomStore'
 
 const STORAGE_KEY = 'devtrack_learning_tracker_v1'
 
@@ -384,12 +393,48 @@ export function useTrackerStore() {
       // Ignore malformed syllabus storage
     }
 
+    let projectsV1: Record<string, unknown> = {}
+    try {
+      const rawProj = window.localStorage.getItem(PROJECTS_STORAGE_KEY)
+      if (rawProj) {
+        const parsed: unknown = JSON.parse(rawProj)
+        if (isRecord(parsed)) projectsV1 = parsed
+      }
+    } catch {
+      // Ignore malformed projects storage
+    }
+
+    let projectIdeasV1: unknown[] = []
+    try {
+      const rawIdeas = window.localStorage.getItem(PROJECT_IDEAS_STORAGE_KEY)
+      if (rawIdeas) {
+        const parsed: unknown = JSON.parse(rawIdeas)
+        if (Array.isArray(parsed)) projectIdeasV1 = parsed
+      }
+    } catch {
+      // Ignore malformed project ideas storage
+    }
+
+    let roadmapCustomV1: Record<string, unknown> = {}
+    try {
+      const rawCustom = window.localStorage.getItem(ROADMAP_CUSTOM_STORAGE_KEY)
+      if (rawCustom) {
+        const parsed: unknown = JSON.parse(rawCustom)
+        if (isRecord(parsed)) roadmapCustomV1 = parsed
+      }
+    } catch {
+      // Ignore malformed roadmap custom storage
+    }
+
     const payload = {
       app: 'DevTrack — Learning Tracker & Roadmap',
-      version: 2,
+      version: 4,
       exportedAt: new Date().toISOString(),
       data: state,
       syllabusV2,
+      projectsV1,
+      projectIdeasV1,
+      roadmapCustomV1,
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -421,6 +466,39 @@ export function useTrackerStore() {
               JSON.stringify(parsed.syllabusV2),
             )
             window.dispatchEvent(new Event(SYLLABUS_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+        if (isRecord(parsed) && isRecord(parsed.projectsV1)) {
+          try {
+            window.localStorage.setItem(
+              PROJECTS_STORAGE_KEY,
+              JSON.stringify(parsed.projectsV1),
+            )
+            window.dispatchEvent(new Event(PROJECTS_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+        if (isRecord(parsed) && Array.isArray(parsed.projectIdeasV1)) {
+          try {
+            window.localStorage.setItem(
+              PROJECT_IDEAS_STORAGE_KEY,
+              JSON.stringify(parsed.projectIdeasV1),
+            )
+            window.dispatchEvent(new Event(PROJECTS_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+        if (isRecord(parsed) && isRecord(parsed.roadmapCustomV1)) {
+          try {
+            window.localStorage.setItem(
+              ROADMAP_CUSTOM_STORAGE_KEY,
+              JSON.stringify(parsed.roadmapCustomV1),
+            )
+            window.dispatchEvent(new Event(ROADMAP_CUSTOM_UPDATED_EVENT))
           } catch {
             // Ignore storage quota errors
           }

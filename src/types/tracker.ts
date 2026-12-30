@@ -4,6 +4,8 @@ export type NavTab =
   | 'tracker'
   | 'dashboard'
   | 'syllabus'
+  | 'roadmap'
+  | 'projects'
   | 'blueprint'
   | 'ladder'
   | 'hiring'

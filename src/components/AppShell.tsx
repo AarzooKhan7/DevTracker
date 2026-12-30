@@ -5,8 +5,10 @@ import {
   CheckSquare,
   Compass,
   Download,
+  FolderGit2,
   Layers,
   ListChecks,
+  Map as MapIcon,
   Menu,
   Moon,
   Sun,
@@ -43,6 +45,8 @@ const DAILY_WORKSPACE_ITEMS: NavItem[] = [
   { id: 'tracker', label: 'Daily Tracker', icon: CheckSquare },
   { id: 'dashboard', label: 'Dashboard & Reports', icon: BarChart3 },
   { id: 'syllabus', label: 'Syllabus', icon: ListChecks },
+  { id: 'roadmap', label: 'Roadmap', icon: MapIcon },
+  { id: 'projects', label: 'Projects', icon: FolderGit2 },
 ]
 
 const CAREER_KB_ITEMS: NavItem[] = [

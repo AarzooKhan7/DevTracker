@@ -18,6 +18,8 @@ import type { ReminderJumpTarget } from '#/components/DailyTrackerView'
 import { DailyTrackerView } from '#/components/DailyTrackerView'
 import { DashboardView } from '#/components/DashboardView'
 import { MasterSyllabusView } from '#/components/MasterSyllabusView'
+import { RoadmapView } from '#/components/RoadmapView'
+import { ProjectsView } from '#/components/ProjectsView'
 
 export const Route = createFileRoute('/')({ component: DevTrackApp })
 
@@ -131,6 +133,22 @@ function DevTrackApp() {
           />
         )}
         {activeTab === 'syllabus' && <MasterSyllabusView />}
+        {activeTab === 'roadmap' && (
+          <RoadmapView
+            getDayProgress={getDayProgress}
+            syllabusProgress={syllabusProgress}
+            onToggleSyllabusTopic={toggleSyllabusTopic}
+            lockState={lockState}
+            onResumeDay={(dayNumber) => {
+              setActiveTab('tracker')
+              setJumpTarget({
+                dayNumber,
+                nonce: Date.now(),
+              })
+            }}
+          />
+        )}
+        {activeTab === 'projects' && <ProjectsView />}
         {activeTab === 'blueprint' && <CareerBlueprintView />}
         {activeTab === 'ladder' && <TechStackLadderView />}
         {activeTab === 'hiring' && (
