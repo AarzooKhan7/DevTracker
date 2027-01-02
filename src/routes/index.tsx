@@ -21,6 +21,7 @@ import { MasterSyllabusView } from '#/components/MasterSyllabusView'
 import { RoadmapView } from '#/components/RoadmapView'
 import { ProjectsView } from '#/components/ProjectsView'
 import { ResumeBuilderView } from '#/components/ResumeBuilderView'
+import { PersonalGoalsView } from '#/components/PersonalGoalsView'
 
 export const Route = createFileRoute('/')({ component: DevTrackApp })
 
@@ -165,6 +166,7 @@ function DevTrackApp() {
             onSelectFlagship={setLockedFlagship}
           />
         )}
+        {activeTab === 'personal' && <PersonalGoalsView />}
       </div>
     </AppShell>
   )

@@ -13,6 +13,7 @@ import {
   Menu,
   Moon,
   Sun,
+  Target,
   Terminal,
   Upload,
   Wrench,
@@ -56,6 +57,10 @@ const CAREER_KB_ITEMS: NavItem[] = [
   { id: 'ladder', label: 'Tech Stack Ladder', icon: Layers },
   { id: 'hiring', label: 'Hiring Playbook & Portals', icon: BookOpen },
   { id: 'pillars', label: 'Pillars & Projects', icon: Wrench },
+]
+
+const PERSONAL_ITEMS: NavItem[] = [
+  { id: 'personal', label: 'Personal Goals', icon: Target },
 ]
 
 export function AppShell({
@@ -190,6 +195,38 @@ export function AppShell({
                         {item.badge}
                       </span>
                     )}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500">
+              Personal
+            </p>
+            <div className="space-y-1">
+              {PERSONAL_ITEMS.map((item) => {
+                const Icon = item.icon
+                const active = activeTab === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      onSelectTab(item.id)
+                      setMobileOpen(false)
+                    }}
+                    className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-all duration-150 active:scale-[0.98] ${
+                      active
+                        ? 'border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300'
+                        : 'border border-transparent text-slate-600 hover:bg-emerald-50/70 hover:text-emerald-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </span>
                   </button>
                 )
               })}

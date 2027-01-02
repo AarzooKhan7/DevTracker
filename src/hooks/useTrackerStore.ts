@@ -25,6 +25,10 @@ import {
   RESUME_STORAGE_KEY,
   RESUME_UPDATED_EVENT,
 } from '#/hooks/useResumeStore'
+import {
+  PERSONAL_GOALS_STORAGE_KEY,
+  PERSONAL_GOALS_UPDATED_EVENT,
+} from '#/hooks/usePersonalGoalsStore'
 
 const STORAGE_KEY = 'devtrack_learning_tracker_v1'
 
@@ -441,9 +445,22 @@ export function useTrackerStore() {
       // Ignore malformed resume storage
     }
 
+    let personalGoalsV1: Record<string, unknown> | null = null
+    try {
+      const rawPersonal = window.localStorage.getItem(
+        PERSONAL_GOALS_STORAGE_KEY,
+      )
+      if (rawPersonal) {
+        const parsed: unknown = JSON.parse(rawPersonal)
+        if (isRecord(parsed)) personalGoalsV1 = parsed
+      }
+    } catch {
+      // Ignore malformed personal goals storage
+    }
+
     const payload = {
       app: 'DevTrack — Learning Tracker & Roadmap',
-      version: 5,
+      version: 6,
       exportedAt: new Date().toISOString(),
       data: state,
       syllabusV2,
@@ -451,6 +468,7 @@ export function useTrackerStore() {
       projectIdeasV1,
       roadmapCustomV1,
       resumeV1,
+      personalGoalsV1,
     }
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -526,6 +544,17 @@ export function useTrackerStore() {
               JSON.stringify(parsed.resumeV1),
             )
             window.dispatchEvent(new Event(RESUME_UPDATED_EVENT))
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+        if (isRecord(parsed) && isRecord(parsed.personalGoalsV1)) {
+          try {
+            window.localStorage.setItem(
+              PERSONAL_GOALS_STORAGE_KEY,
+              JSON.stringify(parsed.personalGoalsV1),
+            )
+            window.dispatchEvent(new Event(PERSONAL_GOALS_UPDATED_EVENT))
           } catch {
             // Ignore storage quota errors
           }

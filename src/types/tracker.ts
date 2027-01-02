@@ -11,6 +11,7 @@ export type NavTab =
   | 'ladder'
   | 'hiring'
   | 'pillars'
+  | 'personal'
 
 export type PlaybookSubTab =
   | 'blueprint'
